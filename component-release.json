@@ -1,0 +1,17 @@
+{
+  "base": "work/activity-assigned-green-20261023",
+  "added": [
+    "src/pd_extractor/component_review.py",
+    "src/pd_extractor/component_review_api.py",
+    "src/pd_extractor/templates/activity_components.html",
+    "migrations/postgresql/0011_component_review.sql"
+  ],
+  "changed": [
+    "src\\pd_extractor\\onet_review_api.py",
+    "src\\pd_extractor\\templates\\onet_review.html",
+    "src\\pd_extractor\\templates\\work_item_review.html",
+    "src\\pd_extractor\\work_item_api.py"
+  ],
+  "migration": "0011_component_review.sql",
+  "entry": "/activity-components"
+}

@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Upload a position description</title>
+<style>body{font:17px system-ui;color:#142c42;background:#f5f7fa;margin:0}main{max-width:720px;margin:60px auto;padding:32px;background:white;border:1px solid #dbe1e8;border-radius:12px}h1{font-size:32px}p{line-height:1.6}button,a{color:#064b76}button{font:inherit;background:#064b76;color:white;border:0;border-radius:6px;padding:12px 20px;cursor:pointer}button:disabled{opacity:.5}input{display:block;margin:24px 0}#status{white-space:pre-wrap}</style>
+<main><a href="/">← Administration</a><h1>Upload a position description</h1>
+<p>Add a Word PD, then review the extracted information. The source document and extracted record are saved together. New roles remain drafts until prepared for publication.</p>
+<label for="file">Word document (.docx, up to 20 MB)</label><input id="file" type="file" accept=".docx">
+<button id="upload">Upload and extract</button><p id="status" role="status" aria-live="polite"></p><a id="review" hidden>Review extracted PD →</a>
+<p><a href="/validation">Resume a PD in the validation queue</a></p></main>
+<script>
+const file=document.getElementById('file'),button=document.getElementById('upload'),status=document.getElementById('status'),review=document.getElementById('review');
+button.onclick=async()=>{const f=file.files[0];if(!f||!f.name.toLowerCase().endsWith('.docx')){status.textContent='Choose a Word .docx file.';return}if(f.size>20*1024*1024){status.textContent='Choose a file no larger than 20 MB.';return}button.disabled=true;review.hidden=true;status.textContent='Uploading and extracting…';try{const bytes=new Uint8Array(await f.arrayBuffer());let binary='';for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));const r=await fetch('/api/import-pd',{method:'POST',headers:{'Content-Type':'application/json','X-PD-Upload':'1'},body:JSON.stringify({filename:f.name,content_base64:btoa(binary)})});const result=await r.json();if(!r.ok)throw Error(result.detail||result.error||'Upload could not be confirmed. Check the validation queue before retrying.');status.textContent='Saved: '+result.role_title;review.href=result.validation_url;review.hidden=false;}catch(e){status.textContent=e.message;}finally{button.disabled=false;}};
+</script></html>

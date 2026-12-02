@@ -1,0 +1,12 @@
+{
+  "base": "component-assessment-progress-20261024",
+  "migration_required": false,
+  "files": {
+    "src/pd_extractor/bulk_assignments.py": "a21a34fdd3b392bcd5a7378509c26b94aafb6838c9aed574fc9c18c25701db16",
+    "src/pd_extractor/bulk_assignment_api.py": "1fc97aa28f4f6a270f064bbeaa327bd98ea816d789dc1d0c815f150a9f8bc5dd",
+    "src/pd_extractor/templates/activity_bulk_edit.html": "60846806f93197d699e069a58c64915b455c43324b3a7d3b91a37f5c157d3088",
+    "src/pd_extractor/templates/work_item_review.html": "a042c465fa83474e79410ec39c8881fdc185f5dc1ad7d8fe3daf2f67363b457f",
+    "src/pd_extractor/work_item_api.py": "0be883b84c490fd712dea4fc524b78ee0b8491e93ec1700c68e369e732af7eda",
+    "src/pd_extractor/onet_review_api.py": "e82cfd27209abddef85b93a7af2701c62894c7b9d9afe66bdb822ffc16227c75"
+  }
+}

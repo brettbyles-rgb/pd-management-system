@@ -1,0 +1,2485 @@
+{
+  "context": "TAFE NSW is a large government Registered Training Organisation.\nTAFE NSW’s purpose is to skill the workforce of the future.\nAs the NSW public provider, it supports the NSW Government's priority to grow skills for the economy and jobs of tomorrow.\nTAFE NSW plays a vital role in providing vocational education in rural and regional NSW, and job training pathways for the most vulnerable in the community.\nTAFE NSW offers the best of campus-based delivery as well as flexible, online and work-based learning.\nThe TAFE NSW values of Customer First, Collaboration, Integrity and Excellence guide our team in strengthening communities, delivering world-class training for our students and producing job ready graduates for employers.\nThe operating environment for TAFE NSW is dynamic as we leverage our scale, expertise, passion and reputation to meet the rapidly changing VET landscape.\nTAFE NSW is committed to its students and customers and the role it plays in changing lives and opening up opportunities through learning.\nThe future of TAFE NSW includes:\nDelivering a mix of accredited and non-accredited industry-aligned courses, higher education courses, full qualifications and stackable skills programs.\nA learning environment with adaptable spaces, digitally-enabled anytime, anywhere learning, and intuitive learning platforms.\nStrong industry collaboration and partnerships.\nCourses informed by industry demand and learner interest.\nA multidirectional, connected training provider with seamless educational pathways into schools, universities, other training providers, and the workplace.\n\nTo achieve its objectives, TAFE NSW will ensure:\nIt’s training portfolio aligns with skills demand\nCourse development processes keep pace with emerging industry needs\nCourse development approaches use efficient and innovative design practices that lead to improved outcomes\nTeaching practices are enriched to embrace learner-centric and latest educational approaches\nQuality frameworks are embedded to ensure integrity of course design and delivery across the state\nTraining delivery models are made flexible and responsive to meet industry and learner preference\nInfrastructure and support services are improved to create enriched on-campus and off campus experience\nFoundations are embedded to position TAFE NSW successfully for commercial markets\nStrategic partnerships are strengthened to offer industry leading learning program\nOur local engagement and partnerships make a difference to the communities we serve\nA team culture focused on working together to deliver great customer service for industry and learners\nA responsive, adaptable workforce to deliver impactful industry and learner outcomes\nOur people are recognised for their industry-aligned capabilities, and are empowered to thrive in evolving environments\nDigital and technical infrastructure is refreshed to enable resilient services and improve learner experiences\nCore systems and platforms are optimised to enhance responsiveness and support a seamless learning journey\nEmerging educational technologies are harnessed to augment service delivery\nBusiness and industry technologies are secured to meet emerging industry and learner expectations",
+  "summaries": {
+    "Display Resilience and Courage": "Be open and honest, prepared to express your views, and willing to accept and commit to change",
+    "Communicate Effectively": "Communicate clearly, pay attention to others and respond with understanding and respect",
+    "Commit to Customer Service": "Provide customer-focused services in line with public sector and organisational objectives",
+    "Demonstrate Accountability": "Be proactive and responsible for your actions, and follow legislation, policy and guidelines",
+    "Finance": "Understand and apply financial processes to achieve value for money and minimise financial risk",
+    "Procurement and Contract Management": "Understand and use procurement processes to ensure effective purchasing and contract performance",
+    "Act with Integrity": "Be ethical and professional, and uphold and promote the public sector values",
+    "Manage Self": "Be persistent, self-reflect and commit to learning",
+    "Value Diversity and Inclusion": "Be inclusive and respect diverse backgrounds, experiences and perspectives",
+    "Work Collaboratively": "Collaborate with others and value their contribution",
+    "Influence and Negotiate": "Gain consensus and commitment from others, and resolve issues and conflicts",
+    "Deliver Results": "Achieve results by using resources efficiently and committing to quality outcomes",
+    "Plan and Prioritise": "Plan to achieve priority outcomes and respond flexibly to changing circumstances",
+    "Think and Solve Problems": "Think, analyse and consider the broader context to develop practical solutions",
+    "Technology": "Understand and use available technology to maximise efficiencies and effectiveness",
+    "Project Management": "Understand and use effective ways to plan, coordinate and control projects",
+    "Manage and Develop People": "Engage with and motivate staff, and develop their capability and potential",
+    "Inspire Direction and Purpose": "Communicate goals, priorities and vision, and recognise achievements",
+    "Optimise Business Outcomes": "Manage people and resources effectively to achieve public value",
+    "Manage Reform and Change": "Support and champion change, and help others to engage with change"
+  },
+  "indicators": {
+    "Display Resilience and Courage|Foundational": [
+      {
+        "id": "i01",
+        "text": "Be open to new ideas and approaches and adapt to new situations"
+      },
+      {
+        "id": "i02",
+        "text": "Offer your opinion, ask questions and make suggestions"
+      },
+      {
+        "id": "i03",
+        "text": "Do not give up easily when challenges arise"
+      },
+      {
+        "id": "i04",
+        "text": "Be respectful and considerate in challenging situations"
+      },
+      {
+        "id": "i05",
+        "text": "Ask for help when you don’t know something"
+      }
+    ],
+    "Display Resilience and Courage|Intermediate": [
+      {
+        "id": "i01",
+        "text": "Be flexible and adaptable and respond quickly when situations change"
+      },
+      {
+        "id": "i02",
+        "text": "Offer your opinion and raise challenging issues"
+      },
+      {
+        "id": "i03",
+        "text": "Acknowledge when someone challenges your ideas and respond respectfully"
+      },
+      {
+        "id": "i04",
+        "text": "Work through challenges"
+      },
+      {
+        "id": "i05",
+        "text": "Remain calm and focused in challenging situations"
+      }
+    ],
+    "Display Resilience and Courage|Adept": [
+      {
+        "id": "i01",
+        "text": "Be flexible, show initiative and respond quickly when situations change"
+      },
+      {
+        "id": "i02",
+        "text": "Give frank and honest feedback and advice"
+      },
+      {
+        "id": "i03",
+        "text": "Acknowledge when someone challenges your ideas, seek to understand why and respond appropriately"
+      },
+      {
+        "id": "i04",
+        "text": "Raise and work through challenging issues and seek alternatives"
+      },
+      {
+        "id": "i05",
+        "text": "Respond professionally when under pressure and in challenging situations"
+      }
+    ],
+    "Display Resilience and Courage|Advanced": [
+      {
+        "id": "i01",
+        "text": "Respond constructively when in high pressure and unpredictable situations"
+      },
+      {
+        "id": "i02",
+        "text": "Give frank, honest advice in response to contrary views"
+      },
+      {
+        "id": "i03",
+        "text": "Be open to criticism of your ideas and respond in a thoughtful and considered way"
+      },
+      {
+        "id": "i04",
+        "text": "Welcome new challenges and persist in raising and working through novel and difficult issues"
+      },
+      {
+        "id": "i05",
+        "text": "Develop effective strategies and be decisive when dealing with emotionally charged situations and difficult issues"
+      },
+      {
+        "id": "i06",
+        "text": "Support and lead change and overcome discomfort when things are complicated, uncertain or unclear"
+      }
+    ],
+    "Display Resilience and Courage|Highly Advanced": [
+      {
+        "id": "i01",
+        "text": "Create an organisational culture that encourages and supports openness, persistence and genuine debate about issues"
+      },
+      {
+        "id": "i02",
+        "text": "Clearly explain and support agreed positions while staying open to valid suggestions for changes"
+      },
+      {
+        "id": "i03",
+        "text": "Raise critical issues, make difficult decisions with clarity and accountability"
+      },
+      {
+        "id": "i04",
+        "text": "Respond to significant, complex and new challenges with a high level of resilience and persistence"
+      },
+      {
+        "id": "i05",
+        "text": "Use a range of strategies to respond constructively and act as a stabilising influence even in the most challenging situations"
+      },
+      {
+        "id": "i06",
+        "text": "Recognise the need for change and create an environment that welcomes continuous improvement and adaptability"
+      }
+    ],
+    "Act with Integrity|Foundational": [
+      {
+        "id": "i01",
+        "text": "Behave in an honest, ethical and professional way"
+      },
+      {
+        "id": "i02",
+        "text": "Act in accordance with the Ethical Framework and the Code of Ethics and Conduct"
+      },
+      {
+        "id": "i03",
+        "text": "Follow legislation, policies and guidelines that apply to your role and organisation"
+      },
+      {
+        "id": "i04",
+        "text": "Speak up about misconduct and inappropriate behaviour"
+      }
+    ],
+    "Act with Integrity|Intermediate": [
+      {
+        "id": "i01",
+        "text": "Represent your organisation in an honest, ethical and professional way"
+      },
+      {
+        "id": "i02",
+        "text": "Support a culture of integrity and professionalism"
+      },
+      {
+        "id": "i03",
+        "text": "Understand and help others to recognise their obligations to comply with legislation, policies, guidelines and codes of conduct"
+      },
+      {
+        "id": "i04",
+        "text": "Report misconduct and inappropriate behaviour"
+      },
+      {
+        "id": "i05",
+        "text": "Report and manage conflicts of interest and encourage others to do so"
+      }
+    ],
+    "Act with Integrity|Adept": [
+      {
+        "id": "i01",
+        "text": "Represent your organisation in an honest, ethical and professional way and encourage others to do so"
+      },
+      {
+        "id": "i02",
+        "text": "Act professionally and support a culture of integrity"
+      },
+      {
+        "id": "i03",
+        "text": "Identify and explain ethical issues and set an example for others to follow"
+      },
+      {
+        "id": "i04",
+        "text": "Promote a workplace culture that values high ethical standards and behaviour"
+      },
+      {
+        "id": "i05",
+        "text": "Act to prevent and report misconduct and inappropriate behaviour"
+      },
+      {
+        "id": "i06",
+        "text": "Put strategies in place to manage and monitor conflicts of interest"
+      },
+      {
+        "id": "i07",
+        "text": "Ensure that others are aware of and understand the legislation and policy framework within which they operate"
+      }
+    ],
+    "Act with Integrity|Advanced": [
+      {
+        "id": "i01",
+        "text": "Model the highest standards of ethical and professional behaviour and encourage others to do the same"
+      },
+      {
+        "id": "i02",
+        "text": "Set an example for others to follow by representing your organisation in an honest, ethical and professional way"
+      },
+      {
+        "id": "i03",
+        "text": "Promote a culture of integrity and professionalism within your organisation and when dealing with external organisations"
+      },
+      {
+        "id": "i04",
+        "text": "Reinforce and monitor the use of ethical practices, standards and systems"
+      },
+      {
+        "id": "i05",
+        "text": "Promote practices and systems that create a workplace culture that values high ethical standards and behaviour"
+      }
+    ],
+    "Act with Integrity|Highly Advanced": [
+      {
+        "id": "i01",
+        "text": "Champion and model the highest standards of ethical and professional behaviour"
+      },
+      {
+        "id": "i02",
+        "text": "Lead a culture of integrity and professionalism within your organisation and when dealing with other government agencies, jurisdictions and external organisations"
+      },
+      {
+        "id": "i03",
+        "text": "Set, communicate, evaluate and reinforce the use of ethical practices, standards and systems"
+      },
+      {
+        "id": "i04",
+        "text": "Create and promote an organisational culture in which staff feel able to report apparent breaches of legislation, policies and guidelines and respond promptly to reports"
+      },
+      {
+        "id": "i05",
+        "text": "Act promptly and visibly to prevent and respond to unethical behaviour"
+      }
+    ],
+    "Manage Self|Foundational": [
+      {
+        "id": "i01",
+        "text": "Be willing to develop and apply new skills"
+      },
+      {
+        "id": "i02",
+        "text": "Commit to completing assigned work activities"
+      },
+      {
+        "id": "i03",
+        "text": "Seek opportunities to learn and develop"
+      },
+      {
+        "id": "i04",
+        "text": "Reflect on feedback from colleagues and stakeholders"
+      }
+    ],
+    "Manage Self|Intermediate": [
+      {
+        "id": "i01",
+        "text": "Adapt your existing skills to new situations"
+      },
+      {
+        "id": "i02",
+        "text": "Commit to achieving work goals"
+      },
+      {
+        "id": "i03",
+        "text": "Be aware of your strengths and areas for growth, and develop and apply new skills"
+      },
+      {
+        "id": "i04",
+        "text": "Seek feedback from colleagues and stakeholders"
+      },
+      {
+        "id": "i05",
+        "text": "Persist when tasks are difficult"
+      }
+    ],
+    "Manage Self|Adept": [
+      {
+        "id": "i01",
+        "text": "Keep up to date with contemporary knowledge and practices"
+      },
+      {
+        "id": "i02",
+        "text": "Seek and take advantage of opportunities to learn and apply new skills"
+      },
+      {
+        "id": "i03",
+        "text": "Commit to achieving challenging goals"
+      },
+      {
+        "id": "i04",
+        "text": "Seek and respond positively to constructive feedback and advice"
+      },
+      {
+        "id": "i05",
+        "text": "Examine and reflect on your performance"
+      }
+    ],
+    "Manage Self|Advanced": [
+      {
+        "id": "i01",
+        "text": "Be a professional role model for colleagues, set high personal goals and take pride in achieving them"
+      },
+      {
+        "id": "i02",
+        "text": "Actively seek, reflect on and act on feedback about your performance"
+      },
+      {
+        "id": "i03",
+        "text": "Reflect on and use negative feedback as an opportunity for growth and improvement"
+      },
+      {
+        "id": "i04",
+        "text": "Take the initiative and act in a decisive way"
+      },
+      {
+        "id": "i05",
+        "text": "Pursue and apply new knowledge and practices relevant to your organisation to improve outcomes"
+      }
+    ],
+    "Manage Self|Highly Advanced": [
+      {
+        "id": "i01",
+        "text": "Model self-improvement and be proactive in seeking opportunities to learn, grow and apply new skills"
+      },
+      {
+        "id": "i02",
+        "text": "Actively seek, reflect on and integrate feedback to improve your performance, showing a strong capacity and willingness to modify your behaviour"
+      },
+      {
+        "id": "i03",
+        "text": "Manage challenging, ambiguous and complex issues in a professional way"
+      },
+      {
+        "id": "i04",
+        "text": "Set an example of thought leadership by promoting new knowledge and practices for your organisation to adopt"
+      },
+      {
+        "id": "i05",
+        "text": "Create and promote a culture of organisational achievement"
+      },
+      {
+        "id": "i06",
+        "text": "Encourage diverse approaches to leadership that value collaboration, proactiveness and decisiveness"
+      }
+    ],
+    "Value Diversity and Inclusion|Foundational": [
+      {
+        "id": "i01",
+        "text": "Recognise and respect individual differences and diverse cultures, backgrounds, experiences, perspectives, values and beliefs"
+      },
+      {
+        "id": "i02",
+        "text": "Seek to understand others’ perspectives and lived experiences"
+      },
+      {
+        "id": "i03",
+        "text": "Be aware of your values, culture and biases and their impact on others"
+      },
+      {
+        "id": "i04",
+        "text": "Contribute to a supportive and safe working environment that promotes the safety and wellbeing of all colleagues and customers"
+      },
+      {
+        "id": "i05",
+        "text": "Treat people with respect and courtesy"
+      }
+    ],
+    "Value Diversity and Inclusion|Intermediate": [
+      {
+        "id": "i01",
+        "text": "Respond with curiosity and respect individual differences and diverse cultures, backgrounds, experiences, perspectives, values and beliefs"
+      },
+      {
+        "id": "i02",
+        "text": "Seek participation from others who may have different backgrounds, lived experience, perspectives and needs"
+      },
+      {
+        "id": "i03",
+        "text": "Be open to feedback about bias in language or behaviour"
+      },
+      {
+        "id": "i04",
+        "text": "Adapt to the needs of diverse environments and address challenging situations"
+      },
+      {
+        "id": "i05",
+        "text": "Build awareness of personal biases and proactively address these"
+      }
+    ],
+    "Value Diversity and Inclusion|Adept": [
+      {
+        "id": "i01",
+        "text": "Promote diversity, inclusion and cultural safety in your organisation, for colleagues, customers and stakeholders"
+      },
+      {
+        "id": "i02",
+        "text": "Seek practical ways to build cultural safety by removing barriers for people from diverse cultures, backgrounds and experiences"
+      },
+      {
+        "id": "i03",
+        "text": "Recognise and adapt to individual abilities, differences and working styles"
+      },
+      {
+        "id": "i04",
+        "text": "Support initiatives that create a safe and equitable workplace and a culture that values difference"
+      },
+      {
+        "id": "i05",
+        "text": "Recognise and proactively address bias in interactions and decision-making"
+      }
+    ],
+    "Value Diversity and Inclusion|Advanced": [
+      {
+        "id": "i01",
+        "text": "Seek diverse perspectives and engage with people with lived experience when developing policies and programs"
+      },
+      {
+        "id": "i02",
+        "text": "Build and monitor a workplace culture that enables diversity and has fair and inclusive practices"
+      },
+      {
+        "id": "i03",
+        "text": "Implement systems and practices to ensure people can participate to their full ability"
+      },
+      {
+        "id": "i04",
+        "text": "Create a positive and supportive team environment through diversity and inclusion practices where everyone belongs"
+      },
+      {
+        "id": "i05",
+        "text": "Address non-inclusive behaviours, practices and attitudes within your organisation"
+      },
+      {
+        "id": "i06",
+        "text": "Create a workplace culture that prioritises wellbeing and makes people feel safe and respected"
+      }
+    ],
+    "Value Diversity and Inclusion|Highly Advanced": [
+      {
+        "id": "i01",
+        "text": "Promote an organisational culture where all staff practice inclusion, demonstrate cultural capability and value the diversity of people, experiences and backgrounds"
+      },
+      {
+        "id": "i02",
+        "text": "Champion diversity and integrate lived experience to support innovation, lead culturally capable change across your organisation, and deliver outcomes"
+      },
+      {
+        "id": "i03",
+        "text": "Design equitable workplace systems, policies and practices to enable people to contribute to their full ability"
+      },
+      {
+        "id": "i04",
+        "text": "Inspire others to become inclusive, culturally capable leaders by consistently modelling inclusive behaviours"
+      },
+      {
+        "id": "i05",
+        "text": "Lead the development of cultural capability to ensure people feel safe and respected"
+      }
+    ],
+    "Communicate Effectively|Foundational": [
+      {
+        "id": "i01",
+        "text": "Allow others time and space to communicate"
+      },
+      {
+        "id": "i02",
+        "text": "Pay attention and ask questions to check your understanding"
+      },
+      {
+        "id": "i03",
+        "text": "Explain things clearly and use inclusive language"
+      },
+      {
+        "id": "i04",
+        "text": "Write in a way that is logical and easy to follow"
+      },
+      {
+        "id": "i05",
+        "text": "Use various communication channels to obtain and share information"
+      },
+      {
+        "id": "i06",
+        "text": "Connect people to resources and services that accommodate their needs"
+      }
+    ],
+    "Communicate Effectively|Intermediate": [
+      {
+        "id": "i01",
+        "text": "Focus on key points and use clear, concise and inclusive language"
+      },
+      {
+        "id": "i02",
+        "text": "Clearly explain and present ideas and arguments"
+      },
+      {
+        "id": "i03",
+        "text": "Pay attention and ask appropriate and respectful questions to understand others’ point of view"
+      },
+      {
+        "id": "i04",
+        "text": "Promote the use of inclusive language and help others to adjust their language where necessary"
+      },
+      {
+        "id": "i05",
+        "text": "Seek feedback about your communication style and adapt where necessary"
+      },
+      {
+        "id": "i06",
+        "text": "Write in a way that is well structured and easy to follow"
+      },
+      {
+        "id": "i07",
+        "text": "Clearly communicate routine technical information"
+      }
+    ],
+    "Communicate Effectively|Adept": [
+      {
+        "id": "i01",
+        "text": "Tailor communication to suit the needs, backgrounds and perspectives of diverse audiences and address barriers to participation"
+      },
+      {
+        "id": "i02",
+        "text": "Clearly explain complex ideas and arguments to individuals and groups"
+      },
+      {
+        "id": "i03",
+        "text": "Create opportunities for others to contribute"
+      },
+      {
+        "id": "i04",
+        "text": "Share information with other teams and business units to enable informed decision-making"
+      },
+      {
+        "id": "i05",
+        "text": "Write clearly and concisely in a range of styles and formats"
+      },
+      {
+        "id": "i06",
+        "text": "Use contemporary communication channels to share information, engage and interact with diverse audiences"
+      },
+      {
+        "id": "i07",
+        "text": "Pay attention and encourage others to express their views"
+      }
+    ],
+    "Communicate Effectively|Advanced": [
+      {
+        "id": "i01",
+        "text": "Present with credibility, engage diverse audiences and test whether they understand you"
+      },
+      {
+        "id": "i02",
+        "text": "Translate technical and complex information clearly and concisely for different audiences"
+      },
+      {
+        "id": "i03",
+        "text": "Create opportunities for others to contribute to discussion and debate"
+      },
+      {
+        "id": "i04",
+        "text": "Set an example by promoting information sharing across your organisation"
+      },
+      {
+        "id": "i05",
+        "text": "Manage complex communications that involve understanding and responding to multiple and divergent viewpoints"
+      },
+      {
+        "id": "i06",
+        "text": "Explore creative ways to share information and communicate with diverse audiences"
+      },
+      {
+        "id": "i07",
+        "text": "Leverage insights from people with lived experience to shape communication and engagement strategies"
+      },
+      {
+        "id": "i08",
+        "text": "Write clearly, concisely and persuasively in a range of styles and formats"
+      }
+    ],
+    "Communicate Effectively|Highly Advanced": [
+      {
+        "id": "i01",
+        "text": "Articulate complex concepts and put forward compelling arguments and rationales to all levels and types of audiences"
+      },
+      {
+        "id": "i02",
+        "text": "Communicate in a highly articulate and influential way"
+      },
+      {
+        "id": "i03",
+        "text": "Communicate the facts and explain their implications for your organisation and key stakeholders"
+      },
+      {
+        "id": "i04",
+        "text": "Promote your organisation’s position with credibility across government, other jurisdictions and external organisations"
+      },
+      {
+        "id": "i05",
+        "text": "Anticipate and address key areas of interest for your audience and adapt under pressure"
+      }
+    ],
+    "Commit to Customer Service|Foundational": [
+      {
+        "id": "i01",
+        "text": "Recognise the importance of customer service and understanding customer needs"
+      },
+      {
+        "id": "i02",
+        "text": "Help customers understand the services that are available"
+      },
+      {
+        "id": "i03",
+        "text": "Take responsibility for delivering services that meet different customer needs"
+      },
+      {
+        "id": "i04",
+        "text": "Keep customers informed of progress and seek feedback to ensure their needs are met"
+      },
+      {
+        "id": "i05",
+        "text": "Be respectful, courteous, empathetic and fair when interacting with customers"
+      },
+      {
+        "id": "i06",
+        "text": "Recognise that customer service involves both external and internal customers"
+      }
+    ],
+    "Commit to Customer Service|Intermediate": [
+      {
+        "id": "i01",
+        "text": "Focus on providing a positive customer experience"
+      },
+      {
+        "id": "i02",
+        "text": "Support a customer-focused culture in your organisation"
+      },
+      {
+        "id": "i03",
+        "text": "Demonstrate a thorough knowledge of the available services and share relevant information with customers"
+      },
+      {
+        "id": "i04",
+        "text": "Identify and respond quickly to customer needs"
+      },
+      {
+        "id": "i05",
+        "text": "Consider different customer needs and experiences when developing solutions to meet needs"
+      },
+      {
+        "id": "i06",
+        "text": "Resolve complex customer issues"
+      },
+      {
+        "id": "i07",
+        "text": "Cooperate across work areas to improve outcomes for customers"
+      }
+    ],
+    "Commit to Customer Service|Adept": [
+      {
+        "id": "i01",
+        "text": "Take responsibility for delivering high-quality customer-focused services"
+      },
+      {
+        "id": "i02",
+        "text": "Design processes and policies based on the customers’ experience and engage people with lived experience to inform service improvements"
+      },
+      {
+        "id": "i03",
+        "text": "Create opportunities to learn about and measure what is important to customers by engaging with a wide range of customer experience"
+      },
+      {
+        "id": "i04",
+        "text": "Use customer data, feedback and insights to improve service delivery"
+      },
+      {
+        "id": "i05",
+        "text": "Find opportunities to collaborate with internal and external stakeholders to improve outcomes for customers"
+      },
+      {
+        "id": "i06",
+        "text": "Maintain relationships with key customers in your area of expertise"
+      },
+      {
+        "id": "i07",
+        "text": "Connect and collaborate with relevant customers from the community"
+      }
+    ],
+    "Commit to Customer Service|Advanced": [
+      {
+        "id": "i01",
+        "text": "Promote an inclusive, customer-focused culture in your organisation and consider new ways of working to improve customer experience"
+      },
+      {
+        "id": "i02",
+        "text": "Ensure that your organisation’s systems, processes, policies and programs collect customer feedback and insights, and use these to inform your response to customer needs"
+      },
+      {
+        "id": "i03",
+        "text": "Initiate and develop partnerships with customers to define and evaluate service performance outcomes"
+      },
+      {
+        "id": "i04",
+        "text": "Promote and manage partnerships within your organisation and across the public, private and community sectors"
+      },
+      {
+        "id": "i05",
+        "text": "Communicate with senior stakeholders about key issues and provide expert and influential advice"
+      },
+      {
+        "id": "i06",
+        "text": "Consider customers’ experience when designing business processes and improving services"
+      },
+      {
+        "id": "i07",
+        "text": "Encourage new ideas and creative ways to involve customers in designing business processes and improving services"
+      }
+    ],
+    "Commit to Customer Service|Highly Advanced": [
+      {
+        "id": "i01",
+        "text": "Create an organisational culture that embraces high-quality customer service by listening to and valuing insights from customers and communities"
+      },
+      {
+        "id": "i02",
+        "text": "Communicate and negotiate with stakeholders on strategic issues related to government policy, customer service standards and accessibility, and provide expert, influential advice"
+      },
+      {
+        "id": "i03",
+        "text": "Ensure your organisation’s strategic planning processes prioritise customer experience"
+      },
+      {
+        "id": "i04",
+        "text": "Ensure management systems and processes support service delivery outcomes for diverse customers"
+      },
+      {
+        "id": "i05",
+        "text": "Set overall performance standards for service delivery across your organisation and monitor compliance"
+      }
+    ],
+    "Work Collaboratively|Foundational": [
+      {
+        "id": "i01",
+        "text": "Work as a supportive and cooperative team member, sharing information and acknowledging the efforts of others"
+      },
+      {
+        "id": "i02",
+        "text": "Respond when others need clarification or advice about the job"
+      },
+      {
+        "id": "i03",
+        "text": "Step in to help others when workloads are high"
+      },
+      {
+        "id": "i04",
+        "text": "Keep your team and supervisor informed about work tasks"
+      },
+      {
+        "id": "i05",
+        "text": "Use appropriate approaches, including digital technology, to share information and collaborate with others"
+      }
+    ],
+    "Work Collaboratively|Intermediate": [
+      {
+        "id": "i01",
+        "text": "Build a supportive and collaborative team environment"
+      },
+      {
+        "id": "i02",
+        "text": "Share information and learning across teams"
+      },
+      {
+        "id": "i03",
+        "text": "Acknowledge outcomes that were achieved by working together effectively"
+      },
+      {
+        "id": "i04",
+        "text": "Share information with others to solve problems together"
+      },
+      {
+        "id": "i05",
+        "text": "Support others in difficult situations"
+      },
+      {
+        "id": "i06",
+        "text": "Use collaboration tools, including digital technology, to work effectively with others"
+      }
+    ],
+    "Work Collaboratively|Adept": [
+      {
+        "id": "i01",
+        "text": "Encourage a workplace culture that values collaboration"
+      },
+      {
+        "id": "i02",
+        "text": "Communicate with other teams to improve information sharing"
+      },
+      {
+        "id": "i03",
+        "text": "Share lessons learned with other teams and business units"
+      },
+      {
+        "id": "i04",
+        "text": "Identify opportunities to collaborate with stakeholders, including people with lived experience, to develop better processes and solutions"
+      },
+      {
+        "id": "i05",
+        "text": "Actively use digital information platforms, collaboration tools and other digital technologies to share information and work with diverse audiences to solve problems and improve services"
+      },
+      {
+        "id": "i06",
+        "text": "Consider diverse cultural perspectives to provide insights into collaborative work"
+      }
+    ],
+    "Work Collaboratively|Advanced": [
+      {
+        "id": "i01",
+        "text": "Recognise when effective collaboration between teams leads to achieving outcomes"
+      },
+      {
+        "id": "i02",
+        "text": "Communicate with others in your organisation and across government to improve information sharing and collaboration"
+      },
+      {
+        "id": "i03",
+        "text": "Facilitate opportunities to collaborate with stakeholders to develop solutions together"
+      },
+      {
+        "id": "i04",
+        "text": "Network widely across government and other organisations to increase opportunities to collaborate"
+      },
+      {
+        "id": "i05",
+        "text": "Encourage others to use appropriate ways and tools to collaborate, including digital technology"
+      },
+      {
+        "id": "i06",
+        "text": "Encourage diverse cultural perspectives in developing strong team relationships"
+      }
+    ],
+    "Work Collaboratively|Highly Advanced": [
+      {
+        "id": "i01",
+        "text": "Create an organisational culture and supporting systems that help communicate and share information and learning across the sector"
+      },
+      {
+        "id": "i02",
+        "text": "Publicly celebrate when collaboration leads to successful outcomes"
+      },
+      {
+        "id": "i03",
+        "text": "Seek out and facilitate opportunities to collaborate with stakeholders across your organisation, government and other jurisdictions to develop solutions"
+      },
+      {
+        "id": "i04",
+        "text": "Identify and address challenges to collaborating with internal and external stakeholders"
+      },
+      {
+        "id": "i05",
+        "text": "Champion cultural capability and inclusivity as cornerstones of collaborative working"
+      }
+    ],
+    "Influence and Negotiate|Foundational": [
+      {
+        "id": "i01",
+        "text": "Use facts to support claims"
+      },
+      {
+        "id": "i02",
+        "text": "Help to find solutions that contribute to positive outcomes"
+      },
+      {
+        "id": "i03",
+        "text": "Contribute to resolving differences with other staff or stakeholders"
+      },
+      {
+        "id": "i04",
+        "text": "Respond to conflict without making the situation worse"
+      },
+      {
+        "id": "i05",
+        "text": "Refer conflict to a supervisor where appropriate"
+      },
+      {
+        "id": "i06",
+        "text": "Know when to step back from a conflict"
+      }
+    ],
+    "Influence and Negotiate|Intermediate": [
+      {
+        "id": "i01",
+        "text": "Use facts, knowledge and experience to support recommendations"
+      },
+      {
+        "id": "i02",
+        "text": "Work towards positive and mutually satisfactory outcomes"
+      },
+      {
+        "id": "i03",
+        "text": "Identify and resolve issues during discussions with other staff and stakeholders"
+      },
+      {
+        "id": "i04",
+        "text": "Identify others’ concerns and expectations"
+      },
+      {
+        "id": "i05",
+        "text": "Respond constructively to conflict and disagreements and be open to compromise"
+      },
+      {
+        "id": "i06",
+        "text": "Keep discussions focused on the key issues"
+      }
+    ],
+    "Influence and Negotiate|Adept": [
+      {
+        "id": "i01",
+        "text": "Negotiate from an informed and credible position"
+      },
+      {
+        "id": "i02",
+        "text": "Lead and facilitate productive discussions with staff and stakeholders"
+      },
+      {
+        "id": "i03",
+        "text": "Encourage others to share and debate ideas to help reach a consensus"
+      },
+      {
+        "id": "i04",
+        "text": "Recognise diverse perspectives and the need for compromise when negotiating mutually agreed outcomes"
+      },
+      {
+        "id": "i05",
+        "text": "Influence others with a fair and thoughtful approach and sound arguments"
+      },
+      {
+        "id": "i06",
+        "text": "Be sensitive and show understanding when resolving conflicts and differences"
+      },
+      {
+        "id": "i07",
+        "text": "Manage challenging relationships with internal and external stakeholders"
+      },
+      {
+        "id": "i08",
+        "text": "Anticipate and minimise conflict"
+      }
+    ],
+    "Influence and Negotiate|Advanced": [
+      {
+        "id": "i01",
+        "text": "Influence others with a fair and thoughtful approach and present persuasive counter arguments"
+      },
+      {
+        "id": "i02",
+        "text": "Work towards mutually beneficial, win-win outcomes"
+      },
+      {
+        "id": "i03",
+        "text": "Show sensitivity and understanding when resolving serious and complex conflicts and differences"
+      },
+      {
+        "id": "i04",
+        "text": "Identify key stakeholders and gain their support in advance"
+      },
+      {
+        "id": "i05",
+        "text": "Negotiate from a clear position, based on research, a firm grasp of key issues, likely arguments, points of difference and areas for compromise"
+      },
+      {
+        "id": "i06",
+        "text": "Anticipate and minimise conflict within your organisation and with external stakeholders"
+      },
+      {
+        "id": "i07",
+        "text": "Use evidence, including data insights, to create persuasive stories"
+      }
+    ],
+    "Influence and Negotiate|Highly Advanced": [
+      {
+        "id": "i01",
+        "text": "Use evidence, expert advice and feedback to shape your negotiation strategy and reach effective solutions"
+      },
+      {
+        "id": "i02",
+        "text": "Influence outcomes with sound arguments, strong evidence, quality data and expert opinion"
+      },
+      {
+        "id": "i03",
+        "text": "Determine and communicate your organisation’s position and bargaining strategy"
+      },
+      {
+        "id": "i04",
+        "text": "Represent your organisation in critical and challenging negotiations, including those that are cross-jurisdictional"
+      },
+      {
+        "id": "i05",
+        "text": "Achieve effective solutions when dealing with unclear or conflicting positions"
+      },
+      {
+        "id": "i06",
+        "text": "Anticipate and minimise conflict across organisations and with senior internal and external stakeholders"
+      },
+      {
+        "id": "i07",
+        "text": "Identify contentious issues, facilitate discussion and debate, and steer parties towards an effective resolution"
+      }
+    ],
+    "Deliver Results|Foundational": [
+      {
+        "id": "i01",
+        "text": "Seek clarification when unsure of work tasks"
+      },
+      {
+        "id": "i02",
+        "text": "Complete your work tasks under supervision and within set budgets, timeframes and standards"
+      },
+      {
+        "id": "i03",
+        "text": "Take the initiative to progress your own work"
+      },
+      {
+        "id": "i04",
+        "text": "Identify resources you need to effectively complete assigned work"
+      }
+    ],
+    "Deliver Results|Intermediate": [
+      {
+        "id": "i01",
+        "text": "Seek and apply specialist advice when needed"
+      },
+      {
+        "id": "i02",
+        "text": "Complete work tasks within set budgets, timeframes and standards"
+      },
+      {
+        "id": "i03",
+        "text": "Take the initiative to progress and deliver your own work and that of the team or business unit"
+      },
+      {
+        "id": "i04",
+        "text": "Contribute to assigning responsibilities and resources to ensure the team or business unit achieves goals"
+      },
+      {
+        "id": "i05",
+        "text": "Identify any barriers to achieving results and resolve these where possible"
+      },
+      {
+        "id": "i06",
+        "text": "Proactively change or adjust plans when needed"
+      }
+    ],
+    "Deliver Results|Adept": [
+      {
+        "id": "i01",
+        "text": "Use your own and others’ expertise to achieve outcomes, and take responsibility for delivering intended outcomes"
+      },
+      {
+        "id": "i02",
+        "text": "Ensure staff understand expected goals and acknowledge staff success in achieving these"
+      },
+      {
+        "id": "i03",
+        "text": "Identify the resources people need and ensure goals are achieved within budget and on time"
+      },
+      {
+        "id": "i04",
+        "text": "Use business data to evaluate outcomes and inform continuous improvement"
+      },
+      {
+        "id": "i05",
+        "text": "Identify priorities that need to change and ensure the way resources are allocated meets new business needs"
+      },
+      {
+        "id": "i06",
+        "text": "Ensure you budget for and clearly state the financial impacts of new priorities"
+      }
+    ],
+    "Deliver Results|Advanced": [
+      {
+        "id": "i01",
+        "text": "Seek and apply the expertise of key individuals to achieve business outcomes"
+      },
+      {
+        "id": "i02",
+        "text": "Lead a culture of achievement and acknowledge others’ input"
+      },
+      {
+        "id": "i03",
+        "text": "Determine how outcomes will be measured and guide others on evaluation methods"
+      },
+      {
+        "id": "i04",
+        "text": "Investigate and create opportunities to enhance the achievement of business objectives"
+      },
+      {
+        "id": "i05",
+        "text": "Make sure others understand the need for on-time and on-budget results and how success is defined"
+      },
+      {
+        "id": "i06",
+        "text": "Control business unit output to ensure government outcomes are achieved within budget and on time"
+      },
+      {
+        "id": "i07",
+        "text": "Progress organisational priorities and ensure resources are acquired and used effectively"
+      }
+    ],
+    "Deliver Results|Highly Advanced": [
+      {
+        "id": "i01",
+        "text": "Use your professional knowledge and the expertise of others to drive organisational and government objectives"
+      },
+      {
+        "id": "i02",
+        "text": "Create a culture of achievement, fostering on-time and on-budget quality outcomes for the organisation"
+      },
+      {
+        "id": "i03",
+        "text": "Identify and remove potential barriers to achieving outcomes"
+      },
+      {
+        "id": "i04",
+        "text": "Establish systems to ensure all staff can identify direct connections between their work and your organisation’s outcomes"
+      },
+      {
+        "id": "i05",
+        "text": "Identify, recognise and celebrate success"
+      },
+      {
+        "id": "i06",
+        "text": "Set and communicate high-level priorities for your organisation to achieve government outcomes"
+      }
+    ],
+    "Plan and Prioritise|Foundational": [
+      {
+        "id": "i01",
+        "text": "Plan and coordinate the work assigned to you"
+      },
+      {
+        "id": "i02",
+        "text": "Re-prioritise your work tasks as needed to achieve set goals"
+      },
+      {
+        "id": "i03",
+        "text": "Contribute to developing your team’s work plans and goal setting"
+      },
+      {
+        "id": "i04",
+        "text": "Understand how your work contributes to achieving team goals"
+      }
+    ],
+    "Plan and Prioritise|Intermediate": [
+      {
+        "id": "i01",
+        "text": "Understand the team and business unit’s goals and set work tasks that contribute to meeting them"
+      },
+      {
+        "id": "i02",
+        "text": "Set and develop team goals and plans, and use feedback to inform planning"
+      },
+      {
+        "id": "i03",
+        "text": "Respond proactively to changing circumstances and adjust your plans when necessary"
+      },
+      {
+        "id": "i04",
+        "text": "Consider how immediate and longer-term organisational issues might affect the achievement of your team and business unit goals"
+      },
+      {
+        "id": "i05",
+        "text": "Adapt and respond proactively when priorities and work environments change"
+      }
+    ],
+    "Plan and Prioritise|Adept": [
+      {
+        "id": "i01",
+        "text": "Consider the future aims and goals of the team, business unit and your organisation when prioritising work"
+      },
+      {
+        "id": "i02",
+        "text": "Set, prioritise, consult on and develop team and business unit goals, strategies and plans"
+      },
+      {
+        "id": "i03",
+        "text": "Anticipate, assess and respond appropriately to the impact of changes, including changes to government policy and economic conditions, on team or business unit goals"
+      },
+      {
+        "id": "i04",
+        "text": "Ensure current work plans and activities support and are consistent with organisational change initiatives"
+      },
+      {
+        "id": "i05",
+        "text": "Evaluate outcomes and adjust plans accordingly"
+      }
+    ],
+    "Plan and Prioritise|Advanced": [
+      {
+        "id": "i01",
+        "text": "Understand the links between the business unit, your organisation and the whole-of-government agenda"
+      },
+      {
+        "id": "i02",
+        "text": "Ensure business plan goals are clear and appropriate and include contingency provisions"
+      },
+      {
+        "id": "i03",
+        "text": "Monitor how initiatives are progressing and adjust them as needed"
+      },
+      {
+        "id": "i04",
+        "text": "Anticipate, assess and respond appropriately to the impact of changes, including government policy and economic conditions, on business plans and initiatives"
+      },
+      {
+        "id": "i05",
+        "text": "Consider the implications of a wide range of complex issues and shift business priorities when necessary"
+      },
+      {
+        "id": "i06",
+        "text": "Support and lead your organisation through change, and evaluate processes and outcomes to inform future planning"
+      }
+    ],
+    "Plan and Prioritise|Highly Advanced": [
+      {
+        "id": "i01",
+        "text": "Establish broad organisational objectives, and ensure these are the focus for all planning activities and are communicated to staff"
+      },
+      {
+        "id": "i02",
+        "text": "Influence your organisation’s current and future role within government and the community, and plan appropriately"
+      },
+      {
+        "id": "i03",
+        "text": "Ensure effective governance frameworks and guidance enable high-quality strategic, corporate, business and operational planning"
+      },
+      {
+        "id": "i04",
+        "text": "Consider emerging trends, identify long-term opportunities and align organisational requirements with desired whole-of-government outcomes"
+      },
+      {
+        "id": "i05",
+        "text": "Lead initiatives in an environment of ongoing and widespread change with consideration given to policy directions set by the government"
+      }
+    ],
+    "Think and Solve Problems|Foundational": [
+      {
+        "id": "i01",
+        "text": "Ask questions to explore and understand issues and problems"
+      },
+      {
+        "id": "i02",
+        "text": "Find and check the information you need to complete your tasks"
+      },
+      {
+        "id": "i03",
+        "text": "Identify issues that may stop you from completing your tasks and raise them with your supervisor"
+      },
+      {
+        "id": "i04",
+        "text": "Report complex issues to your supervisor as soon as they are identified"
+      },
+      {
+        "id": "i05",
+        "text": "Share ideas about ways to improve work tasks and solve problems"
+      },
+      {
+        "id": "i06",
+        "text": "Consider customers’ needs when contributing to solutions and improvements"
+      }
+    ],
+    "Think and Solve Problems|Intermediate": [
+      {
+        "id": "i01",
+        "text": "Understand a problem or explore an opportunity by finding data that is relevant, trustworthy and high quality"
+      },
+      {
+        "id": "i02",
+        "text": "Research and analyse information to make recommendations based on relevant evidence"
+      },
+      {
+        "id": "i03",
+        "text": "Identify and find appropriate solutions for issues that may stop people from completing their tasks"
+      },
+      {
+        "id": "i04",
+        "text": "Be willing to seek others’ input and share your ideas to achieve best outcomes"
+      },
+      {
+        "id": "i05",
+        "text": "Come up with ideas and identify ways to improve systems and processes to meet organisational and customer needs"
+      }
+    ],
+    "Think and Solve Problems|Adept": [
+      {
+        "id": "i01",
+        "text": "Make recommendations based on evidence by researching and critically analysing information and identifying interrelationships"
+      },
+      {
+        "id": "i02",
+        "text": "Anticipate, identify and deal with issues and potential problems that may impact organisational goals and the customer experience"
+      },
+      {
+        "id": "i03",
+        "text": "Think creatively to come up with new ideas to resolve issues and improve customer experience"
+      },
+      {
+        "id": "i04",
+        "text": "Seek input and ideas from people with different backgrounds and experiences"
+      },
+      {
+        "id": "i05",
+        "text": "Participate in and contribute to team or business unit initiatives to resolve common issues or barriers to effectiveness"
+      },
+      {
+        "id": "i06",
+        "text": "Identify and share business process improvements to enhance effectiveness"
+      },
+      {
+        "id": "i07",
+        "text": "Analyse data and information to identify insights and communicate findings in a clear and meaningful way"
+      }
+    ],
+    "Think and Solve Problems|Advanced": [
+      {
+        "id": "i01",
+        "text": "Undertake objective, critical analysis to reach accurate conclusions that recognise and manage contextual issues"
+      },
+      {
+        "id": "i02",
+        "text": "Work through issues, weigh up alternatives and identify the most effective solutions in collaboration with others"
+      },
+      {
+        "id": "i03",
+        "text": "Consider the wider business context when thinking about options to resolve issues"
+      },
+      {
+        "id": "i04",
+        "text": "Explore a range of possibilities and creative alternatives to improve systems, processes and business practices"
+      },
+      {
+        "id": "i05",
+        "text": "Put systems and processes in place that are supported by high-quality research and analysis"
+      },
+      {
+        "id": "i06",
+        "text": "Look for opportunities to design innovative solutions to meet customers’ needs and service demands"
+      },
+      {
+        "id": "i07",
+        "text": "Evaluate the performance and effectiveness of services, policies and programs against clear criteria"
+      }
+    ],
+    "Think and Solve Problems|Highly Advanced": [
+      {
+        "id": "i01",
+        "text": "Establish and promote a data-literate culture that focuses on using reliable data to inform decisions, innovate and continuously improve"
+      },
+      {
+        "id": "i02",
+        "text": "Engage in high-level critical analysis of a wide range of complex information and formulate effective responses to critical policy issues"
+      },
+      {
+        "id": "i03",
+        "text": "Identify and evaluate organisation-wide implications when considering proposed solutions to issues"
+      },
+      {
+        "id": "i04",
+        "text": "Think laterally to develop innovative solutions that have a long-lasting, organisation-wide impact"
+      },
+      {
+        "id": "i05",
+        "text": "Ensure effective governance systems are in place to guarantee quality analysis, research and reform"
+      }
+    ],
+    "Demonstrate Accountability|Foundational": [
+      {
+        "id": "i01",
+        "text": "Take responsibility for own your actions"
+      },
+      {
+        "id": "i02",
+        "text": "Be aware of delegations and act within your authority levels"
+      },
+      {
+        "id": "i03",
+        "text": "Be aware of team goals and their impact on work tasks"
+      },
+      {
+        "id": "i04",
+        "text": "Follow safe work practices and take reasonable care of your and others’ health and safety"
+      },
+      {
+        "id": "i05",
+        "text": "Identify and tell your supervisor about risks"
+      },
+      {
+        "id": "i06",
+        "text": "Follow government and organisational record-keeping, data security, ethics and privacy requirements"
+      }
+    ],
+    "Demonstrate Accountability|Intermediate": [
+      {
+        "id": "i01",
+        "text": "Be proactive in taking responsibility and being accountable for your actions"
+      },
+      {
+        "id": "i02",
+        "text": "Identify and follow safe work practices"
+      },
+      {
+        "id": "i03",
+        "text": "Be aware of risks and act on them or raise them with your supervisor as appropriate"
+      },
+      {
+        "id": "i04",
+        "text": "Make sure you and others always follow safe work practices"
+      },
+      {
+        "id": "i05",
+        "text": "Use financial and other resources responsibly"
+      },
+      {
+        "id": "i06",
+        "text": "Seek feedback from stakeholder groups to enable culturally informed feedback"
+      }
+    ],
+    "Demonstrate Accountability|Adept": [
+      {
+        "id": "i01",
+        "text": "Assess work outcomes, and identify and share what you learnt to inform future actions"
+      },
+      {
+        "id": "i02",
+        "text": "Ensure your own and others’ actions focus on achieving organisational goals"
+      },
+      {
+        "id": "i03",
+        "text": "Exercise delegations responsibly"
+      },
+      {
+        "id": "i04",
+        "text": "Understand and apply high standards of financial probity with public money and other resources"
+      },
+      {
+        "id": "i05",
+        "text": "Identify and implement safe work practices, taking a systematic risk management approach to ensure your own and others’ health and safety"
+      },
+      {
+        "id": "i06",
+        "text": "Conduct and report on quality control audits"
+      },
+      {
+        "id": "i07",
+        "text": "Identify and mitigate risks to achieving goals"
+      },
+      {
+        "id": "i08",
+        "text": "Consider data security, ethics and privacy in decision making"
+      }
+    ],
+    "Demonstrate Accountability|Advanced": [
+      {
+        "id": "i01",
+        "text": "Design and develop systems to establish and measure accountabilities"
+      },
+      {
+        "id": "i02",
+        "text": "Ensure accountabilities are exercised in line with government and organisational goals"
+      },
+      {
+        "id": "i03",
+        "text": "Exercise due diligence to ensure work health and safety risks are addressed"
+      },
+      {
+        "id": "i04",
+        "text": "Oversee quality assurance practices"
+      },
+      {
+        "id": "i05",
+        "text": "Model the highest standards of financial probity, demonstrating respect for public money and other resources"
+      },
+      {
+        "id": "i06",
+        "text": "Monitor and maintain the business unit’s knowledge of and compliance with legislative and regulatory frameworks"
+      },
+      {
+        "id": "i07",
+        "text": "Incorporate sound risk management principles and strategies into business planning"
+      },
+      {
+        "id": "i08",
+        "text": "Make strategic and sustainable choices that balance meeting short-term goals with long-term success"
+      }
+    ],
+    "Demonstrate Accountability|Highly Advanced": [
+      {
+        "id": "i01",
+        "text": "Direct the development of effective systems for establishing and measuring accountabilities and evaluate ongoing effectiveness of systems that set and measure accountability"
+      },
+      {
+        "id": "i02",
+        "text": "Promote participatory approaches to ensure a culture of accountability and cultural safety with clear links to government goals"
+      },
+      {
+        "id": "i03",
+        "text": "Set standards and exercise due diligence to ensure work health and safety risks are addressed"
+      },
+      {
+        "id": "i04",
+        "text": "Inspire an organisational culture that respects the obligation to manage public money and other resources responsibly and with the highest standards of probity"
+      },
+      {
+        "id": "i05",
+        "text": "Ensure that legislative and regulatory frameworks are applied consistently and effectively across your organisation"
+      },
+      {
+        "id": "i06",
+        "text": "Direct the development of short and long-term risk management frameworks to ensure government aims and objectives are achieved"
+      },
+      {
+        "id": "i07",
+        "text": "Promote data risk compliance in your organisation"
+      },
+      {
+        "id": "i08",
+        "text": "Anticipate changes to the operating environment and make sustainable choices that lead to long-term success"
+      }
+    ],
+    "Finance|Foundational": [
+      {
+        "id": "i01",
+        "text": "Understand that government services’ budgets are limited and must only be used for intended purposes"
+      },
+      {
+        "id": "i02",
+        "text": "Understand the importance of accuracy and completeness when estimating costs, and calculating and recording financial information"
+      },
+      {
+        "id": "i03",
+        "text": "Be aware of financial delegation principles and processes"
+      },
+      {
+        "id": "i04",
+        "text": "Understand basic compliance obligations for using resources and recording financial transactions"
+      }
+    ],
+    "Finance|Intermediate": [
+      {
+        "id": "i01",
+        "text": "Understand basic financial terminology, policies and processes, including the difference between recurrent and capital spending"
+      },
+      {
+        "id": "i02",
+        "text": "Consider financial impacts and value for money when making recommendations and decisions"
+      },
+      {
+        "id": "i03",
+        "text": "Understand how financial decisions impact the team and your organisation’s overall financial position"
+      },
+      {
+        "id": "i04",
+        "text": "Understand and act on financial audit, reporting and compliance obligations"
+      },
+      {
+        "id": "i05",
+        "text": "Be aware of financial risk, reputational risk and how exposed your organisation is to these risks"
+      },
+      {
+        "id": "i06",
+        "text": "Suggest solutions to deal with financial and reputational risks"
+      }
+    ],
+    "Finance|Adept": [
+      {
+        "id": "i01",
+        "text": "Understand core financial terminology, policies and processes, including relevant recurrent and capital financial measures"
+      },
+      {
+        "id": "i02",
+        "text": "Understand how business planning and budgets are affected by the funding allocated to your organisation"
+      },
+      {
+        "id": "i03",
+        "text": "Identify discrepancies or variances in financial and budget reports, and take corrective action"
+      },
+      {
+        "id": "i04",
+        "text": "Know when to seek specialist advice and support and establish relevant relationships to access the appropriate support when needed"
+      },
+      {
+        "id": "i05",
+        "text": "Consider financial implications when you make decisions or prepare business cases"
+      }
+    ],
+    "Finance|Advanced": [
+      {
+        "id": "i01",
+        "text": "Apply a thorough understanding of recurrent and capital financial terminology, policies and processes for planning, forecasting, preparing and managing budgets"
+      },
+      {
+        "id": "i02",
+        "text": "Identify and analyse trends, review data and evaluate business options to ensure business cases are financially sound"
+      },
+      {
+        "id": "i03",
+        "text": "Assess relative cost benefits of various purchasing options"
+      },
+      {
+        "id": "i04",
+        "text": "Promote the role of sound financial management and its impact on organisational effectiveness"
+      },
+      {
+        "id": "i05",
+        "text": "Get specialist financial advice when reviewing and evaluating finance systems and processes"
+      },
+      {
+        "id": "i06",
+        "text": "Respond to financial and risk management audit outcomes, addressing areas of noncompliance in a timely manner"
+      }
+    ],
+    "Finance|Highly Advanced": [
+      {
+        "id": "i01",
+        "text": "Advocate for committed outcomes to be considered when making decisions about prioritising projects and allocating resources"
+      },
+      {
+        "id": "i02",
+        "text": "Define organisational directions and set priorities and business plans that refer to key financial indicators and non-financial committed outcomes"
+      },
+      {
+        "id": "i03",
+        "text": "Anticipate operational and capital needs, and identify the most appropriate financing and funding strategies to meet them"
+      },
+      {
+        "id": "i04",
+        "text": "Ensure your organisation uses appropriate advice from finance and risk professionals to make strategic decisions"
+      },
+      {
+        "id": "i05",
+        "text": "Establish effective governance to ensure financial resources are used ethically and prudently across your organisation"
+      }
+    ],
+    "Technology|Foundational": [
+      {
+        "id": "i01",
+        "text": "Be familiar with and confident when using technology in your role"
+      },
+      {
+        "id": "i02",
+        "text": "Comply with policies for using technology, including records, privacy, communication and document control policies"
+      },
+      {
+        "id": "i03",
+        "text": "Comply with policies for acceptable use of technology, including cyber security, automation and artificial intelligence"
+      },
+      {
+        "id": "i04",
+        "text": "Ask for help when unsure how to use a system or when something doesn’t seem right"
+      }
+    ],
+    "Technology|Intermediate": [
+      {
+        "id": "i01",
+        "text": "Demonstrate a sound understanding of technology relevant to the work unit, and identify and select the most appropriate technology for assigned tasks"
+      },
+      {
+        "id": "i02",
+        "text": "Use available technology to improve individual performance and effectiveness"
+      },
+      {
+        "id": "i03",
+        "text": "Use records, information and knowledge management systems effectively"
+      },
+      {
+        "id": "i04",
+        "text": "Support system improvement initiatives and new technology when it is deployed"
+      },
+      {
+        "id": "i05",
+        "text": "Identify where technology or automation supports tasks, and raise issues when applications may be inappropriate or inaccurate"
+      }
+    ],
+    "Technology|Adept": [
+      {
+        "id": "i01",
+        "text": "Identify opportunities to collaborate using a range of technologies"
+      },
+      {
+        "id": "i02",
+        "text": "Monitor compliance with policies for cyber security and acceptable technology use"
+      },
+      {
+        "id": "i03",
+        "text": "Identify and evaluate how technology supports business strategies and objectives, raising concerns where outputs may be inappropriate"
+      },
+      {
+        "id": "i04",
+        "text": "Monitor compliance with your organisation’s records, information and knowledge management requirements"
+      },
+      {
+        "id": "i05",
+        "text": "Check that outputs from systems and digital tools support objectives and meet expected standards"
+      }
+    ],
+    "Technology|Advanced": [
+      {
+        "id": "i01",
+        "text": "Promote using creative and accessible technology in your organisation"
+      },
+      {
+        "id": "i02",
+        "text": "Actively manage risk to ensure compliance with cyber security and acceptable use of technology, including record keeping, cybersecurity, privacy, and responsible artificial intelligence use"
+      },
+      {
+        "id": "i03",
+        "text": "Keep up to date with new technology and technological trends to understand how using them can support business outcomes"
+      },
+      {
+        "id": "i04",
+        "text": "Seek advice from appropriate subject matter experts about using technology to achieve business strategies and outcomes"
+      },
+      {
+        "id": "i05",
+        "text": "Lead the appropriate use of digital systems, ensuring outputs are aligned with legal, ethical, and organisational standards"
+      }
+    ],
+    "Technology|Highly Advanced": [
+      {
+        "id": "i01",
+        "text": "Maintain current knowledge of the application of emerging and accessible technology and best practices, providing advice and seeking expert advice"
+      },
+      {
+        "id": "i02",
+        "text": "Put governance frameworks in place to ensure technology delivers value, and initiatives that pose unacceptable risks or misalignment are adjusted or stopped"
+      },
+      {
+        "id": "i03",
+        "text": "Establish effective governance to ensure organisational compliance with cyber security and acceptable use of technology policies, including record keeping, cybersecurity, privacy, responsible artificial intelligence use, and single points of failure"
+      },
+      {
+        "id": "i04",
+        "text": "Critically assess business cases that support introducing technology to ensure clear business needs, public value and full assessment of total cost"
+      },
+      {
+        "id": "i05",
+        "text": "Lead system strategies that have clear business cases, make user needs central to design, and ensure strategies are efficient and future-proofed to maximise long-term public value"
+      }
+    ],
+    "Procurement and Contract Management|Foundational": [
+      {
+        "id": "i01",
+        "text": "Comply with basic processes for orders, receipts and payments"
+      },
+      {
+        "id": "i02",
+        "text": "Use basic checking and quality control processes for activities that support procurement and contract management"
+      },
+      {
+        "id": "i03",
+        "text": "Understand the probity principles that apply to purchasing"
+      },
+      {
+        "id": "i04",
+        "text": "Buy in line with delegation procedures"
+      }
+    ],
+    "Procurement and Contract Management|Intermediate": [
+      {
+        "id": "i01",
+        "text": "Understand and follow legal, policy and organisational guidelines and procedures for purchasing"
+      },
+      {
+        "id": "i02",
+        "text": "Conduct delegated purchasing activities in line with procedures"
+      },
+      {
+        "id": "i03",
+        "text": "Work with providers, suppliers and contractors to make sure outcomes meet timelines and quality requirements"
+      }
+    ],
+    "Procurement and Contract Management|Adept": [
+      {
+        "id": "i01",
+        "text": "Follow legal, policy and organisational guidelines and procedures for procurement and contract management"
+      },
+      {
+        "id": "i02",
+        "text": "Write well-structured procurement documents that clearly state the business needs"
+      },
+      {
+        "id": "i03",
+        "text": "Monitor procurement and contract management processes to ensure they are open, transparent and competitive"
+      },
+      {
+        "id": "i04",
+        "text": "Monitor procurement and contract management risks, and take steps to manage or mitigate them when selecting suppliers and overseeing contract performance"
+      },
+      {
+        "id": "i05",
+        "text": "Evaluate tenders and select providers in an objective and rigorous way, in line with relevant guidelines and principles"
+      },
+      {
+        "id": "i06",
+        "text": "Escalate procurement and contract management issues with your supervisor when needed"
+      }
+    ],
+    "Procurement and Contract Management|Advanced": [
+      {
+        "id": "i01",
+        "text": "Ensure employees and contractors follow government and organisational procurement and contract management policies"
+      },
+      {
+        "id": "i02",
+        "text": "Ensure procurement and contract management risks are considered when making contract development and management decisions"
+      },
+      {
+        "id": "i03",
+        "text": "Promote effective risk management in procurement"
+      },
+      {
+        "id": "i04",
+        "text": "Implement effective governance arrangements to monitor provider, supplier and contractor performance against contracted deliverables and outcomes"
+      },
+      {
+        "id": "i05",
+        "text": "Represent your organisation when resolving complex or sensitive disputes with providers, suppliers and contractors"
+      }
+    ],
+    "Procurement and Contract Management|Highly Advanced": [
+      {
+        "id": "i01",
+        "text": "Ensure whole-of-government approaches to procurement and contract management are integrated into your organisation’s policies and practices"
+      },
+      {
+        "id": "i02",
+        "text": "Ensure effective governance processes are in place for your organisation’s procurement and contracting policies, processes and outcomes"
+      },
+      {
+        "id": "i03",
+        "text": "Monitor and evaluate compliance and the effectiveness of procurement and contract management within your organisation"
+      },
+      {
+        "id": "i04",
+        "text": "Promote continuous improvement through evaluation of procurement outcomes and risk controls"
+      },
+      {
+        "id": "i05",
+        "text": "Champion responsible procurement aligned with government priorities and long-term public value"
+      }
+    ],
+    "Project Management|Foundational": [
+      {
+        "id": "i01",
+        "text": "Understand project goals, steps to be undertaken and expected outcomes"
+      },
+      {
+        "id": "i02",
+        "text": "Plan and deliver tasks in line with agreed project milestones and timeframes"
+      },
+      {
+        "id": "i03",
+        "text": "Check progress against agreed milestones and timeframes, and seek help to overcome barriers"
+      },
+      {
+        "id": "i04",
+        "text": "Participate in project planning and provide feedback on progress and potential improvements to project processes"
+      }
+    ],
+    "Project Management|Intermediate": [
+      {
+        "id": "i01",
+        "text": "Research and analyse data at a basic level to inform and support the achievement of project deliverables"
+      },
+      {
+        "id": "i02",
+        "text": "Contribute to developing project documents and resource estimates"
+      },
+      {
+        "id": "i03",
+        "text": "Contribute to reviews of progress, outcomes and future improvements"
+      },
+      {
+        "id": "i04",
+        "text": "Identify when projects differ from their plans and tell your supervisor"
+      }
+    ],
+    "Project Management|Adept": [
+      {
+        "id": "i01",
+        "text": "Understand all components of the project management process, including the need for change management to achieve business benefits"
+      },
+      {
+        "id": "i02",
+        "text": "Prepare clear project proposals and accurate estimates of required costs and resources"
+      },
+      {
+        "id": "i03",
+        "text": "Establish performance outcomes and measures for key project goals, and define monitoring, reporting and communication requirements"
+      },
+      {
+        "id": "i04",
+        "text": "Identify and evaluate risks associated with the project and develop mitigation strategies"
+      },
+      {
+        "id": "i05",
+        "text": "Identify and consult with stakeholders, including people with lived experience to inform the project strategy"
+      },
+      {
+        "id": "i06",
+        "text": "Communicate the project’s objectives and its expected benefits"
+      },
+      {
+        "id": "i07",
+        "text": "Monitor the completion of project milestones against goals and take steps to address any problems"
+      },
+      {
+        "id": "i08",
+        "text": "Evaluate progress and identify improvements to inform future projects"
+      }
+    ],
+    "Project Management|Advanced": [
+      {
+        "id": "i01",
+        "text": "Prepare and review project scope and business cases for projects with multiple interdependencies"
+      },
+      {
+        "id": "i02",
+        "text": "Use key subject matter experts’ knowledge to inform project plans and directions"
+      },
+      {
+        "id": "i03",
+        "text": "Design and implement effective stakeholder communication strategies for all project stages"
+      },
+      {
+        "id": "i04",
+        "text": "Monitor project completion and implement effective and rigorous project evaluation methodologies to inform future planning"
+      },
+      {
+        "id": "i05",
+        "text": "Develop strategies to correct projects if they vary from their plans"
+      },
+      {
+        "id": "i06",
+        "text": "Manage transitions between project stages and ensure any changes to projects are consistent with organisational goals"
+      },
+      {
+        "id": "i07",
+        "text": "Participate in governance processes, such as project steering groups"
+      }
+    ],
+    "Project Management|Highly Advanced": [
+      {
+        "id": "i01",
+        "text": "Ensure your organisation has systems and effective governance processes in place for project management"
+      },
+      {
+        "id": "i02",
+        "text": "Make decisions to accept projects based on business cases"
+      },
+      {
+        "id": "i03",
+        "text": "Understand the broader context to inform project directions and mitigate risk"
+      },
+      {
+        "id": "i04",
+        "text": "Obtain key stakeholders’ commitment to major project strategies, including cross-organisational initiatives, and ensure ongoing communication"
+      },
+      {
+        "id": "i05",
+        "text": "Ensure your organisation manages project risks effectively and has strategies to respond when projects differ from their plans"
+      },
+      {
+        "id": "i06",
+        "text": "Lead the changes needed to achieve the business benefits of the project"
+      },
+      {
+        "id": "i07",
+        "text": "Ensure project management decisions consider interdependencies between projects, programs and initiatives"
+      }
+    ],
+    "Manage and Develop People|Foundational": [
+      {
+        "id": "i01",
+        "text": "Clarify the work required, and expected behaviours and outputs"
+      },
+      {
+        "id": "i02",
+        "text": "Clearly communicate team members’ roles and responsibilities"
+      },
+      {
+        "id": "i03",
+        "text": "Contribute to developing team capability and recognise potential in your people"
+      },
+      {
+        "id": "i04",
+        "text": "Recognise good performance, give regular constructive feedback, and support your team in line with their development needs"
+      },
+      {
+        "id": "i05",
+        "text": "Identify appropriate learning opportunities for team members"
+      },
+      {
+        "id": "i06",
+        "text": "Be a role model for inclusive behaviours and practices, demonstrating awareness of cultural differences"
+      },
+      {
+        "id": "i07",
+        "text": "Recognise performance issues that need to be addressed and seek appropriate advice"
+      },
+      {
+        "id": "i08",
+        "text": "Create opportunities for all team members to contribute"
+      }
+    ],
+    "Manage and Develop People|Intermediate": [
+      {
+        "id": "i01",
+        "text": "Collaborate with your team to set clear performance standards and deadlines in line with established performance development frameworks"
+      },
+      {
+        "id": "i02",
+        "text": "Look for ways to develop team capability and recognise and develop individual potential"
+      },
+      {
+        "id": "i03",
+        "text": "Be constructive and build on strengths by giving timely feedback that people can act on"
+      },
+      {
+        "id": "i04",
+        "text": "Identify and act on opportunities to coach and mentor others"
+      },
+      {
+        "id": "i05",
+        "text": "Recognise performance issues that need to be dealt with and work promptly to resolve them"
+      },
+      {
+        "id": "i06",
+        "text": "Effectively support and manage team members who are working flexibly and in different locations"
+      },
+      {
+        "id": "i07",
+        "text": "Create a safe environment that considers and respects team members’ individual differences, backgrounds and cultures"
+      },
+      {
+        "id": "i08",
+        "text": "Reflect on feedback about your management style and potential areas where you can improve"
+      }
+    ],
+    "Manage and Develop People|Adept": [
+      {
+        "id": "i01",
+        "text": "Define and clearly communicate roles, responsibilities and performance standards to achieve team outcomes"
+      },
+      {
+        "id": "i02",
+        "text": "Adjust performance development processes to meet the diverse abilities and needs of individuals and teams"
+      },
+      {
+        "id": "i03",
+        "text": "Develop work plans that consider capability, strengths and opportunities for development"
+      },
+      {
+        "id": "i04",
+        "text": "Be aware of the effects of bias when managing team members"
+      },
+      {
+        "id": "i05",
+        "text": "Seek feedback about your management capabilities and develop strategies to improve on them"
+      },
+      {
+        "id": "i06",
+        "text": "Address and resolve team and individual performance issues, including unsatisfactory performance, promptly and effectively"
+      },
+      {
+        "id": "i07",
+        "text": "Monitor and report on team performance in line with established performance development frameworks"
+      },
+      {
+        "id": "i08",
+        "text": "Develop positive relationships to ensure cultural safety and trust between team members"
+      }
+    ],
+    "Manage and Develop People|Advanced": [
+      {
+        "id": "i01",
+        "text": "Refine roles and responsibilities over time to achieve better business outcomes"
+      },
+      {
+        "id": "i02",
+        "text": "Recognise talent, develop team capability and succession plan"
+      },
+      {
+        "id": "i03",
+        "text": "Coach and mentor staff and encourage professional development and continuous learning"
+      },
+      {
+        "id": "i04",
+        "text": "Prioritise dealing with team and individual performance issues and ensure your organisation uses a consistent approach"
+      },
+      {
+        "id": "i05",
+        "text": "Implement performance development frameworks to align workforce capability with your organisation’s current and future priorities and objectives"
+      },
+      {
+        "id": "i06",
+        "text": "Develop systems to promote cultural capability as a means of ensuring the cultural safety of all colleagues"
+      }
+    ],
+    "Manage and Develop People|Highly Advanced": [
+      {
+        "id": "i01",
+        "text": "Ensure performance development frameworks are in place to manage staff performance, drive the development of organisational capability and undertake succession planning"
+      },
+      {
+        "id": "i02",
+        "text": "Lead the development of executive capability and ensure effective succession management practices"
+      },
+      {
+        "id": "i03",
+        "text": "Implement effective approaches to identify and develop talent across your organisation"
+      },
+      {
+        "id": "i04",
+        "text": "Encourage a culture of continuous learning and leadership that values constructive feedback and new experiences"
+      },
+      {
+        "id": "i05",
+        "text": "Drive a culture of high performance and ensure performance issues are addressed as a priority"
+      },
+      {
+        "id": "i06",
+        "text": "Set an example to others and encourage teams to build an organisational culture of care, belonging and trust"
+      },
+      {
+        "id": "i07",
+        "text": "Monitor and evaluate cultural capability as a central part of development efforts"
+      },
+      {
+        "id": "i08",
+        "text": "Set an example by regularly giving and asking for constructive feedback and participating in new experiences"
+      }
+    ],
+    "Inspire Direction and Purpose|Foundational": [
+      {
+        "id": "i01",
+        "text": "Help team members to understand your organisation’s strategic directions"
+      },
+      {
+        "id": "i02",
+        "text": "Ensure team members understand your organisation’s policies and services"
+      },
+      {
+        "id": "i03",
+        "text": "Ensure team members understand how their activities align with business objectives and your organisation’s performance"
+      },
+      {
+        "id": "i04",
+        "text": "Recognise and acknowledge team members’ high-quality work and effort"
+      }
+    ],
+    "Inspire Direction and Purpose|Intermediate": [
+      {
+        "id": "i01",
+        "text": "Help the team or business unit to understand your organisation’s strategic direction and explain the reasons behind decisions"
+      },
+      {
+        "id": "i02",
+        "text": "Ensure team and business unit goals achieve business outcomes that align with organisational policies"
+      },
+      {
+        "id": "i03",
+        "text": "Ensure team members understand how their activities create value for your organisation, customers and stakeholders"
+      },
+      {
+        "id": "i04",
+        "text": "Encourage team members to strive for ongoing performance improvement"
+      },
+      {
+        "id": "i05",
+        "text": "Recognise and acknowledge high performance in individuals and teams"
+      }
+    ],
+    "Inspire Direction and Purpose|Adept": [
+      {
+        "id": "i01",
+        "text": "Promote a sense of purpose, and help the team to understand your organisation’s strategic direction and customers and stakeholder needs"
+      },
+      {
+        "id": "i02",
+        "text": "Translate broad organisational strategy and goals into tangible team goals and explain the links for the team"
+      },
+      {
+        "id": "i03",
+        "text": "Ensure team goals and outcomes fulfil government priorities and create value for customers and stakeholders"
+      },
+      {
+        "id": "i04",
+        "text": "Work to remove barriers to achieving goals"
+      }
+    ],
+    "Inspire Direction and Purpose|Advanced": [
+      {
+        "id": "i01",
+        "text": "Help others to understand the links between government policy, organisational goals and public value"
+      },
+      {
+        "id": "i02",
+        "text": "Present information in an engaging way to build a shared sense of direction, clarify priorities and goals, and inspire and prepare others to achieve them"
+      },
+      {
+        "id": "i03",
+        "text": "Work with others to translate strategic direction into operational goals and build a shared understanding of the link between your organisation’s goals and core business outcomes"
+      },
+      {
+        "id": "i04",
+        "text": "Create opportunities for recognising and celebrating high performance at the individual and team level"
+      },
+      {
+        "id": "i05",
+        "text": "Inspire confidence and cultivate an attitude of openness and curiosity when tackling future challenges"
+      }
+    ],
+    "Inspire Direction and Purpose|Highly Advanced": [
+      {
+        "id": "i01",
+        "text": "Champion the organisational vision and strategy, and communicate the way forward to achieve the vision and strategy"
+      },
+      {
+        "id": "i02",
+        "text": "Create a culture of confidence and trust in your organisation’s future direction"
+      },
+      {
+        "id": "i03",
+        "text": "Generate enthusiasm and commitment to goals and ensure all levels of the organisation understand the goals"
+      },
+      {
+        "id": "i04",
+        "text": "Communicate the scope and expected outcomes of organisational strategies"
+      },
+      {
+        "id": "i05",
+        "text": "Celebrate organisational success and high performance, and implement initiatives to maintain morale"
+      }
+    ],
+    "Optimise Business Outcomes|Foundational": [
+      {
+        "id": "i01",
+        "text": "Keep your team members informed of the reasons for decisions, so this can inform their work"
+      },
+      {
+        "id": "i02",
+        "text": "Ensure team members use resources effectively to maximise business outcomes"
+      },
+      {
+        "id": "i03",
+        "text": "Ensure team members understand and inform customers about relevant processes, practices and decisions"
+      },
+      {
+        "id": "i04",
+        "text": "Ensure team members understand business principles to complete work tasks effectively"
+      },
+      {
+        "id": "i05",
+        "text": "Ensure your team meets its agreed goals and standards"
+      }
+    ],
+    "Optimise Business Outcomes|Intermediate": [
+      {
+        "id": "i01",
+        "text": "Develop team and business unit plans that consider team capabilities and strengths to meet current and future business needs"
+      },
+      {
+        "id": "i02",
+        "text": "Plan and monitor resource allocation effectively to achieve team and business unit goals"
+      },
+      {
+        "id": "i03",
+        "text": "When planning resources, consider the attraction and retention of people with diverse cultures, backgrounds and experiences"
+      },
+      {
+        "id": "i04",
+        "text": "Ensure team members understand and apply public sector business principles"
+      },
+      {
+        "id": "i05",
+        "text": "Participate in wider organisational workforce planning to ensure capable resources are available"
+      }
+    ],
+    "Optimise Business Outcomes|Adept": [
+      {
+        "id": "i01",
+        "text": "Initiate and develop longer term goals and plans to guide the team’s work in line with organisational objectives"
+      },
+      {
+        "id": "i02",
+        "text": "Consider impacts of industry trends when planning and allocating resources to achieve business outcomes"
+      },
+      {
+        "id": "i03",
+        "text": "When planning resources, implement processes that encourage the attraction and retention of people with diverse cultures, backgrounds and experiences"
+      },
+      {
+        "id": "i04",
+        "text": "Ensure team members base their decisions on a sound understanding of public sector business and risk management principles"
+      },
+      {
+        "id": "i05",
+        "text": "Monitor performance against standards and keep others informed about progress and performance outcomes"
+      }
+    ],
+    "Optimise Business Outcomes|Advanced": [
+      {
+        "id": "i01",
+        "text": "Develop and implement strategic and operational workforce planning practices and initiatives to achieve current and future business goals"
+      },
+      {
+        "id": "i02",
+        "text": "Remove any barriers to recruiting and retaining people with diverse cultures, backgrounds and experiences"
+      },
+      {
+        "id": "i03",
+        "text": "Encourage staff to take calculated risks to support innovation, adaptability and continuous improvement"
+      },
+      {
+        "id": "i04",
+        "text": "Align systems and processes to encourage improved performance and outcomes"
+      },
+      {
+        "id": "i05",
+        "text": "Create a workplace culture that encourages people to learn from their mistakes and set an example by doing this yourself"
+      }
+    ],
+    "Optimise Business Outcomes|Highly Advanced": [
+      {
+        "id": "i01",
+        "text": "Ensure your organisational structure is aligned with your organisation’s goals and responds to change"
+      },
+      {
+        "id": "i02",
+        "text": "Optimise outcomes through strategic workforce planning and resource utilisation aligned with the government’s objectives"
+      },
+      {
+        "id": "i03",
+        "text": "Align workforce resources and talent with organisational priorities"
+      },
+      {
+        "id": "i04",
+        "text": "Set clear boundaries and freedoms for risk-taking in your organisation"
+      },
+      {
+        "id": "i05",
+        "text": "Hold yourself and others accountable for implementing and maintaining inclusive workforce management practices"
+      }
+    ],
+    "Manage Reform and Change|Foundational": [
+      {
+        "id": "i01",
+        "text": "Support change initiatives and help team members to understand the purpose and impact of change initiatives"
+      },
+      {
+        "id": "i02",
+        "text": "Share information with team members to help them understand and manage uncertainty and change"
+      },
+      {
+        "id": "i03",
+        "text": "Recognise barriers to change and support your team to accept and facilitate change"
+      },
+      {
+        "id": "i04",
+        "text": "Recognise others will have different views about change"
+      }
+    ],
+    "Manage Reform and Change|Intermediate": [
+      {
+        "id": "i01",
+        "text": "Promote change processes and communicate change initiatives to the team or business unit"
+      },
+      {
+        "id": "i02",
+        "text": "Respond flexibly to uncertainty and changing priorities"
+      },
+      {
+        "id": "i03",
+        "text": "Support others to manage uncertainty and change"
+      }
+    ],
+    "Manage Reform and Change|Adept": [
+      {
+        "id": "i01",
+        "text": "Support teams to develop new ways to work and generate new ideas for dealing with challenges"
+      },
+      {
+        "id": "i02",
+        "text": "Actively promote change processes to staff and participate in communicating change initiatives across various levels within your organisation"
+      },
+      {
+        "id": "i03",
+        "text": "Provide guidance, coaching and direction to others who are managing uncertainty and change"
+      },
+      {
+        "id": "i04",
+        "text": "Encourage staff to participate in change processes and provide guidance, coaching and support"
+      },
+      {
+        "id": "i05",
+        "text": "Identify workplace cultural barriers to change and implement strategies to manage these barriers"
+      },
+      {
+        "id": "i06",
+        "text": "Involve employees in decisions that will affect them"
+      }
+    ],
+    "Manage Reform and Change|Advanced": [
+      {
+        "id": "i01",
+        "text": "Clarify the purpose and benefits of continuous improvement for staff and provide coaching and leadership in times of uncertainty"
+      },
+      {
+        "id": "i02",
+        "text": "Help others to address emerging challenges and risks and build support for change initiatives"
+      },
+      {
+        "id": "i03",
+        "text": "Translate change initiatives into practical strategies and explain these to staff, including their role in implementing them"
+      },
+      {
+        "id": "i04",
+        "text": "Implement structured change management processes to identify and develop responses to workplace cultural barriers"
+      },
+      {
+        "id": "i05",
+        "text": "Create an environment where people are encouraged to share different views"
+      }
+    ],
+    "Manage Reform and Change|Highly Advanced": [
+      {
+        "id": "i01",
+        "text": "Define high-level goals to build a culture of continuous improvement and translate these into practical implementation strategies"
+      },
+      {
+        "id": "i02",
+        "text": "Build staff support for and commitment to announced change, and plan and prepare for long-term organisational change, with a focus on the wider context"
+      },
+      {
+        "id": "i03",
+        "text": "Create an organisational culture that actively seeks opportunities to improve"
+      },
+      {
+        "id": "i04",
+        "text": "Anticipate, plan for and address workplace cultural barriers to change at an organisational level"
+      },
+      {
+        "id": "i05",
+        "text": "Develop systems and practices that create a culturally safe environment"
+      }
+    ]
+  },
+  "indicator_source_confirmed": true,
+  "sources": {
+    "summaries": "Capability_summary.xlsx / Summaries",
+    "indicators": "Career Pathways Explorer/BehaviouralDescriptors.xlsx / Descriptors (user supplied)"
+  },
+  "reference_warnings": []
+}

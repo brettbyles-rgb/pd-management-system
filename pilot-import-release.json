@@ -1,0 +1,10 @@
+{
+  "base": "work\\work-item-release-v11-deploy",
+  "files": {
+    "src/pd_extractor/work_item_pilot.py": "366398f6fa032e225d0c0dfdffd3825000169a638afa68093f249c2a452abb78",
+    "src/pd_extractor/work_item_review.py": "2cf83f78054b0bcfa074ba9bd26455a94887af388b59e7060125f3029832b5d5",
+    "src/pd_extractor/work_item_api.py": "fcf00d1be195e464b0c22e9b3950ca10e1f4c23263a0d881829b2e81f4bc0f50",
+    "src/pd_extractor/templates/work_item_review.html": "29b66968fb9eb8b95a93272e3b5315ae597380a8fef07fc5cf2f696fefac84bc"
+  },
+  "migration_required": false
+}

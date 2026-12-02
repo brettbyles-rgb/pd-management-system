@@ -1,0 +1,8 @@
+{
+  "base": "retired-search-20261026",
+  "changed_files": [
+    "src/pd_extractor/templates/work_item_review.html"
+  ],
+  "migration_required": false,
+  "sha256": "76f5ee89868165c8dbf528dc5e681d789c758964c11acce6ffd8d1a220c320e8"
+}

@@ -1,0 +1,2423 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Pathways — proof of concept</title>
+<style>
+/* ============================================================
+   CAREER PATHWAYS — PROOF OF CONCEPT
+   Visual language aligned to the HR Role Console / mapping-assistant:
+   navy ink, purple primary, teal secondary, off-white page,
+   white panels, hairline borders.
+
+   Distance is encoded by exactly three colours, and those three
+   colours are the only ones in the legend. Family is never encoded
+   by colour — it is written in words.
+   ============================================================ */
+
+:root{
+  --ink:#05284a;
+  --purple:#4b1482;
+  --teal:#0f6e86;
+  --slate:#5b6b7f;
+  --page:#f4f7fb;
+  --panel:#ffffff;
+  --line:#dbe3ee;
+  --line-soft:#eaeff6;
+  --muted:#5d7085;
+  --muted-2:#8798aa;
+  --canvas:#062f52;
+  --canvas-2:#04203f;
+  --focus:#4b1482;
+  --r:10px;
+  --shadow:0 1px 2px rgba(5,40,74,.06), 0 8px 24px rgba(5,40,74,.06);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html,body{height:100%}
+body{
+  font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:var(--page);
+  color:var(--ink);
+  font-size:15px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  display:flex;
+  flex-direction:column;
+  min-height:100%;
+}
+
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:none}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
+
+.eyebrow{
+  font-size:10.5px;font-weight:700;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--muted-2);
+}
+
+/* ---------- App chrome ---------- */
+.appbar{
+  display:flex;align-items:center;gap:14px;
+  padding:14px 22px;background:var(--panel);
+  border-bottom:1px solid var(--line);
+  flex-shrink:0;
+}
+.mark{
+  width:30px;height:30px;border-radius:8px;background:var(--ink);
+  display:grid;place-items:center;flex-shrink:0;
+}
+.mark svg{width:15px;height:15px}
+.brand strong{display:block;font-size:13.5px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.brand span{display:block;font-size:11px;color:var(--muted-2);letter-spacing:.04em}
+.appbar .spacer{flex:1}
+
+.chip-role[hidden]{display:none}
+.chip-role{
+  display:flex;align-items:center;gap:10px;
+  padding:6px 8px 6px 12px;border:1px solid var(--line);
+  border-radius:999px;background:var(--page);max-width:min(46vw,420px);
+}
+.chip-role .lbl{font-size:10px;color:var(--muted-2);letter-spacing:.1em;text-transform:uppercase;flex-shrink:0}
+.chip-role .val{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip-role button{
+  font-size:12px;font-weight:600;color:var(--purple);
+  padding:4px 10px;border-radius:999px;border:1px solid #e0d5ee;background:#fff;flex-shrink:0;
+}
+.chip-role button:hover{background:#f6f1fc}
+
+.poc-tag{
+  font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--teal);border:1px solid #cfe4ea;background:#f0f8fa;
+  padding:4px 9px;border-radius:5px;
+}
+
+/* ---------- Stage ---------- */
+.stage{flex:1;display:flex;min-height:0;position:relative}
+
+/* ================= FRONT DOOR ================= */
+.frontdoor{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  padding:min(9vh,84px) 24px 40px;overflow-y:auto;
+}
+.fd-inner{width:100%;max-width:620px}
+.fd-inner h1{
+  font-size:clamp(26px,3.4vw,36px);font-weight:700;letter-spacing:-.025em;
+  line-height:1.15;margin:14px 0 10px;
+}
+.fd-inner .lede{font-size:16px;color:var(--muted);max-width:46ch;margin-bottom:26px}
+
+.search-wrap{position:relative}
+.search-field{
+  display:flex;align-items:center;gap:11px;background:var(--panel);
+  border:1px solid var(--line);border-radius:12px;padding:0 14px;
+  box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s;
+}
+.search-field:focus-within{border-color:var(--purple);box-shadow:0 0 0 3px rgba(75,20,130,.1)}
+.search-field svg{width:17px;height:17px;color:var(--muted-2);flex-shrink:0}
+.search-field input{
+  flex:1;border:none;outline:none;background:none;font:inherit;
+  font-size:16px;padding:15px 0;color:var(--ink);
+}
+.search-field input::placeholder{color:var(--muted-2)}
+.search-field .clear{color:var(--muted-2);font-size:19px;line-height:1;padding:4px 2px}
+
+.results{
+  margin-top:8px;background:var(--panel);border:1px solid var(--line);
+  border-radius:12px;box-shadow:var(--shadow);overflow:hidden;
+  max-height:min(46vh,380px);overflow-y:auto;
+}
+.results:empty{display:none}
+.res-row{
+  display:flex;align-items:baseline;gap:12px;width:100%;text-align:left;
+  padding:11px 15px;border-bottom:1px solid var(--line-soft);
+}
+.res-row:last-child{border-bottom:none}
+.res-row:hover,.res-row[aria-selected="true"]{background:#f7f4fd}
+.res-row[aria-selected="true"]{box-shadow:inset 3px 0 0 var(--purple)}
+.res-row .t{font-size:14px;font-weight:600;flex:1;min-width:0;letter-spacing:-.005em}
+.res-row .t mark{background:#efe4fb;color:var(--purple);border-radius:2px;padding:0 1px}
+.res-row .meta{font-size:11.5px;color:var(--muted-2);white-space:nowrap;flex-shrink:0}
+.res-row .grade{
+  font-size:11px;font-weight:600;color:var(--muted);background:var(--page);
+  border:1px solid var(--line);border-radius:4px;padding:1px 6px;
+  font-variant-numeric:tabular-nums;flex-shrink:0;
+}
+.res-empty{padding:15px;font-size:13.5px;color:var(--muted)}
+
+.fd-hint{margin-top:16px;font-size:12.5px;color:var(--muted-2)}
+.fd-suggest{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.fd-suggest button{
+  font-size:12.5px;padding:6px 12px;border:1px solid var(--line);
+  border-radius:999px;background:var(--panel);color:var(--ink);
+}
+.fd-suggest button:hover{border-color:var(--purple);color:var(--purple)}
+.fd-privacy{margin-top:30px;font-size:12px;color:var(--muted-2);display:flex;gap:7px;align-items:center}
+.fd-privacy svg{width:13px;height:13px;flex-shrink:0}
+
+/* ================= EXPLORER ================= */
+.explorer{flex:1;display:flex;min-height:0}
+
+/* ---- Walk panel ----
+   Width-driven in every state so the reveal (wide walk + teaser  ->  slim rail
+   + full map) animates as a single smooth width transition. */
+/* ================= SCANNING INTERSTITIAL ================= */
+.scan{
+  flex:1;display:flex;align-items:center;justify-content:center;
+  padding:32px 24px;cursor:pointer;
+}
+.scan{position:relative}
+.scan-card{
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  max-width:440px;width:100%;animation:scan-in .4s ease both;
+}
+@keyframes scan-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.scan-motif{width:132px;height:132px;margin-bottom:22px}
+.scan-motif svg{width:100%;height:100%;overflow:visible}
+.s-ring{fill:none;stroke:var(--line);stroke-width:1;stroke-dasharray:3 5;transform-box:view-box;transform-origin:60px 60px;animation:s-pulse 2.4s ease-in-out infinite}
+.s-ring:nth-of-type(2){animation-delay:.4s}
+@keyframes s-pulse{0%,100%{opacity:.5}50%{opacity:1}}
+.s-sweep{stroke:var(--teal);stroke-width:2;stroke-linecap:round;transform-box:view-box;transform-origin:60px 60px;animation:s-rot 1.7s linear infinite;opacity:.7}
+@keyframes s-rot{to{transform:rotate(360deg)}}
+.s-hub{fill:var(--ink)}
+.s-dot{opacity:0;transform-box:view-box;transform-origin:center;animation:s-pop .5s ease both}
+@keyframes s-pop{0%{opacity:0;transform:scale(.3)}60%{opacity:1;transform:scale(1.25)}100%{opacity:1;transform:scale(1)}}
+.scan .eyebrow{color:var(--muted-2)}
+.scan-role{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:8px 0 24px;color:var(--ink)}
+.scan-lines{list-style:none;display:flex;flex-direction:column;gap:11px;width:100%;max-width:360px;text-align:left}
+.scan-line{
+  display:flex;align-items:center;gap:11px;font-size:13.5px;color:var(--muted);
+  opacity:0;animation:scan-line-in .45s ease forwards;
+}
+@keyframes scan-line-in{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+.s-tick{
+  width:20px;height:20px;border-radius:50%;background:#e6f2f5;color:var(--teal);
+  display:grid;place-items:center;flex-shrink:0;transform:scale(0);
+  animation:s-tick-in .32s cubic-bezier(.2,.9,.3,1.3) forwards;animation-delay:inherit;
+}
+.s-tick svg{width:11px;height:11px}
+@keyframes s-tick-in{to{transform:scale(1)}}
+.scan-line:last-child{color:var(--ink);font-weight:600}
+.scan-skip{
+  margin-top:26px;font-size:12.5px;font-weight:600;color:var(--muted-2);
+  padding:6px 14px;border:1px solid var(--line);border-radius:999px;
+}
+.scan-skip:hover{border-color:var(--muted-2);color:var(--muted)}
+@media (max-width:860px){ .scan-role{font-size:19px} }
+
+/* ================= EXPLORER ================= */
+.explorer{--teaser:172px}
+.walk{
+  flex:0 0 auto;width:396px;background:var(--panel);
+  border-right:1px solid var(--line);display:flex;flex-direction:column;
+  transition:width .45s cubic-bezier(.22,.61,.36,1);
+}
+.explorer.pre .walk{width:calc(100% - var(--teaser))}   /* pre-reveal: walk holds the stage */
+.walk.slim{width:56px}
+/* Pre-reveal the walk is very wide, so the reading column is centred and capped. */
+.explorer.pre .walk-body,.explorer.pre .walk-foot{max-width:600px;margin-inline:auto;width:100%}
+.explorer.pre .privacy{max-width:600px;margin-inline:auto;width:100%}
+.walk-body{
+  flex:1;display:flex;flex-direction:column;padding:22px 26px 0;
+  min-height:0;overflow-y:auto;
+}
+.walk.slim .walk-body,.walk.slim .walk-foot{display:none}
+
+.rail{display:flex;gap:5px;margin-bottom:20px;flex-shrink:0}
+.rail i{flex:1;height:3px;border-radius:2px;background:var(--line);transition:background .3s}
+.rail i.on{background:var(--purple)}
+
+.step-h{font-size:22px;font-weight:700;line-height:1.24;letter-spacing:-.022em;margin-bottom:12px}
+.step-h.small{font-size:18px}
+.step-p{font-size:14.5px;color:var(--muted);line-height:1.6}
+.step-mid{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:14%}
+
+.hook-from{
+  display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;
+  font-size:11.5px;color:var(--muted-2);
+}
+.hook-from b{color:var(--ink);font-weight:600}
+
+.acts{display:flex;flex-direction:column;gap:7px;margin-top:4px}
+.act{
+  display:flex;gap:10px;align-items:flex-start;padding:10px 12px;
+  border:1px solid var(--line);border-radius:var(--r);background:var(--panel);
+}
+.act .ic{
+  width:19px;height:19px;border-radius:5px;display:grid;place-items:center;
+  flex-shrink:0;margin-top:1px;
+}
+.act .ic svg{width:11px;height:11px}
+.act .ic.have{background:#e6f2f5;color:var(--teal)}
+.act .ic.new{background:#f0e8fa;color:var(--purple)}
+.act p{font-size:13.5px;line-height:1.45}
+.act .sub{font-size:11.5px;color:var(--muted-2);margin-top:2px}
+
+.note{
+  margin-top:14px;font-size:13px;color:var(--teal);font-weight:600;
+}
+.honest{
+  margin-top:16px;padding:12px 14px;background:var(--page);
+  border:1px solid var(--line);border-left:3px solid var(--purple);
+  border-radius:0 var(--r) var(--r) 0;
+}
+.honest .eyebrow{margin-bottom:4px;color:var(--purple)}
+.honest p{font-size:13px;color:var(--muted);line-height:1.55}
+
+.walk-foot{
+  display:flex;gap:9px;padding:16px 26px 12px;border-top:1px solid var(--line-soft);
+  flex-shrink:0;
+}
+.btn{
+  border-radius:9px;padding:11px 16px;font-size:13.5px;font-weight:600;
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  transition:background .15s,border-color .15s;
+}
+.btn svg{width:14px;height:14px;flex-shrink:0}
+.btn.primary{background:var(--purple);color:#fff}
+.btn.primary:hover{background:#3d0f6d}
+.btn.ghost{border:1px solid var(--line);color:var(--ink);background:var(--panel)}
+.btn.ghost:hover{border-color:var(--muted-2)}
+.btn.wide{width:100%;justify-content:flex-start;margin-bottom:8px;padding:13px 15px;text-align:left}
+.btn.wide span{flex:1}
+.btn.reveal{background:var(--teal);color:#fff}
+.btn.reveal:hover{background:#0c5c70}
+.btn.grow{flex:1}
+.privacy{padding:0 26px 14px;font-size:11.5px;color:var(--muted-2);flex-shrink:0}
+
+.walk-back,.scan-back{
+  display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;
+  color:var(--muted);padding:4px 0;align-self:flex-start;
+}
+.walk-back{margin-bottom:16px}
+.walk-back svg,.scan-back svg{width:14px;height:14px}
+.walk-back:hover,.scan-back:hover{color:var(--purple)}
+.scan-back{position:absolute;top:20px;left:22px;color:var(--muted-2)}
+.hook-swap{
+  margin-top:20px;font-size:12.5px;font-weight:600;color:var(--purple);
+  align-self:flex-start;padding:2px 0;border-bottom:1px solid transparent;
+}
+.hook-swap:hover{border-bottom-color:var(--purple)}
+
+/* refinement chips (shared by the walk step 4 and the map popover) */
+.refine-inline{margin-top:16px;padding-top:16px;border-top:1px solid var(--line-soft)}
+.refine-inline .eyebrow{display:block;margin-bottom:13px;color:var(--muted-2)}
+.refine-row{margin-bottom:12px}
+.refine-row:last-child{margin-bottom:0}
+.refine-q{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.refine-opts{display:flex;flex-wrap:wrap;gap:6px}
+.rchip{
+  font-size:12px;padding:6px 11px;border:1px solid var(--line);border-radius:999px;
+  background:var(--panel);color:var(--muted);transition:background .12s,border-color .12s,color .12s;
+}
+.rchip:hover{border-color:var(--purple);color:var(--purple)}
+.rchip.on{background:var(--purple);border-color:var(--purple);color:#fff}
+
+.slim-tab{
+  display:none;flex-direction:column;align-items:center;gap:14px;
+  padding:18px 0;width:100%;height:100%;
+}
+.walk.slim .slim-tab{display:flex}
+.slim-tab .ic{width:30px;height:30px;border-radius:8px;background:var(--purple);display:grid;place-items:center}
+.slim-tab .ic svg{width:14px;height:14px}
+.slim-tab .vert{
+  writing-mode:vertical-rl;font-size:11px;font-weight:600;letter-spacing:.08em;
+  color:var(--muted);text-transform:uppercase;
+}
+
+/* ---- Map ---- */
+:root{--landscape:radial-gradient(120% 95% at 50% 44%, #ffffff 0%, #eef3fa 55%, #e4ecf6 100%)}
+.map{flex:1 1 auto;position:relative;min-width:0;overflow:hidden;
+  background:var(--landscape);
+}
+.map-grid{display:none}
+.map-vignette{
+  position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(78% 68% at 50% 46%, transparent 60%, rgba(5,40,74,.06) 100%);
+}
+
+.map-top{
+  position:absolute;top:0;left:0;right:0;display:flex;align-items:flex-start;
+  justify-content:space-between;gap:16px;padding:16px 18px;z-index:6;pointer-events:none;
+}
+.map-top .eyebrow{color:var(--muted-2)}
+.map-here{font-size:14px;font-weight:700;color:var(--ink);letter-spacing:-.01em;margin-top:3px}
+.map-sub{font-size:11.5px;color:var(--muted);margin-top:1px}
+
+.batchcol{position:relative;display:flex;flex-direction:column;align-items:flex-end;gap:6px;pointer-events:none}
+.batchcap{font-size:10.5px;color:var(--muted);letter-spacing:.02em}
+.maprow{display:flex;align-items:center;gap:10px;justify-content:flex-end;pointer-events:auto}
+.refine-btn{
+  display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;
+  color:var(--muted);border:1px solid var(--line);border-radius:999px;
+  padding:5px 11px 5px 9px;background:rgba(255,255,255,.85);pointer-events:auto;box-shadow:var(--shadow);
+}
+.refine-btn:hover,.refine-btn.open{background:#fff;color:var(--ink)}
+.refine-btn.active{border-color:var(--teal);color:var(--teal);background:#effafb}
+.refine-btn svg{width:12px;height:12px}
+.map-hint{
+  position:absolute;inset:0;z-index:14;display:grid;place-items:center;
+  padding:24px;background:rgba(228,236,246,.66);backdrop-filter:blur(2px);
+  animation:mh-in .35s ease both;
+}
+@keyframes mh-in{from{opacity:0}to{opacity:1}}
+.map-hint-card{
+  max-width:360px;background:var(--panel);border:1px solid var(--line);
+  border-radius:14px;box-shadow:var(--shadow);padding:22px 22px 20px;text-align:left;
+}
+.map-hint-card .eyebrow{display:block;margin-bottom:9px;color:var(--muted-2)}
+.map-hint-card p{font-size:14px;line-height:1.6;color:var(--ink);margin-bottom:18px}
+.map-hint-card p b{font-weight:700}
+.map-hint-card .btn{width:100%}
+.refine-pop{
+  position:absolute;top:100%;right:0;margin-top:9px;width:288px;
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  box-shadow:var(--shadow);padding:16px;pointer-events:auto;z-index:12;
+}
+.refine-reset{margin-top:14px;font-size:12px;font-weight:600;color:var(--purple)}
+.refine-reset:hover{text-decoration:underline}
+.batchbar{
+  display:flex;align-items:center;gap:4px;pointer-events:auto;background:rgba(255,255,255,.85);
+  border:1px solid var(--line);border-radius:999px;padding:4px;box-shadow:var(--shadow);
+}
+.batchbar button{
+  width:28px;height:28px;border-radius:999px;display:grid;place-items:center;
+  color:var(--muted);
+}
+.batchbar button:hover:not(:disabled){background:var(--page);color:var(--ink)}
+.batchbar button:disabled{opacity:.35;cursor:default}
+.batchbar button svg{width:13px;height:13px}
+.batchbar .count{
+  font-size:11.5px;color:var(--ink);padding:0 9px;font-weight:500;
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+
+.trail{
+  display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:8px;
+  pointer-events:auto;font-size:11.5px;
+}
+.trail button{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+.trail button:hover{color:var(--purple)}
+.trail span{color:var(--muted-2)}
+.trail b{color:var(--ink);font-weight:600}
+.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.nodes{position:absolute;inset:0;z-index:3}
+
+.hub{
+  position:absolute;transform:translate(-50%,-50%);z-index:5;
+  display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;
+}
+.hub .disc{
+  width:78px;height:78px;border-radius:50%;background:var(--ink);
+  display:grid;place-items:center;
+  box-shadow:0 6px 20px rgba(5,40,74,.28), 0 0 0 8px rgba(5,40,74,.06);
+}
+.hub .disc span{
+  color:#fff;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  text-align:center;line-height:1.3;padding:0 6px;
+}
+.hub .cap{
+  font-size:13px;font-weight:700;color:var(--ink);text-align:center;max-width:200px;
+  line-height:1.3;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+}
+
+/* Prominent radial rings — distance from centre is the one thing the map encodes. */
+.ring{
+  position:absolute;transform:translate(-50%,-50%);border-radius:50%;
+  border:1.5px dashed rgba(5,40,74,.16);pointer-events:none;
+}
+.ring-label{
+  position:absolute;transform:translate(-50%,-50%);z-index:2;pointer-events:none;
+  font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted-2);background:linear-gradient(#eef3fa,#eef3fa);padding:0 6px;
+}
+
+.node{
+  position:absolute;transform:translate(-50%,calc(-1 * var(--dot-size) / 2));z-index:4;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  width:150px;padding:0;
+}
+.node.fresh,.hub-btn.fresh{animation:line-in .3s ease both}
+.node .dot{
+  border-radius:50%;display:grid;place-items:center;position:relative;
+  background:var(--teal);
+  box-shadow:0 3px 10px rgba(5,40,74,.18), 0 0 0 5px rgba(15,110,134,.1);
+  transition:transform .18s,box-shadow .18s;
+}
+.node:hover .dot,.node:focus-visible .dot{transform:scale(1.09);box-shadow:0 4px 14px rgba(5,40,74,.24), 0 0 0 6px rgba(15,110,134,.16)}
+.node.on .dot{box-shadow:0 3px 12px rgba(5,40,74,.22), 0 0 0 4px var(--purple)}
+.node .name{
+  font-size:12px;font-weight:600;color:var(--ink);text-align:center;line-height:1.28;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+}
+.legend .row{display:flex;align-items:center;gap:7px;margin-bottom:5px}
+.legend .sw{width:11px;height:11px;border-radius:50%;flex-shrink:0}
+.sw.same{background:var(--teal)}
+.sw.snr{background:var(--purple)}
+.branch-dot{position:absolute;top:-5px;right:-5px;width:18px;height:18px;border-radius:50%;background:#fff;color:var(--ink);font-size:13px;font-weight:800;line-height:1;display:grid;place-items:center;border:1.5px solid var(--line);box-shadow:0 1px 3px rgba(5,40,74,.2)}
+.hub-btn{position:absolute;transform:translate(-50%,-39px);z-index:5;background:none;padding:0}
+.hub-btn .hub{position:static;transform:none}
+.hub-btn.on .disc{box-shadow:0 6px 20px rgba(5,40,74,.32), 0 0 0 5px var(--purple)}
+.branch-row{display:flex;flex-direction:column;gap:8px}
+.btn.branch{border:1px solid var(--line);background:var(--panel);color:var(--ink);justify-content:flex-start}
+.btn.branch:hover:not(:disabled){border-color:var(--muted-2)}
+.btn.branch:disabled{opacity:.5;cursor:default}
+.btn.branch .sw{width:12px;min-width:12px;height:12px;border-radius:50%;flex:none;display:inline-block}
+.btn.branch.same:hover:not(:disabled){border-color:var(--teal)}
+.btn.branch.snr:hover:not(:disabled){border-color:var(--purple)}
+.grow-badge{
+  position:absolute;top:-5px;right:-5px;min-width:20px;height:18px;padding:0 4px;
+  border-radius:999px;background:var(--teal);color:#fff;font-size:10px;font-weight:700;
+  display:grid;place-items:center;border:2px solid var(--page);box-shadow:0 1px 3px rgba(5,40,74,.3);
+}
+.node.can-grow .dot{cursor:pointer}
+.node.can-grow .dot::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px dashed rgba(15,110,134,.45)}
+.node:not(.can-grow) .dot{background:#3c5a75}
+.grp-badge{
+  position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 4px;
+  border-radius:999px;background:var(--purple);color:#fff;font-size:10px;font-weight:700;
+  display:grid;place-items:center;border:2px solid var(--page);box-shadow:0 1px 3px rgba(5,40,74,.3);
+}
+.variants{
+  margin-bottom:18px;padding:12px 14px;background:var(--page);
+  border:1px solid var(--line);border-radius:var(--r);
+}
+.variants .eyebrow{display:block;margin-bottom:8px;color:var(--muted-2)}
+.variants ul{list-style:none;display:flex;flex-direction:column;gap:5px}
+.variants li{font-size:12.5px;color:var(--ink);padding-left:14px;position:relative}
+.variants li::before{content:"";position:absolute;left:2px;top:8px;width:4px;height:4px;border-radius:50%;background:var(--teal)}
+.node .fam{
+  font-size:10px;color:var(--muted-2);text-align:center;line-height:1.25;letter-spacing:.02em;
+}
+.fresh-line{animation:line-in .6s ease both}
+@keyframes line-in{from{opacity:0}to{opacity:1}}
+
+.legend{
+  position:absolute;left:18px;bottom:16px;z-index:6;
+  background:rgba(255,255,255,.9);border:1px solid var(--line);
+  border-radius:9px;padding:11px 13px;box-shadow:var(--shadow);max-width:210px;
+}
+.legend .eyebrow{color:var(--muted-2);margin-bottom:6px;display:block}
+.legend p{font-size:11.5px;color:var(--muted);line-height:1.5}
+.legend .scale{display:flex;align-items:center;gap:7px;margin-top:8px}
+.legend .scale i{height:8px;border-radius:4px;background:var(--teal);flex-shrink:0}
+.legend .scale .near{width:9px;opacity:1}
+.legend .scale .far{width:9px;opacity:.4}
+.legend .scale span{font-size:10px;color:var(--muted-2)}
+
+.map-empty{
+  position:absolute;inset:0;display:grid;place-items:center;z-index:6;
+  text-align:center;padding:30px;
+}
+.map-empty p{font-size:13.5px;color:var(--muted);max-width:34ch;line-height:1.6}
+
+/* pre-reveal teaser — a slim promise of the map, not the map itself */
+.teaser{
+  position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:9px;text-align:center;
+  padding:22px 12px;overflow:hidden;width:100%;height:100%;
+}
+.teaser-ghost{position:absolute;inset:0;opacity:.55;pointer-events:none}
+.teaser-lab{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:5px}
+.teaser-lab .eyebrow{color:var(--muted-2)}
+.teaser-count{font-size:12.5px;font-weight:700;color:var(--ink)}
+.teaser-hint{
+  font-size:10.5px;color:var(--muted);line-height:1.4;
+  display:inline-flex;align-items:center;gap:5px;margin-top:2px;
+}
+.teaser-hint svg{width:11px;height:11px}
+.teaser:hover .teaser-hint{color:var(--purple)}
+.teaser:hover .teaser-ghost{opacity:.72}
+
+/* ---- Detail panel ---- */
+#floatCard{position:absolute;z-index:20;right:10px;top:10px;bottom:10px;width:min(355px,46%);pointer-events:none}
+.detail{
+  display:flex;flex-direction:column;width:100%;
+  max-height:100%;pointer-events:auto;background:var(--panel);
+  border:1px solid var(--line);border-radius:14px;overflow-y:auto;
+  box-shadow:0 10px 34px rgba(5,40,74,.22), 0 2px 6px rgba(5,40,74,.1);
+  animation:cardpop .26s cubic-bezier(.22,.7,.3,1);
+}
+@keyframes cardpop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+#floatCard.expanded{width:min(760px,64%)}
+.panel-tools,.work-counts{display:flex;align-items:center;gap:6px}
+.node-actions{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.node-actions .btn{min-height:36px;padding:7px 11px;gap:5px}
+.work-counts{gap:14px;margin:8px 0 5px;font-size:12px}
+.work-counts span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--teal);margin-right:5px}
+.work-counts span+span::before,.work-bar i+i{background:var(--purple)}
+.work-bar{display:flex;height:5px;border-radius:4px;overflow:hidden}
+.work-bar i{background:var(--teal)}
+.work-body{padding:12px 16px;display:grid;gap:12px}
+.work-body > .eyebrow{grid-column:1/-1;margin:0}
+.grade-actions{padding:12px 16px 14px}
+.grade-actions h3{font-size:14px;font-weight:600;margin:0 0 8px}
+.grade-buttons{display:flex;flex-wrap:wrap;gap:8px}
+.grade-buttons .btn{flex:1 1 112px;justify-content:center;min-height:44px;background:var(--teal);border:1px solid transparent;color:white}
+.grade-buttons .senior{background:var(--purple)}
+.grade-buttons .btn:hover:enabled{filter:brightness(.89)}
+.grade-buttons .btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.grade-buttons .btn:disabled{opacity:.65;cursor:wait}
+.grade-actions [role=status]:not(:empty){display:block;font-size:13px;margin-top:8px}
+.work-body h3,.work-body summary,.role-actions summary{font-size:14px;font-weight:600}
+.work-body summary,.role-actions summary{cursor:pointer;padding:5px 0}
+.work-body small{color:var(--muted);margin-left:5px}
+.work-body .act{padding:6px 8px}
+.work-body .acts{gap:4px}
+.work-body .work-more{font-size:13px;color:var(--teal)}
+.work-empty{font-size:13px;color:var(--muted)}
+.expanded .detail{container-type:inline-size}
+@container (min-width:460px){.expanded .work-body{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.role-actions{padding:8px 16px;border-top:1px solid var(--line-soft)}
+.role-actions[open] summary{margin-bottom:6px}
+.detail-h{padding:16px 18px 12px;border-bottom:1px solid var(--line-soft);flex-shrink:0}
+.detail-h .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.band{
+  display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:5px;
+}
+.band i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.detail-h h2{font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1.25;margin:10px 0 6px}
+.detail-meta{display:flex;flex-wrap:wrap;gap:6px}
+.tag{
+  font-size:11px;color:var(--muted);background:var(--page);
+  border:1px solid var(--line);border-radius:5px;padding:2px 7px;
+}
+.x{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);flex-shrink:0}
+.x:hover{background:var(--page);color:var(--ink)}
+.x svg{width:13px;height:13px}
+.detail-b{flex:0 0 auto;padding:18px 22px}
+.detail-b .eyebrow{margin-bottom:9px;display:block}
+.detail-b .eyebrow + .acts{margin-bottom:20px}
+.overlap-line{
+  font-size:13.5px;color:var(--muted);margin-bottom:16px;padding-bottom:14px;
+  border-bottom:1px solid var(--line-soft);
+}
+.overlap-line b{color:var(--ink);font-weight:700}
+.detail-f{padding:14px 22px 18px;border-top:1px solid var(--line-soft);flex-shrink:0}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms !important;transition-duration:.01ms !important}
+}
+
+/* ---- Responsive ---- */
+@media (max-width:1080px){ .walk{width:340px} }
+@media (max-width:760px){
+  .poc-tag{display:none}
+  .chip-role .lbl{display:none}
+  .appbar{padding:10px 14px;gap:10px}
+  .brand strong{font-size:12.5px}
+  .map-top{flex-direction:column;align-items:stretch;gap:8px;padding:12px 14px}
+  .batchbar{align-self:flex-start}
+  .legend{left:12px;right:12px;bottom:12px;max-width:none}
+  .legend p{font-size:11px}
+  .node{width:104px}
+}
+@media (max-width:860px){
+  .explorer{flex-direction:column}
+  .walk,.explorer.pre .walk,.walk.slim{width:100% !important}
+  .walk{border-right:none;border-bottom:1px solid var(--line);max-height:56vh}
+  /* Pre-reveal on mobile: walk owns the screen, map is a short teaser bar below. */
+  .explorer.pre .walk{max-height:none;flex:1 1 auto}
+  .explorer.pre .walk-body,.explorer.pre .walk-foot,.explorer.pre .privacy{max-width:none}
+  .explorer.pre .map{flex:0 0 78px;min-height:0}
+  .walk.slim{max-height:none;height:52px}
+  .walk.slim .slim-tab{flex-direction:row;padding:0 16px;justify-content:flex-start}
+  .walk.slim .vert{writing-mode:horizontal-tb}
+  .map{min-height:60vh}
+  .teaser{flex-direction:row;gap:14px;padding:0 18px}
+  .teaser-lab{flex-direction:row;align-items:center;gap:10px}
+  .teaser-hint{margin-top:0}
+  #floatCard,#floatCard.expanded{left:8px!important;right:8px!important;top:auto!important;bottom:8px!important;width:auto;max-width:none}
+  .detail{max-height:64vh}
+  .chip-role{max-width:40vw}
+}
+
+/* ===== BANK BAR ===== */
+.bankbar{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:30;
+  display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);
+  border-radius:999px;padding:8px 8px 8px 16px;box-shadow:var(--shadow);max-width:calc(100% - 40px);flex-wrap:wrap;justify-content:center}
+.bank-lbl{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2)}
+.bank-lbl svg{width:13px;height:13px}
+.bankchips{display:flex;gap:6px}
+.bankchip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;border-radius:999px;padding:5px 6px 5px 11px;max-width:190px}
+.bankchip.filled{background:#f4eefb;color:var(--purple);border:1px solid #e2d5f0}
+.bankchip.empty{color:var(--muted-2);border:1px dashed var(--line);padding:5px 11px}
+.bankchip .bc-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bc-x{width:16px;height:16px;border-radius:50%;display:grid;place-items:center;color:var(--purple);flex-shrink:0}
+.bc-x:hover{background:#e7d9f5}.bc-x svg{width:9px;height:9px}
+.bank-warn{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--down);max-width:230px;line-height:1.3}
+.bank-warn svg{width:14px;height:14px;flex-shrink:0}
+.bank-compare{font-size:12.5px;padding:9px 16px}
+.bank-btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);justify-content:flex-start}
+.bank-btn:hover{border-color:var(--purple);color:var(--purple)}
+.bank-btn.on{background:#f4eefb;border-color:#e2d5f0;color:var(--purple)}
+
+/* ===== COMPARE ===== */
+.cmp{flex:1;overflow-y:auto;background:var(--page);padding:26px 26px 60px}
+.cmp-head{display:flex;flex-direction:column;gap:12px;max-width:980px;margin:0 auto 20px}
+.cmp-head .ws-back{align-self:flex-start;font-size:12.5px;font-weight:600;color:var(--muted);display:inline-flex;align-items:center;gap:5px}
+.cmp-head .ws-back svg{width:14px;height:14px}.cmp-head .ws-back:hover{color:var(--purple)}
+.cmp-head h2{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-top:3px}
+.cmp-head .cmp-sub{font-size:13px;color:var(--muted);margin-top:3px}
+.cmp-grid{display:grid;gap:0;max-width:980px;margin:0 auto;align-items:stretch}
+.cmp-corner{border-bottom:1px solid var(--line)}
+.cmp-col-h{padding:10px 12px;font-size:12px;font-weight:700;color:var(--ink);border-bottom:1px solid var(--line);border-left:1px solid var(--line-soft);line-height:1.25;text-align:center}
+.cmp-col-h span{display:block;font-size:10px;font-weight:600;color:var(--muted-2);margin-top:2px}
+.cmp-col-h.you{background:#0d2b4a08}
+.cmp-col-h .ybadge{display:inline-block;font-size:9px;font-weight:800;letter-spacing:.1em;color:#fff;background:var(--ink);border-radius:4px;padding:1px 6px;margin-bottom:4px}
+.cmp-band{max-width:980px;margin:20px auto 0;padding:8px 2px}
+.cmp-band .eyebrow{color:var(--teal)} .cmp-band.gap .eyebrow{color:var(--down)}
+.cmp-band em{font-style:normal;font-weight:600;color:var(--muted-2);text-transform:none;letter-spacing:0}
+.cmp-row{display:contents}
+.cmp-cap{padding:11px 12px;font-size:12.5px;font-weight:600;color:var(--ink);border-bottom:1px solid var(--line-soft);display:flex;align-items:center}
+.cmp-cell{padding:9px 12px;border-bottom:1px solid var(--line-soft);border-left:1px solid var(--line-soft);display:flex;align-items:center;justify-content:center;gap:6px}
+.cmp-cell.you{background:#0d2b4a06}
+.cmp-cell.ok{background:#effaf7}.cmp-cell.gap{background:#fbf3ea}
+.cmp-cell.empty{color:var(--muted-2)}
+.cmp-delta{font-size:10px;font-weight:700;color:var(--down);background:#f5e3cf;border-radius:4px;padding:1px 5px}
+.lvl{width:22px;height:22px;border-radius:6px;display:inline-grid;place-items:center;font-size:11px;font-weight:800;color:#fff;background:var(--teal)}
+.lvl.none{background:transparent;color:var(--muted-2);border:1px dashed var(--line);font-weight:600}
+.lvl1{background:#9bb3c7}.lvl2{background:#5f97b0}.lvl3{background:#0f6e86}.lvl4{background:#0b566a}.lvl5{background:#05284a}
+.cmp-legend{display:flex;flex-wrap:wrap;gap:16px;max-width:980px;margin:16px auto 0;font-size:11.5px;color:var(--muted)}
+.cmp-legend i{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:5px;vertical-align:middle;margin-right:4px;font-size:10px;color:#fff;font-style:normal}
+.cmp-swatch{width:14px!important;height:14px!important;border-radius:4px}
+.cmp-swatch.ok{background:#effaf7;border:1px solid #bfe6da}.cmp-swatch.gap{background:#fbf3ea;border:1px solid #e6d3ba}
+.cmp-actions{max-width:980px;display:flex;justify-content:space-between;align-items:center;gap:24px;margin:28px auto 0;padding-top:22px;border-top:1px solid var(--line)}
+.build-btn{justify-content:flex-start;gap:10px}.build-btn b{font-weight:700}
+.build-btn svg:last-child{margin-left:auto;width:14px;height:14px;color:var(--muted-2)}
+
+/* ===== BUILD (LLM) ===== */
+.build-gaps{display:flex;flex-wrap:wrap;gap:7px;max-width:820px;margin:0 auto 20px}
+.gchip{font-size:12px;font-weight:600;color:var(--ink);background:#fbf3ea;border:1px solid #e6d3ba;border-radius:999px;padding:5px 11px}
+.gchip em{font-style:normal;color:var(--down);font-weight:700;margin-left:4px}
+.build-body{max-width:820px;margin:0 auto}
+.build-loading{display:flex;flex-direction:column;align-items:center;gap:14px;padding:50px 0;color:var(--muted)}
+.spin{width:30px;height:30px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--purple);animation:spin 0.8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.build-note{font-size:12.5px;color:var(--muted-2);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:16px}
+.build-cap{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:12px;box-shadow:var(--shadow)}
+.build-cap h4{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.build-cap h4::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--purple)}
+.build-cap ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.build-cap li{font-size:13px;line-height:1.45;color:var(--ink);padding-left:22px;position:relative}
+.build-cap li::before{content:"";position:absolute;left:4px;top:7px;width:6px;height:6px;border-radius:2px;background:var(--teal)}
+.build-foot{display:flex;align-items:center;gap:14px;margin-top:18px;flex-wrap:wrap}
+.build-disclaim{font-size:11.5px;color:var(--muted-2)}
+@media (max-width:720px){ .cmp{padding:18px 14px 50px} .cmp-cap{font-size:11.5px} .lvl{width:20px;height:20px} }
+
+/* ---- in-constellation route drawer ---- */
+.cmp.route .rt-track{position:relative;display:flex;flex-direction:column;margin-top:18px;max-width:640px}
+.cmp.route .rt-track:before{content:"";position:absolute;left:11px;top:16px;bottom:30px;width:2px;background:var(--line)}
+.rt-node{position:relative;padding:0 0 0 34px}
+.rt-dot{position:absolute;left:5px;top:16px;width:14px;height:14px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px #effafb;z-index:1}
+.rt-node.start .rt-dot{background:var(--ink);box-shadow:0 0 0 4px var(--page)}
+.rt-node.dest .rt-dot{background:var(--purple);box-shadow:0 0 0 4px #f4eefb}
+.rt-node.dest.short .rt-dot{background:var(--muted);box-shadow:0 0 0 4px var(--page)}
+.rt-conn{padding:10px 0 10px 34px;margin-left:-34px}
+.rt-delta{display:inline-block;position:relative;z-index:1;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--page);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.rt-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;box-shadow:var(--shadow)}
+.rt-node.dest .rt-card{border-color:#e3d4f5}
+.rt-tag{display:block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;font-weight:600;margin-bottom:3px;color:var(--teal)}
+.rt-tag.step{color:var(--slate)} .rt-tag.dest{color:var(--purple)}
+.rt-node.start .rt-tag{color:var(--ink)}
+.rt-card h4{margin:0;font-size:15px;color:var(--ink)}
+.rt-grade{font-size:12.5px;color:var(--muted);margin-top:2px}
+.rt-band{margin:8px 0 0;font-size:13px;line-height:1.5;color:var(--slate)}
+.rt-foot{margin:18px 0 0;font-size:12px;color:var(--muted);max-width:640px;line-height:1.5}
+.route-empty{display:flex;gap:12px;align-items:flex-start;max-width:560px;margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow)}
+.route-empty svg{flex:none;color:var(--purple)}
+.route-empty p{margin:0;font-size:14px;line-height:1.55;color:var(--slate)}
+.cmp-instruction{max-width:980px;margin:18px auto;color:var(--muted);font-size:14px}.cmp-scroll{overflow-x:auto;max-width:1180px;margin:auto}.cmp-table{min-width:800px}.cmp-develop{padding:10px 12px;border-bottom:1px solid var(--line-soft);background:#f0ecf7;display:flex;flex-direction:column;justify-content:center;gap:7px}.cmp-pick{display:flex;align-items:center;justify-content:center;width:32px;min-height:32px;cursor:pointer}.cmp-selection-empty{border-bottom:1px solid var(--line-soft)}.cmp-develop select[hidden]{display:none}.cmp-pick input{width:18px;height:18px;accent-color:#4b1482}.cmp-develop select{width:100%;font:inherit;font-size:12px;padding:7px 4px;border:1px solid #b9accd;border-radius:5px;background:white;color:var(--ink)}.cmp-develop select:disabled{opacity:.45}.focus-selected .cmp-cap{box-shadow:inset 4px 0 #4b1482;background:#f0ecf7}.focus-selected .cmp-develop{background:#e8def6}.develop-heading{background:#f0ecf7}.cmp-corner{display:flex;align-items:center;padding:12px;font-weight:600}.cmp-actions button:disabled{opacity:.45;cursor:not-allowed}.cmp-actions p{font-size:13px;margin:6px 0 0;line-height:1.6}@media(max-width:720px){.cmp-actions{flex-direction:column;align-items:stretch;gap:12px}.cmp-actions button{justify-content:center}.cmp-instruction{font-size:13px}}
+.atlas-entry{display:none}
+body:has(.explorer.pre) .atlas-entry{display:inline-flex}
+.atlas{width:100%;overflow:auto;padding:clamp(14px,2vw,32px);background:radial-gradient(78% 68% at 50% 46%,transparent 60%,rgba(5,40,74,.06) 100%),var(--landscape)}
+.atlas-inner{max-width:1520px;margin:auto}
+.atlas-head,.atlas-foot,.atlas-controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px}
+.atlas-head{justify-content:space-between;margin-bottom:14px}
+.atlas h1{font-size:clamp(23px,3vw,34px);letter-spacing:-.04em}
+.atlas p,.atlas-controls label{color:var(--slate);font-size:13px}
+.atlas-controls{margin-bottom:12px}
+.atlas label{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px}
+.atlas select{font:inherit;color:var(--ink);background:white;border:1px solid #b5c4d2;border-radius:6px;padding:6px;max-width:100%}
+.atlas-field{overflow:auto;position:relative}
+.atlas-world{display:block;width:100%;height:auto}
+.atlas-toolbar{position:relative;display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.atlas-settings{position:relative;z-index:10}
+.atlas-settings summary{list-style:none;cursor:pointer}
+.atlas-settings summary::-webkit-details-marker{display:none}
+.atlas-settings summary::after{content:'▾';font-size:10px}
+.atlas-settings[open] summary::after{transform:rotate(180deg)}
+.atlas-settings .atlas-controls{position:absolute;top:calc(100% + 6px);left:0;width:min(295px,80vw);padding:14px;background:white;border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);display:grid;gap:12px}
+.atlas-settings label{display:grid;gap:3px}
+.atlas-transition{view-transition-name:none}
+.atlas-transition .stage{view-transition-name:pathway-map}
+::view-transition-group(pathway-map){animation-duration:300ms}
+::view-transition-old(pathway-map),::view-transition-new(pathway-map){animation-duration:300ms;animation-timing-function:ease-in-out}
+#mapShortlist{display:none;flex:none;padding:8px 12px;background:var(--page)}
+body:has(.explorer,.atlas) #mapShortlist:not(:empty){display:block}
+#mapShortlist .bankbar{position:static;transform:none;width:fit-content;max-width:100%;margin:auto}
+#mapShortlist .bankchips{flex-wrap:wrap;justify-content:center;min-width:0}
+.atlas-preview .detail-f{display:flex;gap:8px;flex-wrap:wrap}
+.atlas-family foreignObject{pointer-events:none;overflow:visible}
+.atlas-tag{display:flex;height:100%;justify-content:center;align-items:center}
+.atlas-tag button{pointer-events:auto;max-width:100%;background:#fffcf8;color:#252932;border:1px solid #d8d4ce;box-shadow:2px 2px 0 #e8e3dc;font-size:13px;font-weight:600;line-height:1.12;padding:3px 6px;text-wrap:balance}
+.atlas-tag button:hover,.atlas-tag button:focus-visible{border-color:var(--ink)}
+.atlas-family circle{cursor:pointer;fill:var(--family-color);opacity:.67}
+.atlas-family .lit{fill:#006164;opacity:1;stroke:#fff;stroke-width:1}
+.atlas-family .origin{fill:#ffb82d;stroke:#664108;stroke-width:2;opacity:1}
+.atlas-family .picked{stroke:#1d2035;stroke-width:2;opacity:1}
+.atlas-zoom{margin-left:auto;display:flex;align-items:center;gap:6px}
+.atlas-zoom button{background:white;border:1px solid var(--line);border-radius:5px;padding:2px 10px}.atlas-zoom button:disabled{opacity:.4}
+.atlas-foot{justify-content:space-between;padding:10px 0}
+.atlas-preview,.atlas-comparison{color:var(--ink);border:1px solid var(--line);border-radius:12px;background:white;box-shadow:0 8px 32px #082a492b}
+.atlas-preview{position:fixed;z-index:20;width:min(390px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow:auto}
+.atlas-comparison{margin:auto;width:min(860px,calc(100vw - 24px));max-height:85dvh;padding:0}
+.atlas-comparison::backdrop{background:#102c4566}
+.atlas-comparison .detail-h{position:sticky;top:0;background:white;z-index:1}
+.atlas-comparison .work-body{gap:20px;padding:20px}
+@media(min-width:650px){.atlas-comparison .work-body:has(section+section){grid-template-columns:1fr 1fr}}
+.atlas-preview .detail-f{padding:12px 20px}
+.atlas-preview h2{font-size:17px;line-height:1.25}
+.atlas-preview .detail-h{padding:16px 20px}
+.atlas-preview .acts{padding:8px 16px}
+.atlas-key{display:inline-flex;align-items:center;gap:6px;font-size:12px}
+.atlas-key i{width:10px;height:10px;border-radius:50%;border:1px solid #738394}
+.atlas-key .start{background:#ffb82d}.atlas-key .match{background:#006164}.atlas-key .other{background:linear-gradient(120deg,#9e9ed9,#81b8d5)}
+@media(max-width:760px){body:has(.explorer) .appbar{flex-wrap:wrap}.atlas-controls{gap:8px}.atlas-zoom{margin-left:0}}
+</style>
+</head>
+<body>
+
+<header class="appbar">
+  <div class="mark" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+    </svg>
+  </div>
+  <div class="brand"><strong>Career Pathways</strong><span>TAFE NSW</span></div>
+  <span class="poc-tag">Proof of concept</span>
+  <div class="spacer"></div>
+  <button class="btn ghost atlas-entry" id="openAtlas">See all roles</button>
+  <div class="chip-role" id="roleChip" hidden>
+    <span class="lbl">Your role</span>
+    <span class="val" id="roleChipVal"></span>
+    <button id="changeRole">Change</button>
+  </div>
+</header>
+
+<div id="mapShortlist"></div>
+<main class="stage" id="stage"><div class="scan"><div class="scan-card">
+  <h2>Opening Career Pathways</h2>
+  <p>If this screen stays here, open Career Pathways through the running app. The app supplies the role catalogue.</p>
+</div></div></main>
+
+<script>
+/* ROUTE — in-constellation walk. Reuses the walk's edge-graph scorer to
+   auto-compute the most-doable path between two roles. Self-contained,
+   namespaced; carries its own dataset and bridges to the map by title. */
+const ROUTE=(function(){
+const D=__ROUTE_DATA__;
+const RS=D.r, EG=D.e, IDF=D.idf, VOCAB=D.vocab, ADJ=D.adj;
+const T2I={}; for(let i=0;i<RS.length;i++){const k=RS[i].t.toLowerCase(); if(!(k in T2I)) T2I[k]=i;}
+function findIdx(title){const k=String(title||'').toLowerCase(); return (k in T2I)?T2I[k]:null;}
+function famTierTo(fam,tfam){ if(!fam||!tfam) return 2; if(fam===tfam) return 0; const t=ADJ[fam+'|'+tfam]; return t==null?2:t; }
+function actOverlapAcc(accActs,bi){ const B=RS[bi].act; if(!B.length||!accActs.size) return null; let wi=0,wd=0; for(const x of B){const w=1-(VOCAB[x]?VOCAB[x].share:0); wd+=w; if(accActs.has(x)) wi+=w;} return wd? wi/wd : null; }
+function accFrom(ids){const a={};ids.forEach(i=>RS[i].ac.forEach(([c,l])=>{a[c]=Math.max(a[c]||0,l);}));return a;}
+function accActFrom(ids){const s=new Set();ids.forEach(i=>RS[i].act.forEach(x=>s.add(x)));return s;}
+function readiness(acc,tgt){let num=0,den=0;const t=RS[tgt]; for(const [cap,req] of t.fc){const w=0.35+(IDF[cap]||0.6);den+=w;const have=acc[cap]; if(have==null)continue; if(have>=req)num+=w; else if(req-have===1)num+=w*0.6; else num+=w*0.3;} return den?num/den:0;}
+function altd(a,b){return (RS[b].a-RS[a].a)/10;}
+function nextOptions(state){
+  const cur=state.path[state.path.length-1];
+  const r0=readiness(state.acc,state.target);
+  const opts=[];
+  for(const ed of (EG[String(cur)]||[])){
+    const j=ed.to; if(state.path.includes(j))continue;
+    const rs=readiness(state.acc,j); if(rs<0.55)continue;
+    const acc2={...state.acc}; RS[j].ac.forEach(([c,l])=>{acc2[c]=Math.max(acc2[c]||0,l);});
+    const rt=readiness(acc2,state.target);
+    const aCand=actOverlapAcc(state.accAct,j);
+    const aNow=actOverlapAcc(state.accAct,state.target);
+    const acc2Act=new Set(state.accAct); RS[j].act.forEach(x=>acc2Act.add(x));
+    const aAfter=actOverlapAcc(acc2Act,state.target);
+    const aGain=(aNow!=null&&aAfter!=null)?(aAfter-aNow):null;
+    opts.push({j,rs,rt,gain:rt-r0,dg:ed.dg,aCand,aGain,toward:RS[j].a<=RS[state.target].a});
+  }
+  const tfam=RS[state.target].f, tsub=RS[state.target].s;
+  const compass=o=>{ const ft=famTierTo(RS[o.j].f,tfam); let pull=RS[o.j].f===tfam?1.00:(ft===1?0.35:-0.50); if(tsub&&RS[o.j].s===tsub) pull+=0.60; return pull; };
+  const key=o=>{ const prog=o.gain*10; const actProg=(o.aGain!=null&&o.aGain>0)?o.aGain*5:0; const toGrade=-Math.abs(altd(o.j,state.target))*0.6; let tie; if(o.aCand==null)tie=0; else if(o.aCand<0.02)tie=-1.5; else tie=o.aCand*0.5; return prog+actProg+compass(o)+toGrade+tie; };
+  opts.sort((a,b)=>key(b)-key(a));
+  opts.forEach(o=>{o.toTargetFam=RS[o.j].f===tfam;});
+  return {opts,r0};
+}
+function arrivedWithinRange(state){
+  const cur=state.path[state.path.length-1];
+  const r0=readiness(state.acc,state.target);
+  const direct=(EG[String(cur)]||[]).some(e=>e.to===state.target);
+  return (direct && r0>=0.70) || r0>=0.90;
+}
+function route(startTitle,targetTitle){
+  const s=findIdx(startTitle), t=findIdx(targetTitle);
+  if(s==null) return {status:'nomatch',which:'start'};
+  if(t==null) return {status:'nomatch',which:'target'};
+  const base={startRole:{title:RS[s].t,grade:RS[s].cl||RS[s].c}, targetRole:{title:RS[t].t,grade:RS[t].cl||RS[t].c}};
+  if(s===t) return {status:'same',...base,chain:[]};
+  const state={start:s,target:t,path:[s],acc:accFrom([s]),accAct:accActFrom([s])};
+  const startReadiness=readiness(state.acc,t);
+  const chain=[]; const MAX=6; let status='capped';
+  while(true){
+    if(arrivedWithinRange(state)){ status='arrived'; break; }
+    if(state.path.length-1>=MAX){ status='capped'; break; }
+    const {opts}=nextOptions(state);
+    if(!opts.length || opts[0].gain<=0.001){ status=(state.path.length===1?'noway':'deadend'); break; }
+    const best=opts[0];
+    state.path.push(best.j);
+    RS[best.j].ac.forEach(([c,l])=>{state.acc[c]=Math.max(state.acc[c]||0,l);});
+    RS[best.j].act.forEach(x=>state.accAct.add(x));
+    chain.push({idx:best.j,title:RS[best.j].t,grade:RS[best.j].cl||RS[best.j].c,dg:best.dg,actOverlap:best.aCand,sameField:best.toTargetFam});
+    if(best.j===t){ status='arrived'; break; }
+  }
+  return {status,...base,chain,startReadiness,
+    targetOverlap:actOverlapAcc(state.accAct,t),
+    targetReadiness:readiness(state.acc,t),
+    lastTitle:RS[state.path[state.path.length-1]].t};
+}
+return {route,findIdx};
+})();
+
+</script>
+<script>
+const DATA = __CONSTELLATION_DATA__;
+
+/* ============================================================
+   MODEL
+   ============================================================ */
+const R = DATA.roles, FAM = DATA.families, TIER = DATA.tiers, CL = DATA.clusters, CAPS = DATA.caps;
+/* NSW Capability Framework levels 1..5(+) in plain words. */
+const LEVELS={1:'Foundational',2:'Intermediate',3:'Adept',4:'Advanced',5:'Highly Advanced',6:'Highly Advanced',7:'Highly Advanced'};
+function capMap(entries){ return Object.fromEntries(entries); }
+/* Compare the current role against a target: which capabilities are shared
+   (both hold), and which are gaps (target needs one the current lacks, or at a
+   higher level). Returns levels so the gap depth is explicit. */
+function capCompare(cur,tgt){
+  const a=capMap(cur.held), b=capMap(tgt.cp);
+  const shared=[], gaps=[];
+  Object.keys(b).forEach(k=>{ k=+k;
+    const need=b[k], have=a[k]||0;
+    if(have>=need && have>0) shared.push({i:k, have, need});
+    else if(have>0 && have<need) gaps.push({i:k, have, need, kind:'lift'});
+    else gaps.push({i:k, have:0, need, kind:'new'});
+  });
+  shared.sort((x,y)=>y.need-x.need); gaps.sort((x,y)=>(y.need-y.have)-(x.need-x.have));
+  return {shared,gaps};
+}
+
+const TITLE_STOP = new Set(['senior','officer','coordinator','manager','support','lead','team',
+  'leader','specialist','administrator','assistant','head','director','and','of','the','a',
+  'identified','aboriginal','role','snr']);
+
+function titleTokens(t){
+  const s = new Set();
+  (t.toLowerCase().match(/[a-z]+/g)||[]).forEach(w=>{ if(!TITLE_STOP.has(w)) s.add(w); });
+  return s;
+}
+/* Two titles describe the same job — not a pathway — when one title's
+   meaningful words are contained in the other's, or when they mostly
+   coincide. "Payroll Officer" vs "Payroll Disbursement Officer" is the
+   same job with a narrower scope, and surfacing it as a discovery is noise. */
+/* Because PD titles are inconsistent, near-identical roles get slightly
+   different names (Performance and Risk Analyst / Risk and Performance Advisor).
+   For grouping we reduce a title to its substantive domain words, treating
+   role-type and seniority words as interchangeable. Same family + same grade +
+   same domain signature  =>  one node, variants listed inside. */
+const GROUP_STOP=new Set(['senior','snr','junior','officer','coordinator','manager','support',
+'lead','team','leader','specialist','administrator','administrative','assistant','head',
+'director','advisor','adviser','analyst','engineer','consultant','technician','associate',
+'principal','trainee','graduate','and','of','the','a','an','to','for','identified',
+'aboriginal','role','staff','services','service']);
+function groupSig(title){
+  const w=(title.toLowerCase().match(/[a-z]+/g)||[]).filter(x=>!GROUP_STOP.has(x));
+  return Array.from(new Set(w)).sort().join(' ');
+}
+function sameJob(a,b){
+  const A=titleTokens(a),B=titleTokens(b);
+  if(!A.size||!B.size) return false;
+  let inter=0; A.forEach(w=>{ if(B.has(w)) inter++; });
+  if(inter===A.size||inter===B.size) return true;
+  return inter/(A.size+B.size-inter)>=0.5;
+}
+R.forEach(r=>{ r._n = Math.sqrt(r.p.reduce((s,c)=>s+CL[c].w,0)); });
+
+function famRel(a,b){ return a===b ? -1 : TIER[a][b]; }
+
+/* A band says one plain thing: how much of THAT job is work you already do.
+   It is a proportion of the target role's activity profile, not an opaque
+   score — so the legend can state the measure and the number can be shown.
+   Thresholds calibrated against the real distribution across all 939 roles. */
+const BANDS = {
+  close  :{key:'close',  label:'Closely related', note:'Half or more of the job',      colour:'#3fa8bf', ink:'#0f6e86', ring:0},
+  related:{key:'related',label:'Related field',   note:'A quarter to a half',          colour:'#9a72d4', ink:'#4b1482', ring:1},
+  stretch:{key:'stretch',label:'A stretch',       note:'Less than a quarter',          colour:'#8fa2b6', ink:'#5b6b7f', ring:2}
+};
+function bandFor(prop){
+  if(prop>=0.40) return BANDS.close;
+  if(prop>=0.25) return BANDS.related;
+  return BANDS.stretch;
+}
+/* A move should be a step, not a leap across the organisation. We reach a
+   little further upward than downward, because that is the direction people
+   are usually asking about. */
+const REACH_UP = 40, REACH_DOWN = 30;
+
+function exactWork(source,target){
+  const reviewed = source.published_version && source.published_version===target.published_version;
+  const left = reviewed ? source.published_items : source.exact;
+  const right = reviewed ? target.published_items : target.exact;
+  const have = new Set(left);
+  return {shared:right.filter(id=>have.has(id)),gap:right.filter(id=>!have.has(id)),
+    basis:reviewed?'Completed activity reviews':'Existing role profiles'};
+}
+const candidatePools = new Map();
+let allowDown = false;
+async function candidates(srcIdx,signal){
+  const key=R[srcIdx].id+'|'+allowDown;
+  if(candidatePools.has(key)) return candidatePools.get(key);
+  const response=await fetch('/api/career-explorer/candidates?role_id='+encodeURIComponent(R[srcIdx].id)+'&allow_down='+allowDown,{signal});
+  if(!response.ok) throw new Error('Could not load pathway suggestions. Please try again.');
+  const data=await response.json();
+  const byId=new Map(R.map((r,i)=>[r.id,i]));
+  const pool=data.candidates.map(c=>{
+    const i=byId.get(c.id);
+    if(i===undefined) throw new Error('Role catalogue changed. Please reload the explorer.');
+    return {...c,...exactWork(R[srcIdx],R[i]),i,role:R[i],band:bandFor(c.prop),members:c.member_ids.map(id=>R[byId.get(id)]).filter(Boolean)};
+  });
+  candidatePools.set(key,pool);
+  return pool;
+}
+
+function batchSize(){ return window.innerWidth<760 ? 3 : 5; }
+
+/* ---- Soft preferences ----------------------------------------------------
+   These never remove a role from the pool (they are refinements, not gates).
+   They re-weight the ordering, so a stated preference pulls matching roles
+   toward the front and pushes others back — the map still shows everything. */
+const PREF_GROUPS=[
+  {g:'move',  q:'What kind of move are you looking for?',            opts:[['up','Move up'],['level','Similar level'],['any','Open to either']]},
+  {g:'lead',  q:'How do you feel about leading a team?',             opts:[['yes','I\u2019d like to'],['open','I\u2019m open to it'],['no','I\u2019d rather not']]},
+  {g:'field', q:'How close do you want to stay to your current work?', opts:[['stay','Stay in my area'],['related','Something related'],['open','Something different']]},
+];
+/* 'any' (move) and 'open' (lead) are the no-preference answers — selectable,
+   but they apply no weighting. A dimension only steers when set to a real
+   preference; nothing is ever selected until the person chooses. */
+function prefsActive(){
+  return (S.pref.move && S.pref.move!=='any') || (S.pref.lead && S.pref.lead!=='open') || !!S.pref.field;
+}
+function isManagerRole(role){
+  return role.go>=100 || /\b(manager|director|head|principal|lead|chief|coordinator)\b/i.test(role.t);
+}
+function prefScore(c){
+  const src=R[S.srcIdx]; if(!src) return 0;
+  let s=0;
+  const gd=c.role.go-src.go;
+  // What kind of move.  By default (and for up/level) below-grade roles are
+  // nudged back — a demotion isn't the first thing to show. "Open to either"
+  // (move==='any') removes that nudge, surfacing down-moves on equal footing.
+  if(S.pref.move!=='any' && gd < -8) s -= 0.35*Math.min(1,-gd/40);
+  if(S.pref.move==='up')         s += 0.7*Math.max(0,gd)/40;                   // reward stepping up
+  else if(S.pref.move==='level') s += 0.5*(1-Math.min(1,Math.abs(gd)/30));     // reward staying near current grade
+  // Leading a team
+  const mgr=isManagerRole(c.role);
+  if(S.pref.lead==='yes')     s += mgr? 0.5 : -0.4;
+  else if(S.pref.lead==='no') s += mgr? -0.5 : 0.3;
+  // How close to current work
+  if(S.pref.field==='stay')         s += c.rel===-1? 0.5 : (c.rel===0? 0.05 : -0.4);
+  else if(S.pref.field==='related') s += c.rel===-1? -0.1 : (c.rel===0? 0.4 : 0.1);
+  else if(S.pref.field==='open')    s += c.rel===-1? -0.4 : 0.4;
+  return s;
+}
+
+/* Rarity-weighted overlap between two roles' clustered profiles. Same measure
+   the ranking uses, but here it compares a candidate to the HOOK role rather
+   than to the person's current role. */
+function roleSim(a,b){
+  const pa=new Set(a.p); let w=0;
+  for(const cl of b.p) if(pa.has(cl)) w+=CL[cl].w;
+  const na=Math.sqrt(a.p.reduce((s,c)=>s+CL[c].w,0));
+  const nb=Math.sqrt(b.p.reduce((s,c)=>s+CL[c].w,0));
+  return (na&&nb) ? w/(na*nb) : 0;
+}
+
+/* The walk introduces ONE role — the hook. So the first thing the map shows
+   should be roles in the same vein as that hook, not a scatter across the
+   whole organisation. We order the candidate pool by closeness to the hook
+   and let each set step further out. Set one is the reassuring neighbourhood;
+   cycling is the act of choosing to look further afield. */
+function makeBatches(cands, hook, max=25){
+  const BATCH = batchSize();
+  const anchor = hook ? hook.role : (cands[0] && cands[0].role);
+  const active = prefsActive();
+  let pool = cands.slice(0, max).map(c=>({c, s:(anchor?roleSim(anchor,c.role):c.score) + prefScore(c)}));
+  pool.sort((a,b)=> b.s - a.s || b.c.score - a.c.score);
+
+  /* Drop near-identical titles so a set is a range of roles, not the same
+     role three times over. Conservative — only very close title matches go. */
+  const kept=[]; 
+  for(const p of pool){
+    if(kept.some(k=> sameJob(k.c.role.t, p.c.role.t))) continue;
+    kept.push(p);
+  }
+  /* Pin the walked role to the front of set one — but only when the person
+     hasn't steered. Once they express a preference, let it win. */
+  if(hook && !active){
+    const hi=kept.findIndex(p=>p.c.i===hook.i);
+    if(hi>0){ const [h]=kept.splice(hi,1); kept.unshift(h); }
+    else if(hi<0){ kept.unshift({c:hook,s:1}); }
+  }
+
+  const batches=[];
+  for(let i=0;i<kept.length;i+=BATCH) batches.push(kept.slice(i,i+BATCH).map(p=>p.c));
+  return batches;
+}
+
+function gradeDelta(a,b){
+  const d=b-a;
+  if(d>=25) return 'up';
+  if(d<=-25) return 'down';
+  return 'level';
+}
+function honestTake(src,c){
+  const g = gradeDelta(src.go,c.role.go);
+  const sameFam = c.rel===-1;
+  if(c.band.key==='close'){
+    if(g==='up') return `Most of this job is work someone here already does, at a higher grade. A real step up, not a sideways move.`;
+    if(g==='down') return `A lot of common ground, but at a lower grade. One for someone who cares more about the work than the level.`;
+    return sameFam
+      ? `Close to the current role and at a similar level — the safe move rather than the surprising one.`
+      : `Close in the work itself, but in a different part of the organisation. More a change of setting than a change of job.`;
+  }
+  if(c.band.key==='related'){
+    if(g==='up') return `Real common ground, but a step up as well as a step across. The new parts would take some deliberate building.`;
+    return `A genuine change of focus with shared ground underneath. Not starting from scratch, but there would be learning.`;
+  }
+  if(g==='up') return `A stretch, and at a higher grade. The overlap is real but thin — a direction to work towards, not a next step.`;
+  return `A stretch. The link is real but narrow, so it would take deliberate effort. One to explore if the work appeals.`;
+}
+
+function relLabel(c,src){
+  if(c.rel===-1) return 'Same job family';
+  return FAM[c.role.f];
+}
+function titleCase(s){
+  return s.toLowerCase().replace(/\b[a-z]/g,m=>m.toUpperCase()).replace(/\bAnd\b/g,'and').replace(/\bOf\b/g,'of');
+}
+function an(w){
+  w=String(w).trim();
+  const first=(w.split(/\s+/)[0]||'');
+  // two-letter initialisms are read as letters: HR, IT, HR -> "an", but SAP (word) stays "a"
+  if(/^[A-Z]{2}$/.test(first)) return /^[AEFHILMNORSX]/.test(first)?'an':'a';
+  return /^[aeiou]/i.test(w)?'an':'a';
+}
+/* Plain-language overlap, aligned to the same thresholds the bands use, so the
+   words on the map and the words in the walk always agree. */
+function amountWord(prop){
+  if(prop>=0.40) return 'most of';
+  if(prop>=0.25) return 'much of';
+  return 'some of';
+}
+function esc(s){ return String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m])); }
+
+/* ============================================================
+   STATE  — every view renders from here; nothing reads the DOM back.
+   ============================================================ */
+const S = {
+  view:'front',      // 'front' | 'explore'
+  srcIdx:null,
+  cands:[], batches:[], hook:null,
+  step:1, revealed:false, slim:false,
+  batch:0, selected:null,
+  query:'', results:[], cursor:-1,
+  trail:[],           // roles stepped through, for the breadcrumb
+  away:[], hookIdx:0, // cross-family candidates + which one is the current hook
+  pref:{move:null, lead:null, field:null},  // soft steer; nothing set until chosen
+  refineOpen:false,
+  mapSeen:false,     // one-time orientation over the map
+  g:null,  // spawn graph {nodes, edges}
+  selNode:null,
+  banked:[],        // up to 3 roleIdx the person has saved
+  compare:false,    // showing the comparison screen
+  buildFor:null,    // roleIdx we're showing the 'close the gap' step for
+  pathTo:null       // target roleIdx for the in-map route drawer
+};
+const BANK_MAX=3;
+
+const stage = document.getElementById('stage');
+const roleChip = document.getElementById('roleChip');
+const roleChipVal = document.getElementById('roleChipVal');
+document.getElementById('changeRole').addEventListener('click',()=>{
+  S.view='front'; S.query=''; S.results=[]; S.cursor=-1; render();
+});
+
+const ICONS = {
+  search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  map:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 7v13l6-3 6 3 6-3V4l-6 3-6-3z"/><path d="M9 4v13M15 7v13"/></svg>',
+  chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-8 8H7l-4 3v-5.5A8 8 0 1121 12z"/></svg>',
+  doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
+  cap:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4L2 9l10 5 10-5-10-5z"/><path d="M6 11.5V17c0 1.5 3 3 6 3s6-1.5 6-3v-5.5"/></svg>',
+  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>',
+  left:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+  right:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
+  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 118 0v3"/></svg>',
+  dice:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.2" fill="currentColor"/></svg>',
+  sliders:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-6M20 11V3M1 14h6M9 8h6M17 15h6"/></svg>',
+  spark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2"/></svg>',
+  bookmark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12a1 1 0 011 1v17l-7-4-7 4V4a1 1 0 011-1z"/></svg>',
+  bookmarkfill:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h12a1 1 0 011 1v18l-7-4-7 4V3a1 1 0 011-1z"/></svg>',
+  warn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9L2 18a1.7 1.7 0 001.5 2.5h17A1.7 1.7 0 0022 18L13.7 3.9a1.7 1.7 0 00-3 0z"/></svg>',
+  compass:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5 5-2z"/></svg>'
+};
+
+/* ============================================================
+   FRONT DOOR
+   ============================================================ */
+const SUGGEST = ['Payroll Officer','Student Administration Officer','Project Coordinator','Library Technician','Facilities Officer'];
+
+function searchRoles(q){
+  q=q.trim().toLowerCase();
+  if(q.length<2) return [];
+  const terms=q.split(/\s+/);
+  const hits=[];
+  for(let i=0;i<R.length;i++){
+    const t=R[i].t.toLowerCase();
+    let ok=true,pos=0;
+    for(const term of terms){ const k=t.indexOf(term); if(k<0){ok=false;break;} pos+=k; }
+    if(!ok) continue;
+    const starts = t.startsWith(terms[0]) ? 0 : 1;
+    hits.push({i,rank:[starts,pos,t.length]});
+  }
+  hits.sort((a,b)=>a.rank[0]-b.rank[0]||a.rank[1]-b.rank[1]||a.rank[2]-b.rank[2]);
+  return hits.slice(0,40).map(h=>h.i);
+}
+function highlight(title,q){
+  const terms=q.trim().toLowerCase().split(/\s+/).filter(t=>t.length>1);
+  let out=esc(title);
+  terms.forEach(t=>{
+    out=out.replace(new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>');
+  });
+  return out;
+}
+
+function renderFront(){
+  roleChip.hidden = S.srcIdx===null;
+  stage.innerHTML = `
+  <div class="frontdoor">
+    <div class="fd-inner">
+      <span class="eyebrow">Start here</span>
+      <h1>What do you do now?</h1>
+      <p class="lede">Find your role and we will show you where else that work is done across TAFE NSW — including places you would not think to look.</p>
+      <div class="search-wrap">
+        <div class="search-field">
+          ${ICONS.search}
+          <input id="q" type="text" autocomplete="off" spellcheck="false"
+                 placeholder="Search ${R.length.toLocaleString()} roles by title" value="${esc(S.query)}"
+                 role="combobox" aria-expanded="${S.results.length>0}" aria-controls="results" aria-autocomplete="list">
+          <button class="clear" id="clearQ" aria-label="Clear search" ${S.query?'':'hidden'}>&times;</button>
+        </div>
+        <div class="results" id="results" role="listbox" aria-label="Matching roles"></div>
+      </div>
+      <p class="fd-hint">Or try one of these:</p>
+      <div class="fd-suggest">${SUGGEST.map(s=>`<button data-s="${esc(s)}">${esc(s)}</button>`).join('')}</div>
+      <p class="fd-privacy">${ICONS.lock}<span>Nothing you look at here is recorded or shared with your manager.</span></p>
+    </div>
+  </div>`;
+
+  const q=document.getElementById('q');
+  const results=document.getElementById('results');
+
+  function paint(){
+    if(!S.query.trim()||S.query.trim().length<2){ results.innerHTML=''; return; }
+    if(!S.results.length){
+      results.innerHTML=`<div class="res-empty">No role matches “${esc(S.query)}”. Try a shorter word, or part of the title.</div>`;
+      return;
+    }
+    results.innerHTML = S.results.map((idx,n)=>{
+      const r=R[idx];
+      return `<button class="res-row" role="option" data-i="${idx}" aria-selected="${n===S.cursor}">
+        <span class="t">${highlight(r.t,S.query)}</span>
+        <span class="meta">${esc(titleCase(FAM[r.f]))}</span>
+        <span class="grade">${esc(r.ga)}</span>
+      </button>`;
+    }).join('');
+    const sel=results.querySelector('[aria-selected="true"]');
+    if(sel) sel.scrollIntoView({block:'nearest'});
+  }
+  paint();
+
+  q.addEventListener('input',e=>{
+    S.query=e.target.value; S.results=searchRoles(S.query); S.cursor=S.results.length?0:-1;
+    clr.hidden = !S.query;
+    q.setAttribute('aria-expanded', String(S.query.trim().length >= 2));
+    paint();
+  });
+  q.addEventListener('keydown',e=>{
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+      e.preventDefault();
+      if(!S.results.length) return;
+      S.cursor=(S.cursor+(e.key==='ArrowDown'?1:-1)+S.results.length)%S.results.length;
+      paint();
+    } else if(e.key==='Enter'){
+      if(S.cursor>=0&&S.results[S.cursor]!==undefined) pickRole(S.results[S.cursor]);
+    } else if(e.key==='Escape'){
+      S.query=''; S.results=[]; renderFront(); document.getElementById('q').focus();
+    }
+  });
+  results.addEventListener('click',e=>{
+    const b=e.target.closest('[data-i]'); if(b) pickRole(+b.dataset.i);
+  });
+  const clr=document.getElementById('clearQ');
+  if(clr) clr.addEventListener('click',()=>{ S.query='';S.results=[];renderFront();document.getElementById('q').focus(); });
+  stage.querySelectorAll('.fd-suggest button').forEach(b=>{
+    b.addEventListener('click',()=>{
+      const name=b.dataset.s;
+      const hit=searchRoles(name)[0];
+      if(hit!==undefined) pickRole(hit);
+    });
+  });
+  q.focus();
+}
+
+/* onwards = the person has already done the walk once. Repeating it is
+   friction, so we keep them on the map and just re-centre it. */
+let roleLoadController=null;
+async function pickRole(i,onwards){
+  if(roleLoadController)roleLoadController.abort();
+  const controller=new AbortController();roleLoadController=controller;
+  const timeout=setTimeout(()=>controller.abort(),60000);
+  stage.innerHTML=`<div class="scan"><div class="scan-card"><span class="eyebrow">Finding your options</span><h2 class="scan-role">Loading pathways for ${esc(R[i].t)}</h2><p role="status">Comparing this role with other roles. This may take a moment.</p><button class="btn ghost" id="cancelRoleLoad">Search again</button></div></div>`;
+  document.getElementById('cancelRoleLoad').onclick=()=>{roleLoadController=null;controller.abort();S.view='front';renderFront();};
+  let poolData;
+  try { poolData=await candidates(i,controller.signal); }
+  catch(error){
+    if(roleLoadController!==controller)return;
+    stage.innerHTML=`<div class="scan"><div class="scan-card"><h2>Could not load these pathways</h2><p role="alert">${esc(error.name==='AbortError'?'The request took too long. Please try again.':error.message)}</p><button class="btn primary" id="retryRoleLoad">Try again</button> <button class="btn ghost" id="returnRoleSearch">Search again</button></div></div>`;
+    document.getElementById('retryRoleLoad').onclick=()=>pickRole(i,onwards);
+    document.getElementById('returnRoleSearch').onclick=()=>{S.view='front';renderFront();};
+    return;
+  }finally{clearTimeout(timeout);}
+  if(roleLoadController!==controller)return;
+  roleLoadController=null;
+  if(onwards && S.srcIdx!==null) S.trail.push(S.srcIdx); else S.trail=[];
+  S.srcIdx=i;
+  S.cands=poolData;
+  /* Choosing the headline direction. Preference order, unless the person has
+     said they're open to either: not-a-demotion first, then a surprising
+     (different-field) move over a same-field one, then most overlap. So a
+     close move in your own field beats a demotion into another field. */
+  const srcGo = R[i].go;
+  const notDown = c => c.role.go >= srcGo - 8;
+  const cross   = c => c.rel !== -1;
+  const openMove = S.pref.move==='any';
+  const pool = S.cands.slice().sort((a,b)=>{
+    if(!openMove){ const ad=notDown(a)?0:1, bd=notDown(b)?0:1; if(ad!==bd) return ad-bd; }
+    const ac=cross(a)?0:1, bc=cross(b)?0:1; if(ac!==bc) return ac-bc;
+    return (b.prop-a.prop)||(b.score-a.score);
+  });
+  S.away = pool; S.hookIdx = 0;
+  S.hook = pool[0] || null;
+  S.batches=makeBatches(S.cands, S.hook);   // batches anchored on the hook
+  S.batch=0; S.selected=null; S.view='explore';
+  if(onwards){ S.step=4; S.revealed=true; S.slim=true; S.view='explore'; initGraph(); }
+  else { S.step=1; S.revealed=false; S.slim=false; S.view='scanning'; }
+  render();
+}
+
+/* ============================================================
+   EXPLORER
+   ============================================================ */
+function actRow(clusterId,kind,sub){
+  const label=DATA.labels[clusterId] || String(clusterId);
+  return `<div class="act">
+    <span class="ic ${kind}">${kind==='have'?ICONS.check:ICONS.plus}</span>
+    <div><p>${esc(label.charAt(0).toUpperCase()+label.slice(1))}</p>
+    ${sub?`<p class="sub">${esc(sub)}</p>`:''}</div>
+  </div>`;
+}
+
+function refineHTML(){
+  return `<div class="refine">${PREF_GROUPS.map(p=>`
+    <div class="refine-row">
+      <span class="refine-q">${p.q}</span>
+      <div class="refine-opts">${p.opts.map(([v,l])=>
+        `<button class="rchip ${S.pref[p.g]===v?'on':''}" data-pg="${p.g}" data-pv="${v}">${l}</button>`).join('')}</div>
+    </div>`).join('')}</div>`;
+}
+/* Caption names the tuning when set, otherwise the fan-out position. */
+function tuningLabel(){
+  const b=[];
+  if(S.pref.move==='up') b.push('moving up');
+  if(S.pref.move==='level') b.push('a similar level');
+  if(S.pref.lead==='yes') b.push('leading a team');
+  if(S.pref.lead==='no') b.push('not leading');
+  if(S.pref.field==='stay') b.push('your area');
+  if(S.pref.field==='related') b.push('related work');
+  if(S.pref.field==='open') b.push('a change of field');
+  return b.length ? 'Tuned to '+b.join(' · ') : 'Best matches';
+}
+
+function walkHTML(){
+  const src=R[S.srcIdx], h=S.hook;
+  if(!h){
+    return `<div class="walk-body"><div class="step-mid">
+      <h3 class="step-h">We could not find a confident direction from this role yet.</h3>
+      <p class="step-p">That usually means the role's activity profile is thin, or its job family has few close neighbours. Try a nearby role to see how the tool behaves.</p>
+    </div></div>
+    <div class="walk-foot"><button class="btn ghost grow" id="backToSearch">Choose another role</button></div>`;
+  }
+  const shared=h.shared.slice(0,3), gaps=h.gap.slice(0,2);
+  let body='';
+  if(S.step===1){
+    body=`<div class="step-mid">
+      <span class="hook-from">Starting from <b>${esc(src.t)}</b></span>
+      <h3 class="step-h">${esc(h.role.t)}</h3>
+      <p class="step-p">Your role shares ${h.shared.length} ${h.shared.length===1?'activity':'activities'} with this role.</p>
+      <p class="step-p">[Placeholder text - probably not the first place you'd look]</p>
+      ${S.away&&S.away.length>1?`<button class="hook-swap" id="hookSwap">Not the direction you'd pick? Show another &rarr;</button>`:''}
+    </div>`;
+  } else if(S.step===2){
+    body=`<h3 class="step-h small">The shared work</h3>
+      <p class="step-p" style="margin-bottom:14px">Parts of ${an(h.role.t)} ${esc(h.role.t)}'s job that someone in this role already does.</p>
+      <p class="eyebrow">Activities Performed In The Role</p><div class="acts">${shared.map(c=>actRow(c,'have')).join('')||'<p>No exact shared activities recorded.</p>'}</div>`;
+  } else if(S.step===3){
+    body=`<h3 class="step-h small">And this would be new</h3>
+      <p class="step-p" style="margin-bottom:14px">Activities unlike those in your current role</p>
+      <p class="eyebrow">Activities Performed In The Role</p><div class="acts">${gaps.map(c=>actRow(c,'new')).join('')||'<p>No additional activities recorded.</p>'}</div>
+      <div class="honest"><span class="eyebrow">Worth knowing</span><p>${esc(honestTake(src,h))}</p></div>`;
+  } else {
+    body=`<div>
+      <h3 class="step-h">That is one direction. There are plenty more.</h3>
+      <p class="step-p" style="margin-bottom:16px">Next is a map of the other directions: somewhere to explore them at your own pace, no walk-through required. Roles that sit closer share more of the work someone in your role already does.</p>
+    </div>
+    <div style="margin-top:auto;padding-bottom:6px">
+      <button class="btn reveal wide" id="reveal">${ICONS.map}<span>Explore the other directions</span></button>
+      <button class="btn ghost wide bank-btn ${isBanked(h.i)?'on':''}" id="bankHook">${isBanked(h.i)?ICONS.bookmarkfill:ICONS.bookmark}<span>${isBanked(h.i)?'On your shortlist':'Add this role to your shortlist'}</span></button>
+      <button class="btn ghost wide" id="respin">${ICONS.dice}<span>Try a different starting direction</span></button>
+      <button class="btn ghost wide" id="a2">${ICONS.doc}<span>Read the ${esc(h.role.t)} description</span></button>
+    </div>`;
+  }
+  return `<div class="walk-body">
+      ${S.step===1?`<button class="walk-back" id="walkBack">${ICONS.left}<span>Search again</span></button>`:''}
+      ${S.step>1?`<button class="walk-back" id="back">${ICONS.left}<span>Back</span></button>`:''}
+      <div class="rail">${[1,2,3,4].map(n=>`<i class="${n<=S.step?'on':''}"></i>`).join('')}</div>
+      ${body}
+    </div>
+    ${S.step<4?`<div class="walk-foot">
+      <button class="btn primary grow" id="next">${S.step===1?'Learn more about this role':'Continue'}</button>
+    </div>`:''}
+`;
+}
+
+/* The sets fan outward from the hook, so the caption names where you are in
+   that fan — reassuring first, more adventurous as you cycle. */
+function batchCaption(){
+  const n=S.batches.length;
+  if(prefsActive()) return S.batch===0 ? tuningLabel() : 'More options like these';
+  if(S.batch===0) return 'In the same vein as your walk';
+  if(S.batch>=n-1 && n>2) return 'The biggest changes of direction';
+  if(S.batch<=Math.floor(n/2)) return 'Branching out a little';
+  return 'Further from where you started';
+}
+function teaserHTML(){
+  const total=S.cands.length;
+  /* A restrained hint: the hub, two orbit arcs, a scatter of dim dots.
+     Enough to promise a map without spending the reveal early. */
+  const dots=[[50,26],[74,40],[28,44],[66,66],[36,70],[82,58]];
+  return `<button class="teaser" id="teaser" aria-label="Open the landscape">
+    <svg class="teaser-ghost" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <circle cx="50" cy="50" r="20" fill="none" stroke="rgba(5,40,74,.18)" stroke-width=".5" stroke-dasharray="2 3"/>
+      <circle cx="50" cy="50" r="33" fill="none" stroke="rgba(5,40,74,.13)" stroke-width=".5" stroke-dasharray="2 3"/>
+      ${dots.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i===0?3:2.2}" fill="${i===0?'#0f6e86':'rgba(15,110,134,.4)'}"/>`).join('')}
+      <circle cx="50" cy="50" r="6.5" fill="var(--ink)"/>
+    </svg>
+    <div class="teaser-lab">
+      <span class="eyebrow">Your landscape</span>
+      <span class="teaser-count">${total} direction${total===1?'':'s'}</span>
+      <span class="teaser-hint">${ICONS.spark}Open the map</span>
+    </div>
+  </button>`;
+}
+function mapHTML(){
+  const src=R[S.srcIdx];
+  const batch=S.batches[S.batch]||[];
+  const total=S.batches.reduce((n,b)=>n+b.length,0);
+  if(!S.revealed) return teaserHTML();
+  return `
+    <div class="map-top">
+      <div>
+        <span class="eyebrow">Starting from</span>
+        <div class="map-here">${esc(src.t)}</div>
+        <div class="map-sub">${esc(titleCase(FAM[src.f]))} · ${esc(src.g)}</div>
+      ${S.trail.length?`<div class="trail">${
+        S.trail.map((ti,n)=>`<button data-t="${n}">${esc(R[ti].t)}</button><span>&rsaquo;</span>`).join('')
+      }<b>${esc(src.t)}</b></div>`:''}
+      </div>
+      <div class="maprow"><button class="refine-btn" id="mapAtlas"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h14m-7 0v4M2 6v5l6 2 2 3h8a3 3 0 0 0 3-3c0-3-3-6-6-6h-4l-3 4-6-2m10 7v3m5-3v3m-8 0h11l2-1"/></svg>All roles</button><button class="refine-btn" id="spawnReset">${ICONS.compass}Start over</button></div>
+    </div>
+    <svg class="lines" id="lines" aria-hidden="true"></svg>
+    <div class="nodes" id="nodes"></div>
+    <div class="map-vignette" aria-hidden="true"></div>
+    <div class="legend">
+      <span class="eyebrow">Colour = grade</span>
+      <div class="row"><i class="sw same"></i><span>Same grade</span></div>
+      <div class="row"><i class="sw snr"></i><span>More senior</span></div>
+      <p style="margin-top:8px">Tap a role to inspect it, then branch it out from the panel.</p>
+    </div>
+    ${(!S.mapSeen)?`<div class="map-hint" id="mapHint">
+      <div class="map-hint-card">
+        <span class="eyebrow">Your web of directions</span>
+        <p><b>Tap any role</b> to inspect it. Keep a role to anchor it and explore its strongest matches. Use <b>Less obvious ›</b> to page through the remaining ranked suggestions.</p>
+        <button class="btn primary" id="mapGotIt">Got it</button>
+      </div>
+    </div>`:''}
+    `;
+}
+
+function branchButtons(node){
+  const source=node.anchored?node:gById(node.parent);
+  const pool=source ? livePool(source) : [];
+  const page=source?.page;
+  const count=page&&page.total?`${page.start}–${page.end} of ${page.total}`:'0 of 0';
+  return `<div class="branch-row">
+    <button class="btn wide" id="nextFan" ${pool.length&&S.g.nodes.filter(n=>n.parent===source.id&&n.anchored).length<3?'':'disabled'}>Less obvious › ${count}</button>
+    <label><input type="checkbox" id="allowDown" ${allowDown?'checked':''}> Permit lower-graded roles</label>
+  </div>`;
+}
+let panelExpanded=false;
+function workSection(items,shared,expanded=panelExpanded){
+  const label=shared?'Shared work':'Different work';
+  const heading=label+' <small>'+items.length+'</small>';
+  const rows=list=>list.map(id=>actRow(id,shared?'have':'new')).join('');
+  const limit=expanded?items.length:3;
+  const body=items.length?`<div class="acts">${rows(items.slice(0,limit))}</div>`:`<p class="work-empty">No ${label.toLowerCase()} identified.</p>`;
+  const more=items.length>limit?`<details><summary class="work-more">Show ${items.length-limit} more</summary><div class="acts">${rows(items.slice(limit))}</div></details>`:'';
+  if(!shared&&!expanded) return `<details><summary>${heading}</summary>${body}${more}</details>`;
+  return `<section><h3>${heading}</h3>${body}${more}</section>`;
+}
+function detailHTML(){
+  if(S.selNode==null) return '';
+  const node=gById(S.selNode); if(!node) return '';
+  const src=R[S.srcIdx];
+  // Root: minimal panel, just branch controls
+  if(node.depth===0){
+    return `<aside class="detail" id="detail" role="dialog" aria-label="${esc(node.role.t)}">
+      <div class="detail-h"><div class="top">
+        <span class="band" style="color:var(--ink);background:var(--page)"><i style="background:var(--ink)"></i>Your role</span>
+        <button class="x" id="closeDetail" aria-label="Close">${ICONS.x}</button></div>
+        <h2>${esc(node.role.t)}</h2>
+        <div class="detail-meta"><span class="tag">${esc(node.role.g)}</span></div>
+      </div>
+      <div class="detail-b"><p class="overlap-line">These are the strongest matches from your role. Keep a suggestion to explore from it, or page through less obvious options.</p></div>
+      <div class="detail-f">${branchButtons(node)}</div>
+    </aside>`;
+  }
+  const c=node.cand;
+  const shared=c.shared.length, different=c.gap.length;
+  const kindTag = node.kind==='senior'?'More senior':node.kind==='junior'?'Lower grade':node.kind==='unknown'?'Grade not mapped':'Same grade';
+  const kindCol = node.kind==='senior'?'var(--purple)':'var(--teal)';
+  const kindBg  = node.kind==='senior'?'#f4eefb':'#effafb';
+  return `<aside class="detail" id="detail" role="dialog" aria-label="${esc(c.role.t)}">
+    <div class="detail-h">
+      <div class="top">
+        <span class="band" style="color:${kindCol};background:${kindBg}"><i style="background:${kindCol}"></i>${kindTag}</span>
+        <div class="panel-tools"><button class="x" id="expandDetail" aria-label="${panelExpanded?'Collapse':'Expand'} comparison" title="${panelExpanded?'Collapse':'Expand'} comparison" aria-expanded="${panelExpanded}">${panelExpanded?'↙':'↗'}</button>
+        <button class="x" id="closeDetail" aria-label="Close">${ICONS.x}</button></div>
+      </div>
+      <h2>${esc(c.role.t)}</h2>
+      <div class="detail-meta"><span class="tag">${esc(c.role.g)}</span></div>
+      <div class="node-actions">
+        <button class="btn bank-btn ${isBanked(node.ri)?'on':''}" id="bankBtn" aria-pressed="${isBanked(node.ri)}">${isBanked(node.ri)?ICONS.bookmarkfill:ICONS.bookmark}<span>${isBanked(node.ri)?'Shortlisted':(S.banked.length>=BANK_MAX?'Shortlist full (3)':'Add to shortlist')}</span></button>
+      </div>
+      <div class="work-counts"><span>${shared} shared</span><span>${different} different</span></div>
+      <div class="work-bar" aria-hidden="true"><i style="flex:${shared}"></i><i style="flex:${different}"></i></div>
+    </div>
+    <div class="grade-actions" role="group" aria-labelledby="gradeDirection">
+      <h3 id="gradeDirection">Explore roles from here</h3>
+      <div class="grade-buttons">
+        <button class="btn" id="exploreSame" ${node.loading?'disabled':''}>Same grade</button>
+        <button class="btn senior" id="exploreSenior" ${node.loading?'disabled':''}>More senior</button>
+      </div>
+      <span role="status">${esc(node.loading?'Finding related roles…':node.branchMessage||'')}</span>
+    </div>
+    ${panelExpanded?`<div class="work-body"><p class="eyebrow">Role activities</p>${workSection(c.shared,true)}${workSection(c.gap,false)}</div>`:''}
+    ${c.members&&c.members.length>1?`<details class="role-actions"><summary>Covers ${c.members.length} similar roles at this grade</summary>
+      <ul>${c.members.map(m=>`<li>${esc(m.t)}</li>`).join('')}</ul></details>`:''}
+    <details class="role-actions"><summary>More map options</summary>
+      ${branchButtons(node)}
+      <button class="btn ghost wide" id="pathBtn" style="margin-top:8px">${ICONS.map}<span>Show the path from your role to here</span></button>
+    </details>
+  </aside>`;
+}
+
+/* A short, honest pause between choosing a role and seeing the first
+   suggestion. Each line narrates a real step of the matching — the activity
+   profile, the comparison across every role, the same-job filter, the overlap
+   count — so the pause explains the result rather than just delaying it. */
+let scanTimer=null;
+function renderScan(){
+  const src=R[S.srcIdx];
+  const total=S.batches.reduce((n,b)=>n+b.length,0);
+  const acts=src.p.length;
+  const lines=[
+    `Reading the ${acts} kinds of work a ${esc(src.t)} does`,
+    `Comparing them across ${R.length.toLocaleString()} roles at TAFE NSW`,
+    `Setting aside roles that are really the same job`,
+    total ? `Found ${total} direction${total===1?'':'s'} that share this kind of work`
+          : `Checking where the work overlaps`
+  ];
+  const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const step = reduce ? 90 : 560;
+  const dots=[[60,22],[92,44],[84,86],[36,86],[28,44],[60,38]];
+  const cols=['#3fa8bf','#9a72d4','#8fa2b6','#9a72d4','#3fa8bf','#8fa2b6'];
+  roleChip.hidden=false; roleChipVal.textContent=src.t;
+  stage.innerHTML=`<div class="scan" id="scan">
+    <div class="scan-card">
+      <div class="scan-motif" aria-hidden="true">
+        <svg viewBox="0 0 120 120">
+          <circle class="s-ring" cx="60" cy="60" r="30"/>
+          <circle class="s-ring" cx="60" cy="60" r="46"/>
+          <line class="s-sweep" x1="60" y1="60" x2="60" y2="12"/>
+          ${dots.map((d,i)=>`<circle class="s-dot" cx="${d[0]}" cy="${d[1]}" r="4.5" fill="${cols[i]}" style="animation-delay:${300+i*180}ms"/>`).join('')}
+          <circle class="s-hub" cx="60" cy="60" r="8"/>
+        </svg>
+      </div>
+      <button class="scan-back" id="scanBack">${ICONS.left}<span>Search again</span></button>
+      <span class="eyebrow">Finding your options</span>
+      <div class="scan-role">Where could a ${esc(src.t)} go next?</div>
+      <ul class="scan-lines">
+        ${lines.map((l,i)=>`<li class="scan-line" style="animation-delay:${i*step}ms">
+          <span class="s-tick">${ICONS.check}</span><span>${l}</span></li>`).join('')}
+      </ul>
+      <button class="scan-skip" id="scanSkip">Skip &rarr;</button>
+    </div>
+  </div>`;
+  const dur = reduce ? (lines.length*step+150) : (lines.length*step+620);
+  const go=()=>{ if(scanTimer){clearTimeout(scanTimer);scanTimer=null;} if(S.view!=='scanning')return; S.view='explore'; renderExplore(); };
+  scanTimer=setTimeout(go,dur);
+  const sc=document.getElementById('scan');
+  const back=document.getElementById('scanBack');
+  back.addEventListener('click',e=>{ e.stopPropagation(); if(scanTimer){clearTimeout(scanTimer);scanTimer=null;} S.view='front'; S.query=''; S.results=[]; render(); });
+  sc.addEventListener('click',e=>{ if(e.target.closest('.scan-back'))return; go(); });
+}
+
+function switchMap(view){
+  if(S.view===view)return;
+  const update=()=>{
+    S.view=view;
+    if(view==='atlas'){
+      if(!S.revealed){S.revealed=true;initGraph(S.hook);}
+      renderAtlas();return;
+    }
+    renderExplore();
+    (document.getElementById('mapAtlas')||document.getElementById('openAtlas')).focus({preventScroll:true});
+  };
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){update();return;}
+  if(!document.startViewTransition){
+    update();
+    stage.animate([{opacity:.3},{opacity:1}],{duration:200,easing:'ease-out'});
+    return;
+  }
+  document.documentElement.classList.add('atlas-transition');
+  const transition=document.startViewTransition(update);
+  transition.finished.finally(()=>document.documentElement.classList.remove('atlas-transition'));
+}
+document.getElementById('openAtlas').onclick=()=>switchMap('atlas');
+
+function renderAtlas(){
+  const source=R[S.srcIdx];
+  const related=new Set(S.cands.flatMap(candidate=>candidate.members.map(role=>role.id)));
+
+  const families=new Map();
+  R.forEach((role,i)=>{
+    if(!families.has(role.f)) families.set(role.f,[]);
+    families.get(role.f).push(i);
+  });
+  const familyName=f=>FAM[f]==='UNMAPPED'?'Family unassigned':titleCase(FAM[f]);
+  const ordered=[...families.keys()].sort((a,b)=>familyName(a).localeCompare(familyName(b)));
+  let selected=S.srcIdx;
+  stage.innerHTML=`<section class="atlas"><div class="atlas-inner">
+    <header class="atlas-head"><div><h1 tabindex="-1">All roles</h1><p>${R.length.toLocaleString()} roles grouped by job family. Select a dot to inspect a role.</p></div>
+    <button id="atlasBack" class="btn ghost">Back to my pathway</button></header>
+    <div class="atlas-toolbar"><details class="atlas-settings" id="atlasSettings"><summary class="refine-btn">Map settings</summary><div class="atlas-controls"><label>Highlight <select id="atlasMode"><option value="related">Related pathways</option><option value="work">Any shared work activity</option><option value="family">My job family</option></select></label>
+    <label>View <select id="atlasFamily"><option value="">All job families</option>${ordered.map(f=>`<option value="${f}">${esc(familyName(f))}</option>`).join('')}</select></label>
+    <label>Inspect role <select id="atlasRole"></select></label></div></details>
+    <div class="atlas-zoom"><button id="atlasSmaller" aria-label="Zoom out">−</button><span id="atlasScale"></span><button id="atlasLarger" aria-label="Zoom in">+</button></div></div>
+    <div class="atlas-field" id="atlasField" tabindex="0" aria-label="Job family map"></div>
+    <aside class="atlas-preview" id="atlasPreview" aria-label="Role preview" hidden></aside>
+    <dialog class="atlas-comparison" id="atlasComparison" aria-labelledby="atlasComparisonTitle"></dialog>
+    <div class="atlas-foot"><div class="atlas-controls" style="margin:0"><span class="atlas-key"><i class="start"></i>Starting role</span><span class="atlas-key"><i class="match"></i>Highlighted</span><span class="atlas-key"><i class="other"></i>Other role</span></div><p id="atlasCount" role="status"></p></div>
+    </div></section>`;
+  const field=document.getElementById('atlasField');
+  const settings=document.getElementById('atlasSettings');
+  const summary=settings.querySelector('summary');
+  const mode=document.getElementById('atlasMode');
+  const family=document.getElementById('atlasFamily');
+  const picker=document.getElementById('atlasRole');
+  const preview=document.getElementById('atlasPreview');
+  const comparison=document.getElementById('atlasComparison');
+  refreshBank();
+  let previewTimer;
+  function hidePreview(){
+    clearTimeout(previewTimer);
+    preview.hidden=true;
+  }
+  function showPreview(anchor,i){
+    if(!anchor.isConnected || comparison.open)return;
+    const role=R[i],origin=i===S.srcIdx;
+    const evidence=exactWork(source,role), shared=evidence.shared;
+    const saved=isBanked(i),full=!saved && S.banked.length>=BANK_MAX;
+    preview.innerHTML=`<div class="detail-h"><h2>${esc(role.t)}</h2>
+      <div class="detail-meta"><span>${esc(familyName(role.f))}</span>${role.g?`<span class="tag">${esc(role.g)}</span>`:''}</div>
+      <div class="work-counts"><span>${origin?'Your starting role':related.has(role.id)?'Related pathway':'Catalogue role'}</span>${origin?'':`<span>${shared.length} shared · ${evidence.gap.length} different</span>`}</div></div>
+      <div class="detail-f"><button class="btn ghost" id="atlasExpand" aria-haspopup="dialog">${origin?'View all starting-role activities':'Expand full comparison'} ↗</button>
+      ${origin?'':`<button class="btn bank-btn ${saved?'on':''}" id="atlasSave" aria-pressed="${saved}" ${full?'disabled':''}>${saved?ICONS.bookmarkfill:ICONS.bookmark}${saved?'Remove from shortlist':full?'Shortlist full (3)':'Add to shortlist'}</button>`}</div>`;
+    const save=document.getElementById('atlasSave');
+    if(save)save.onclick=()=>{
+      toggleBank(i,refreshBank);
+      showPreview(anchor,i);
+      document.getElementById('atlasSave')?.focus({preventScroll:true});
+    };
+    document.getElementById('atlasExpand').onclick=()=>{
+      const different=evidence.gap;
+      comparison.innerHTML=`<header class="detail-h"><div class="top"><span class="eyebrow">${origin?'Starting role':'Compared with '+esc(source.t)}</span>
+        <button class="btn ghost" id="atlasClose">Close</button></div><h2 id="atlasComparisonTitle">${esc(role.t)}</h2>
+        <div class="detail-meta">${esc(familyName(role.f))} · ${esc(role.g||'Grade unavailable')}</div></header>
+        <div class="work-body"><p class="eyebrow">${esc(evidence.basis)}</p>${origin?`<section><h3>Work activities <small>${shared.length}</small></h3><div class="acts">${shared.map(id=>actRow(id,'have')).join('')||'<p class="work-empty">No activities recorded.</p>'}</div></section>`:workSection(shared,true,true)+workSection(different,false,true)}</div>`;
+      inspect(i);
+      hidePreview();
+      comparison.showModal();
+      comparison.scrollTop=0;
+      document.getElementById('atlasClose').onclick=()=>comparison.close();
+    };
+    preview.hidden=false;
+    const rect=anchor.getBoundingClientRect();
+    const left=rect.right+9+preview.offsetWidth<=innerWidth?rect.right+9:rect.left-preview.offsetWidth-9;
+    preview.style.left=Math.max(8,Math.min(left,innerWidth-preview.offsetWidth-8))+'px';
+    preview.style.top=Math.max(8,Math.min(rect.top-10,innerHeight-preview.offsetHeight-8))+'px';
+  }
+  field.onpointerover=e=>{
+    const dot=e.target.closest('[data-role]');
+    if(!dot || e.pointerType==='touch')return;
+    hidePreview();
+    previewTimer=setTimeout(()=>showPreview(dot,Number(dot.dataset.role)),420);
+  };
+  function delayedHide(){
+    clearTimeout(previewTimer);
+    if(!preview.contains(document.activeElement))previewTimer=setTimeout(hidePreview,300);
+  }
+  field.onpointerout=e=>{if(e.target.closest('[data-role]'))delayedHide();};
+  preview.onpointerenter=()=>clearTimeout(previewTimer);
+  preview.onpointerleave=delayedHide;
+  preview.onfocusin=()=>clearTimeout(previewTimer);
+  comparison.onclose=()=>summary.focus({preventScroll:true});
+  field.onscroll=hidePreview;
+  const atlas=stage.querySelector('.atlas');
+  atlas.onscroll=hidePreview;
+  atlas.onkeydown=e=>{
+    if(e.key!=='Escape')return;
+    hidePreview();
+    if(settings.open){settings.open=false;summary.focus();}
+  };
+  atlas.onpointerdown=e=>{if(!settings.contains(e.target))settings.open=false;if(!e.target.closest('[data-role],.atlas-preview'))hidePreview();};
+  function inspect(i){
+    field.querySelector('.picked')?.classList.remove('picked');
+    selected=i;
+    field.querySelector(`[data-role="${i}"]`)?.classList.add('picked');
+    picker.value=String(i);
+
+  }
+  let zoom=1;
+  function sizeMap(){
+    hidePreview();
+    const world=field.querySelector('.atlas-world');
+    const bounds=world.viewBox.baseVal;
+    field.style.height=(field.clientWidth*bounds.height/bounds.width+2)+'px';
+    world.style.width=(zoom*100)+'%';
+    document.getElementById('atlasScale').textContent=Math.round(zoom*100)+'%';
+    document.getElementById('atlasSmaller').disabled=zoom<=1;
+    document.getElementById('atlasLarger').disabled=zoom>=3;
+  }
+  for(const [id,step] of [['atlasSmaller',-.5],['atlasLarger',.5]]){
+    document.getElementById(id).onclick=()=>{zoom+=step;sizeMap();};
+  }
+  // Grow each footprint around a bent spine. Sampling the union of overlapping
+  // lobes keeps the density even through both the broad ends and the indents.
+  function familyFootprint(f,count){
+    let seed=2166136261;
+    for(const c of FAM[f]) seed=Math.imul(seed^c.charCodeAt(0),16777619);
+    const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+    const turn=random()*2*Math.PI,cos=Math.cos(turn),sin=Math.sin(turn);
+    const bend=(random()<.5?-1:1)*(.38+.42*random());
+    const lobes=[
+      {x:-.78,y:0,r:.48+.22*random()},
+      {x:-.25,y:bend*.3,r:.48+.14*random()},
+      {x:.22,y:bend,r:.44+.24*random()},
+      {x:.67+.25*random(),y:bend*(random()*1.6-.65),r:.32+.27*random()}
+    ];
+    const step=1.6/Math.sqrt(count),points=[];
+    const rows=Math.ceil(2/(step*.866)),cols=Math.ceil(2/step);
+    for(let row=-rows;row<=rows;row++){
+      for(let col=-cols;col<=cols;col++){
+        const x=(col+(row&1)*.5+(random()-.5)*.34)*step;
+        const y=(row*.866+(random()-.5)*.34)*step;
+        const edge=Math.min(...lobes.map(l=>Math.hypot(x-l.x,y-l.y)-l.r));
+        points.push({x:x*cos-y*sin,y:x*sin+y*cos,score:edge+(random()-.5)*step*.75});
+      }
+    }
+    const chosen=points.sort((a,b)=>a.score-b.score).slice(0,count);
+    // Distribute catalogue order throughout the huddle, including its edges.
+    for(let i=chosen.length-1;i>0;i--){
+      const j=Math.floor(random()*(i+1));
+      [chosen[i],chosen[j]]=[chosen[j],chosen[i]];
+    }
+    return chosen;
+  }
+  const footprints=new Map(ordered.map(f=>[f,familyFootprint(f,families.get(f).length)]));
+  function paint(){
+    const visible=family.value===''?ordered:[Number(family.value)];
+    const indices=visible.flatMap(f=>families.get(f));
+    let count=0;
+    const portrait=field.clientWidth<630;
+    const width=portrait?600:1440, height=portrait?930:730;
+    const focus=visible.length===1;
+    const clusters=new Map();
+    // Place larger huddles first. Sample positions in two dimensions and keep
+    // compact ones that leave room for neighbouring dots and floating labels.
+    const sizes=visible.slice().sort((a,b)=>families.get(b).length-families.get(a).length);
+    let seed=173;
+    const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+    for(const f of sizes){
+      const count=families.get(f).length;
+      const span=focus?Math.min(height*.32,width*.34,21*Math.sqrt(count)):8*Math.sqrt(count);
+      const points=footprints.get(f);
+      const xs=points.map(p=>p.x),ys=points.map(p=>p.y);
+      const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
+      const unit=Math.min(span*1.25, width*.80/(maxX-minX||1),height*.76/(maxY-minY||1));
+      const radius=Math.min(focus?12:5,unit/Math.sqrt(count)*.62);
+      const dots=points.map(p=>({x:(p.x-(maxX+minX)/2)*unit,y:(p.y-(maxY+minY)/2)*unit}));
+      const labelWidth=Math.min(155,Math.max(55,familyName(f).length*7.3+16));
+      const halfW=Math.max((maxX-minX)*unit/2+2*radius+4,labelWidth/2+5);
+      const dotHeight=(maxY-minY)*unit/2+2*radius+4;
+      const halfH=dotHeight+30;
+      let cx=0,cy=0,best=Infinity;
+      for(let attempt=0;clusters.size && attempt<480;attempt++){
+        const angle=random()*2*Math.PI;
+        const vx=Math.cos(angle)*width/height||1e-10,vy=Math.sin(angle)||1e-10;
+        // Reserve the whole caption and huddle, including neighbouring labels.
+        let distance=0;
+        for(const c of clusters.values()){
+          const rx=halfW+c.halfW+4,ry=halfH+c.halfH+4;
+          const tx=c.cx/vx,ty=c.cy/vy;
+          const ex=rx/Math.abs(vx),ey=ry/Math.abs(vy);
+          const enter=Math.max(tx-ex,ty-ey),leave=Math.min(tx+ex,ty+ey);
+          if(enter<=leave)distance=Math.max(distance,leave);
+        }
+        const score=distance*(1+.13*random());
+        if(score<best){best=score;cx=vx*distance;cy=vy*distance;}
+      }
+      clusters.set(f,{cx,cy,dots,radius,halfW,halfH,labelWidth});
+    }
+    const layout=[...clusters.values()];
+    const left=Math.min(...layout.map(c=>c.cx-c.halfW)),right=Math.max(...layout.map(c=>c.cx+c.halfW));
+    const top=Math.min(...layout.map(c=>c.cy-c.halfH)),bottom=Math.max(...layout.map(c=>c.cy+c.halfH));
+    const scale=focus?1:Math.min((width-20)/(right-left),(height-20)/(bottom-top),1.5);
+    const offsetX=(width-scale*(right+left))/2,offsetY=(height-scale*(top+bottom))/2;
+    const colors=['#538dc8','#a095df','#60adca','#7e99dc','#6fbab0','#9a88c8','#6598ae','#989dd1'];
+    field.innerHTML=`<svg class="atlas-world" viewBox="0 0 ${width} ${height}" aria-label="Roles clustered by job family">${visible.map(f=>{
+      const roles=families.get(f),{cx,cy,dots:points,radius,halfH,labelWidth}=clusters.get(f);
+      const dots=roles.map((i,n)=>{
+        const {x:dx,y:dy}=points[n];
+        const role=R[i];
+        const lit=mode.value==='related'?related.has(role.id):
+          mode.value==='family'?source.f===f && FAM[f]!=='UNMAPPED':exactWork(source,role).shared.length>0;
+        if(lit && i!==S.srcIdx) count++;
+        const kind=i===S.srcIdx?'origin':lit?'lit':'';
+        return `<circle data-role="${i}" class="${kind}" cx="${dx}" cy="${dy+30}" r="${radius*(i===S.srcIdx?1.45:lit?1.2:1)}" aria-label="${esc(role.t)}"/>`;
+      }).join('');
+      const labelY=24-halfH;
+      return `<g class="atlas-family" transform="translate(${offsetX+cx*scale} ${offsetY+cy*scale}) scale(${scale})" style="--family-color:${colors[f%colors.length]}">${dots}<foreignObject x="${-labelWidth/2}" y="${labelY-20}" width="${labelWidth}" height="40"><div class="atlas-tag"><button data-family="${f}" title="Toggle family view">${esc(familyName(f))}</button></div></foreignObject></g>`;
+    }).join('')}</svg>`;
+    // Nest each caption against the actual silhouette at its rendered width.
+    // Use the largest highlight radius so changing a filter never shifts a name.
+    for(const group of field.querySelectorAll('.atlas-family')){
+      const button=group.querySelector('button'),caption=group.querySelector('foreignObject');
+      const c=clusters.get(Number(button.dataset.family));
+      const clearance=c.radius*1.45+3;
+      const near=c.dots.filter(p=>Math.abs(p.x)<=button.offsetWidth/2+clearance);
+      const rim=Math.min(...(near.length?near:c.dots).map(p=>p.y))+30;
+      const center=Math.min(0,rim-clearance-button.offsetHeight/2);
+      caption.setAttribute('y',center-20);
+    }
+    sizeMap();
+    document.getElementById('atlasCount').textContent=`${count.toLocaleString()} of ${indices.length.toLocaleString()} visible roles highlighted`;
+    picker.innerHTML=indices.sort((a,b)=>R[a].t.localeCompare(R[b].t)).map(i=>`<option value="${i}">${esc(R[i].t)} · ${esc(R[i].id)}</option>`).join('');
+    inspect(indices.includes(selected)?selected:indices[0]);
+  }
+  function back(){
+    switchMap('explore');
+  }
+  field.onclick=e=>{
+    const dot=e.target.closest('[data-role]');
+    if(dot){const i=Number(dot.dataset.role);inspect(i);clearTimeout(previewTimer);showPreview(dot,i);return;}
+    hidePreview();
+    const label=e.target.closest('[data-family]');
+    if(label){family.value=family.value===''?label.dataset.family:'';paint();summary.focus({preventScroll:true});}
+  };
+  function inspectFromSettings(){
+    const i=Number(picker.value);
+    inspect(i);
+    settings.open=false;
+    summary.focus({preventScroll:true});
+    const dot=field.querySelector(`[data-role="${i}"]`);
+    dot.scrollIntoView({block:'nearest',inline:'nearest'});
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      if(!dot.isConnected)return;
+      showPreview(dot,i);
+      document.getElementById('atlasExpand')?.focus({preventScroll:true});
+    }));
+  }
+  picker.onchange=inspectFromSettings;
+  picker.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();inspectFromSettings();}};
+  mode.onchange=family.onchange=()=>{settings.open=false;paint();summary.focus({preventScroll:true});};
+  document.getElementById('atlasBack').onclick=back;
+  paint();
+  let lastWidth=field.clientWidth;
+  const observer=new ResizeObserver(()=>{
+    if(!field.isConnected){observer.disconnect();return;}
+    if(field.clientWidth!==lastWidth){lastWidth=field.clientWidth;paint();}
+  });
+  observer.observe(field);
+  stage.querySelector('h1').focus();
+}
+
+function renderExplore(){
+  roleChip.hidden=false;
+  roleChipVal.textContent=R[S.srcIdx].t;
+  if(S.buildFor!=null){ return renderBuild(); }
+  if(S.compare){ return renderCompare(); }
+  if(S.pathTo!=null){ return renderRoute(); }
+  stage.innerHTML=`<div class="explorer ${S.revealed?'':'pre'}">
+    ${S.revealed?'':`<section class="walk" id="walk" aria-label="Guided walk">${walkHTML()}</section>`}
+    <section class="map" id="map" aria-label="Career landscape">${mapHTML()}</section>
+  </div>`;
+  refreshBank();
+  wireExplore();
+  if(S.revealed) requestAnimationFrame(layoutMap);
+}
+
+function wireExplore(){
+  const on=(id,fn,ev='click')=>{const e=document.getElementById(id); if(e) e.addEventListener(ev,fn);};
+  on('next',()=>{ if(S.step<4){S.step++; renderExplore();} });
+  on('back',()=>{ if(S.step>1){S.step--; renderExplore();} });
+  on('backToSearch',()=>{ S.view='front'; render(); });
+  on('walkBack',()=>{ S.view='front'; S.query=''; S.results=[]; render(); });
+  on('reveal',reveal);
+  on('teaser',reveal);
+  on('respin',cycleHook);
+  on('bankHook',()=>{ if(S.hook) toggleBank(S.hook.i); });
+  on('prevB',()=>{ if(S.batch>0){S.batch--; S.selected=null; renderExplore();} });
+  on('nextB',()=>{ if(S.batch<S.batches.length-1){S.batch++; S.selected=null; renderExplore();} });
+  stage.querySelectorAll('.trail button').forEach(b=>b.addEventListener('click',()=>{
+    const n=+b.dataset.t, back=S.trail[n];
+    S.trail=S.trail.slice(0,n); pickRole(back,true).then(()=>{S.trail=S.trail.slice(0,n);renderExplore();});
+  }));
+  on('hookSwap',cycleHook);
+  on('mapGotIt',()=>{ S.mapSeen=true; const h=document.getElementById('mapHint'); if(h){h.style.opacity='0'; setTimeout(()=>h.remove(),200);} });
+  on('mapAtlas',()=>switchMap('atlas'));
+  on('spawnReset',()=>{
+    sessionStorage.removeItem('development-focus:'+R[S.srcIdx].id);
+    sessionStorage.removeItem('development-shortlist');
+    location.replace('/career-explorer');
+  });
+  const map=document.getElementById('map');
+  if(map) map.addEventListener('click',e=>{
+    if(e.target.closest('.node')||e.target.closest('.hub-btn')||e.target.closest('.detail')||e.target.closest('.legend')||e.target.closest('.refine-btn')) return;
+    if(S.selNode!=null){ S.selNode=null; renderExplore(); }
+  });
+}
+
+/* Re-weight and re-batch after a steering change, keeping the person in place. */
+function reflow(){
+  S.batches=makeBatches(S.cands, S.hook);
+  S.batch=0; S.selected=null;
+  renderExplore();
+}
+/* Opt out of the suggested hook: step to the next cross-family direction and
+   restart the short walk on it. */
+function cycleHook(){
+  if(!S.away||S.away.length<2) return;
+  const span=Math.min(S.away.length,6);
+  S.hookIdx=(S.hookIdx+1)%span;
+  S.hook=S.away[S.hookIdx];
+  S.batches=makeBatches(S.cands, S.hook);
+  S.step=1; S.selected=null;
+  renderExplore();
+}
+
+const shortlistHost=document.getElementById('mapShortlist');
+let shortlistMarkup='';
+function refreshBank(){
+  const markup=S.banked.length?bankBarHTML():'';
+  if(markup===shortlistMarkup)return;
+  shortlistHost.innerHTML=markup;
+  shortlistMarkup=markup;
+}
+shortlistHost.onclick=e=>{
+  const remove=e.target.closest('[data-unbank]');
+  if(remove){
+    toggleBank(Number(remove.dataset.unbank),S.view==='atlas'?refreshBank:renderExplore);
+    const preview=document.getElementById('atlasPreview');
+    if(preview)preview.hidden=true;
+  }else if(e.target.closest('#compareBtn')){
+    S.compare=true;S.selNode=null;renderCompare();
+  }
+};
+function isBanked(ri){ return S.banked.includes(ri); }
+function toggleBank(ri,refresh=renderExplore){
+  if(isBanked(ri)) S.banked=S.banked.filter(x=>x!==ri);
+  else if(S.banked.length<BANK_MAX) S.banked.push(ri);
+  refresh();
+}
+/* Banking works best when the roles are alike. We allow anything but flag it. */
+function bankSpreadWarn(){
+  const set=[S.srcIdx, ...S.banked];
+  for(let i=0;i<set.length;i++) for(let j=i+1;j<set.length;j++){
+    const a=R[set[i]], b=R[set[j]];
+    const famClose = a.f===b.f || (TIER[a.f] && TIER[a.f][b.f]!==2);
+    const gradeClose = Math.abs(a.go-b.go)<=30;
+    if(!(famClose&&gradeClose)) return true;
+  }
+  return false;
+}
+function bankBarHTML(){
+  const slots=[];
+  for(let k=0;k<BANK_MAX;k++){
+    const ri=S.banked[k];
+    slots.push(ri!=null
+      ? `<span class="bankchip filled"><span class="bc-t">${esc(R[ri].t)}</span><button class="bc-x" data-unbank="${ri}" aria-label="Remove">${ICONS.x}</button></span>`
+      : `<span class="bankchip empty">Bank a role</span>`);
+  }
+  return `<div class="bankbar">
+    <span class="bank-lbl">${ICONS.bookmark}Shortlist</span>
+    <div class="bankchips">${slots.join('')}</div>
+    ${bankSpreadWarn()?`<span class="bank-warn">${ICONS.warn}These roles differ a fair bit — expect more gaps than overlap</span>`:''}
+    <button class="btn primary bank-compare" id="compareBtn">Compare ${S.banked.length} against your role &rarr;</button>
+  </div>`;
+}
+
+function reveal(){
+  if(S.revealed) return;
+  S.revealed=true; S.slim=true;
+  initGraph(S.hook);
+  renderExplore();
+}
+
+/* ============================================================
+   SPAWN GRAPH  (Discovr-style: accumulating web, 3 spawns per node)
+   ============================================================ */
+function gById(id){ return S.g.nodes.find(n=>n.id===id); }
+function gradeKind(srcGo,go){ return Math.abs(go-srcGo)<=5 ? 'same' : (go>srcGo ? 'senior' : 'junior'); }
+function livePool(node){
+  const taken=new Set(S.g.nodes.filter(n=>n.anchored).map(n=>n.ri));
+  return (node.pool||[]).filter(c=>!taken.has(c.i)&&matchesBranchGrade(c,node.branchGrade));
+}
+function matchesBranchGrade(candidate,grade){
+  if(grade==='same') return candidate.grade_delta===0;
+  if(grade==='senior') return candidate.grade_delta>0;
+  return true;
+}
+function canBranch(node){ return node.anchored ? livePool(node).length>0 : true; }
+function initGraph(walkthroughRole=null){
+  const pool = walkthroughRole
+    ? [walkthroughRole, ...S.cands.filter(candidate => candidate.i !== walkthroughRole.i)]
+    : S.cands;
+  const root={id:0,ri:S.srcIdx,role:R[S.srcIdx],cand:null,kind:'root',x:0,y:0,depth:0,parent:null,anchored:true,pool,cursor:0};
+  S.g={nodes:[root],edges:[],nextId:1}; S.drawnNodes=null;
+  fillFan(root);
+}
+function fillFan(node){
+  const removed=new Set(S.g.nodes.filter(n=>n.parent===node.id&&!n.anchored).map(n=>n.id));
+  S.g.nodes=S.g.nodes.filter(n=>!removed.has(n.id));
+  S.g.edges=S.g.edges.filter(e=>!removed.has(e.to));
+  const slots=Math.max(0,3-S.g.nodes.filter(n=>n.parent===node.id&&n.anchored).length);
+  const pool=livePool(node), total=pool.length;
+  const start=total?(node.cursor||0)%total:0;
+  const selected=pool.slice(start,start+slots);
+  node.page={start:total&&selected.length?start+1:0,end:selected.length?start+selected.length:0,total};
+  node.cursor=total&&start+selected.length<total?start+selected.length:0;
+  selected.forEach(c=>{
+    const kind=c.grade_delta==null?'unknown':c.grade_delta>0?'senior':c.grade_delta<0?'junior':'same';
+    const child={id:S.g.nextId++,ri:c.i,role:c.role,cand:c,kind,x:node.x,y:node.y,depth:node.depth+1,parent:node.id,anchored:false};
+    S.g.nodes.push(child); S.g.edges.push({from:node.id,to:child.id});
+  });
+}
+async function keepNode(node,grade=null){
+  if(node.loading) return;
+  const graph=S.g;
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),30000);
+  node.loading=true;
+  node.branchMessage='';
+  const status=document.querySelector('.grade-actions [role=status]');
+  if(status) status.textContent='Finding related roles…';
+  for(const id of ['exploreSame','exploreSenior']){
+    const choice=document.getElementById(id);
+    if(choice) choice.disabled=true;
+  }
+  let pool;
+  try { pool=node.anchored?node.pool:await candidates(node.ri,controller.signal); }
+  catch(error){
+    node.branchMessage='Could not load related roles. Try again.';
+    return;
+  } finally {clearTimeout(timeout);node.loading=false;}
+  if(S.g!==graph || gById(node.id)!==node || S.view!=='explore') return;
+  const anchored=S.g.nodes.filter(n=>n.anchored);
+  if(grade && anchored.filter(n=>n.parent===node.id).length>=3){
+    node.branchMessage='All three directions from this role are already on your map.';
+    return;
+  }
+  if(grade && !pool.some(c=>matchesBranchGrade(c,grade)&&c.i!==node.ri&&!anchored.some(n=>n.ri===c.i))){
+    node.branchMessage=grade==='same'?'No further same-grade matches from this role.':'No further more senior matches from this role.';
+    return;
+  }
+  const alreadyAnchored=node.anchored;
+  node.branchGrade=grade;
+  node.anchored=true; node.pool=pool; node.cursor=0;
+  if(!alreadyAnchored) S.g.nodes.filter(n=>n.anchored&&n.id!==node.id).forEach(source=>{
+    source.cursor=Math.max(0,(source.page?.start||1)-1);fillFan(source);
+  });
+  fillFan(node);
+  const count=S.g.nodes.filter(n=>n.parent===node.id).length;
+  node.branchMessage=count?`${count} related ${count===1?'role':'roles'} added to the map.`:'No further related roles found.';
+}
+function onNodeTap(id){ panelExpanded=false; S.mapSeen=true; S.selNode=id; renderExplore(); }
+function layoutMap(){                    // (spawn layout — keeps the name renderExplore calls)
+  const map=document.getElementById('map'), nodesEl=document.getElementById('nodes'), linesEl=document.getElementById('lines');
+  if(!map||!nodesEl||!S.g) return;
+  const W=map.clientWidth, H=map.clientHeight, narrow=W<760;
+  const topInset=narrow?150:104, pad=narrow?70:110, botPad=narrow?120:80;
+  const N=S.g.nodes;
+  // Deterministic radial-tree layout: each subtree gets an angular slice
+  // proportional to its leaf count, so branches fan outward and never drift.
+  const kidsOf=id=>S.g.edges.filter(e=>e.from===id).map(e=>e.to);
+  const leaves=id=>{const c=kidsOf(id); return c.length?c.reduce((s,x)=>s+leaves(x),0):1;};
+  const RING=narrow?150:200;
+  (function assign(id,a0,a1,depth){
+    const n=gById(id), ang=(a0+a1)/2, rad=depth*RING;
+    n.x=Math.cos(ang)*rad; n.y=Math.sin(ang)*rad;
+    const ch=kidsOf(id); if(!ch.length) return;
+    // Equal slice per child gives even, Discovr-style fans; a small gap keeps
+    // sibling labels from touching. Deeper rings have more arc length, so even
+    // narrow angles separate cleanly.
+    const span=(a1-a0)/ch.length, gap=span*0.10;
+    let a=a0;
+    for(const c of ch){ assign(c, a+gap, a+span-gap, depth+1); a+=span; }
+  })(N.find(n=>n.depth===0).id, -Math.PI/2, -Math.PI/2+Math.PI*2, 0);
+  // fit to viewport
+  let minX=1e9,minY=1e9,maxX=-1e9,maxY=-1e9;
+  for(const n of N){ minX=Math.min(minX,n.x);maxX=Math.max(maxX,n.x);minY=Math.min(minY,n.y);maxY=Math.max(maxY,n.y); }
+  const bw=(maxX-minX)||1, bh=(maxY-minY)||1;
+  // Keep the desktop graph in the same space whether the comparison is open or closed.
+  const panelWidth=window.innerWidth>860 && W>=780 ? Math.min(355,W*.46)+16 : 0;
+  const graphWidth=W-panelWidth;
+  const availW=Math.max(60,graphWidth-2*Math.min(pad,graphWidth*.18)), availH=H-topInset-botPad;
+  const scale=Math.min(availW/bw, availH/bh, 1);
+  const cx=(minX+maxX)/2, cy=(minY+maxY)/2;
+  const ox=graphWidth/2, oy=topInset+(H-topInset-botPad)/2;
+  const sx=n=>ox+(n.x-cx)*scale, sy=n=>oy+(n.y-cy)*scale;
+  const nodeW=Math.max(96,Math.min(150,150*scale));
+
+  const freshIds=new Set(N.filter(n=>!S.drawnNodes?.has(n.id)).map(n=>n.id));
+  let fi=0; const order={}; N.forEach(n=>{ if(freshIds.has(n.id)) order[n.id]=fi++; });
+
+  // edges (new ones fade in on the same stagger as their node)
+  linesEl.innerHTML=S.g.edges.map(e=>{const a=gById(e.from),b=gById(e.to);
+    const sel=S.selNode===b.id||S.selNode===a.id;
+    const col=b.kind==='senior'?'#4b1482':'#0f6e86';
+    const fresh=freshIds.has(b.id);
+    return `<line class="${fresh?'fresh-line':''}" ${fresh?`style="animation-delay:${(order[b.id]||0)*0.09}s"`:''} x1="${sx(a)}" y1="${sy(a)}" x2="${sx(b)}" y2="${sy(b)}" stroke="${sel?col:'#8aa0b6'}" stroke-width="${sel?2:1.2}" stroke-opacity="${sel?.65:.28}"/>`;}).join('');
+
+  // nodes
+  nodesEl.innerHTML=N.map(n=>{
+    const fresh=freshIds.has(n.id);
+    const dly=fresh?`animation-delay:${(order[n.id]||0)*0.09}s;`:'';
+    if(n.depth===0){
+      const rootSel=S.selNode===0;
+      return `<button class="hub-btn ${rootSel?'on':''} ${fresh?'fresh':''}" data-nid="0" style="left:${sx(n)}px;top:${sy(n)}px;${dly}"><span class="hub"><span class="disc"><span>This<br>role</span></span><span class="cap">${esc(n.role.t)}</span></span></button>`;
+    }
+    const c=n.cand, on=S.selNode===n.id, size=narrow?38:44, more=canBranch(n);
+    const col=n.kind==='senior'?'var(--purple)':'var(--teal)';
+    const ring=n.kind==='senior'?'rgba(75,20,130,.14)':'rgba(15,110,134,.12)';
+    return `<button class="node ${on?'on':''} ${fresh?'fresh':''}" style="left:${sx(n)}px;top:${sy(n)}px;width:${nodeW}px;--dot-size:${size}px;${dly}" data-nid="${n.id}" aria-label="${esc(n.role.t)}">
+      <span class="dot" style="width:var(--dot-size);height:var(--dot-size);background:${col};box-shadow:0 3px 10px rgba(5,40,74,.18), 0 0 0 5px ${ring}">${more?`<span class="branch-dot">+</span>`:''}${(c.members&&c.members.length>1)?`<span class="grp-badge">+${c.members.length-1}</span>`:''}</span>
+      <span class="name">${esc(n.role.t)}</span>
+      <span class="fam">${esc(titleCase(FAM[n.role.f]))}</span>
+    </button>`;
+  }).join('');
+
+  nodesEl.querySelectorAll('.node,.hub-btn').forEach(el=>el.addEventListener('click',()=>onNodeTap(+el.dataset.nid)));
+
+  S.drawnNodes=new Set(N.map(n=>n.id));
+
+  // Dock the comparison beside the graph.
+  let fc=document.getElementById('floatCard');
+  if(!fc){ fc=document.createElement('div'); fc.id='floatCard'; map.appendChild(fc); }
+  if(S.selNode!=null){
+    fc.classList.toggle('expanded',panelExpanded);
+    fc.innerHTML=detailHTML(); fc.style.display='block';
+    wireCard();
+  } else { fc.style.display='none'; fc.innerHTML=''; }
+}
+function wireCard(){
+  const on=(id,fn)=>{const e=document.getElementById(id); if(e) e.addEventListener('click',fn);};
+  on('expandDetail',()=>{ panelExpanded=!panelExpanded; layoutMap(); document.getElementById('expandDetail').focus(); });
+  on('closeDetail',()=>{ S.selNode=null; renderExplore(); });
+  on('bankBtn',()=>{ const n=gById(S.selNode); if(n){ const ri=n.ri; S.selNode=null; toggleBank(ri); } });
+  on('nextFan',()=>{ const n=gById(S.selNode); if(n){const source=n.anchored?n:gById(n.parent);fillFan(source);S.selNode=source.id;renderExplore();} });
+  async function exploreGrade(grade){
+    const graph=S.g,node=gById(S.selNode);
+    if(!node||node.loading)return;
+    await keepNode(node,grade);
+    if(S.g===graph && S.view==='explore' && document.getElementById('nodes')) layoutMap();
+  }
+  on('exploreSame',()=>exploreGrade('same'));
+  on('exploreSenior',()=>exploreGrade('senior'));
+  const down=document.getElementById('allowDown');
+  if(down) down.addEventListener('change',async()=>{
+    const previous=allowDown;allowDown=down.checked;
+    try{
+      const anchored=S.g.nodes.filter(n=>n.anchored);
+      const pools=await Promise.all(anchored.map(n=>candidates(n.ri)));
+      anchored.forEach((n,i)=>{n.pool=pools[i];n.cursor=0;fillFan(n);});
+      S.cands=anchored.find(n=>n.id===0).pool;
+      renderExplore();
+    }catch(error){allowDown=previous;down.checked=previous;alert(error.message);}
+  });
+  on('pathBtn',()=>{ const n=gById(S.selNode); if(n){ S.pathTo=n.ri; S.selNode=null; renderExplore(); } });
+}
+
+
+/* ============================================================
+   COMPARE  — banked roles vs the current role, on capabilities
+   ============================================================ */
+function levelDot(l){ return l>0?`<span class="lvl lvl${Math.min(l,5)}" title="${LEVELS[l]||('Level '+l)}">${l}</span>`:`<span class="lvl none">–</span>`; }
+function renderCompare(){
+  roleChip.hidden=false; roleChipVal.textContent=R[S.srcIdx].t;
+  const cur=R[S.srcIdx], curCaps=capMap(cur.held);
+  const tgts=S.banked.map(ri=>R[ri]);
+  // union of capabilities the banked roles call for; hardest gaps first
+  const need={}; tgts.forEach(t=>(t.cp||[]).forEach(([i,l])=>need[i]=Math.max(need[i]||0,l)));
+  const rows=Object.keys(need).map(i=>+i).sort((a,b)=>((need[b]-(curCaps[b]||0))-(need[a]-(curCaps[a]||0)))||need[b]-need[a]);
+  const meetsAll=i=>tgts.every(t=>{const tc=capMap(t.cp); return !tc[i] || (curCaps[i]||0)>=tc[i];});
+  const shared=rows.filter(meetsAll), gaps=rows.filter(i=>!meetsAll(i));
+  const selectionKey='development-focus:'+cur.id;
+  let chosen=[];try{chosen=JSON.parse(sessionStorage.getItem(selectionKey)||'[]').filter(c=>gaps.some(i=>CAPS[i]===c.capability)&&Object.values(LEVELS).includes(c.level)).slice(0,3)}catch(e){}
+  const colW=`minmax(120px,1fr)`;
+  const gridColumns=`minmax(190px,1.4fr) 190px ${colW} ${tgts.map(()=>colW).join(' ')}`;
+  const headCols=tgts.map(t=>`<div class="cmp-col-h">${esc(t.t)}<span>${esc(t.ga)}</span></div>`).join('');
+  function matrix(list, selectable=false){
+    return list.map(i=>{
+      const cells=tgts.map(t=>{const tc=capMap(t.cp); const nd=tc[i]||0; if(!nd) return `<div class="cmp-cell empty">–</div>`;
+        const have=curCaps[i]||0, ok=have>=nd;
+        return `<div class="cmp-cell ${ok?'ok':'gap'}">${levelDot(nd)}${ok?'':`<span class="cmp-delta">${have?`+${nd-have}`:'new'}</span>`}</div>`;}).join('');
+      const selection=chosen.find(c=>c.capability===CAPS[i]);
+      return `<div class="cmp-row" data-cap-row="${i}"><div class="cmp-cap">${esc(CAPS[i])}</div>${selectable?`<div class="cmp-develop"><label class="cmp-pick"><input type="checkbox" data-focus="${i}" aria-label="Develop ${esc(CAPS[i])}" ${selection?'checked':''}></label><select data-focus-level="${i}" aria-label="Target level for ${esc(CAPS[i])}" ${selection?'':'disabled hidden'}>${[1,2,3,4,5].map(n=>`<option value="${esc(LEVELS[n])}" ${(selection?.level||LEVELS[Math.min(need[i],5)])===LEVELS[n]?'selected':''}>${n} · ${esc(LEVELS[n])}</option>`).join('')}</select></div>`:'<div class="cmp-selection-empty" aria-hidden="true"></div>'}<div class="cmp-cell you">${levelDot(curCaps[i]||0)}</div>${cells}</div>`;
+    }).join('');
+  }
+  stage.innerHTML=`<div class="cmp">
+    <div class="cmp-head">
+      <button class="ws-back" id="cmpBack">${ICONS.left}<span>Back to the map</span></button>
+      <div><span class="eyebrow">Your shortlist, measured against</span><h2>${esc(cur.t)}</h2>
+        <div class="cmp-sub">${esc(titleCase(FAM[cur.f]))} · ${esc(cur.g)} · comparing ${tgts.length} role${tgts.length===1?'':'s'} on focus capabilities</div></div>
+    </div>
+    <p class="cmp-instruction">Compare the capabilities listed in your current role with the focus capabilities required by each shortlisted role. Select up to three gaps, then choose activities for your plan.</p>
+    <div class="cmp-scroll" role="region" aria-label="Compare roles and select development capabilities" tabindex="0"><div class="cmp-table">
+    <div class="cmp-grid" style="grid-template-columns:${gridColumns}">
+      <div class="cmp-corner">Capability</div><div class="cmp-col-h develop-heading">Develop<br><span>Choose a target level</span></div>
+      <div class="cmp-col-h you"><span class="ybadge">You</span>${esc(cur.t)}<span>${esc(cur.ga)}</span></div>
+      ${headCols}
+    </div>
+    ${shared.length?`<div class="cmp-band"><span class="eyebrow">Strengths you already bring <em>(you meet what these roles need)</em></span></div>
+    <div class="cmp-grid" style="grid-template-columns:${gridColumns}">${matrix(shared)}</div>`:''}
+    ${gaps.length?`<div class="cmp-band gap"><span class="eyebrow">Gaps to close <em>(build these to be competitive)</em></span></div>
+    <div class="cmp-grid" style="grid-template-columns:${gridColumns}">${matrix(gaps,true)}</div>`:''}
+    </div></div><div class="cmp-legend"><span><i class="lvl none">–</i> no level listed for this comparison</span><span><i class="lvl lvl3">n</i> level (1 Foundational → 5 Highly Advanced)</span><span><i class="cmp-swatch ok"></i> you meet it</span><span><i class="cmp-swatch gap"></i> gap to build</span></div>
+    <div class="cmp-actions">
+      <div><strong id="focusCount" role="status" aria-live="polite"></strong><p id="focusSummary">Choose capabilities using the Develop column above.</p></div>
+      <button id="developmentLink" class="btn primary" disabled>Create my draft plan ${ICONS.right}</button>
+    </div>
+  </div>`;
+  document.getElementById('cmpBack').addEventListener('click',()=>{ S.compare=false; if(S.view==='atlas')renderAtlas();else renderExplore(); });
+  function updateFocus(){
+    sessionStorage.setItem(selectionKey,JSON.stringify(chosen));
+    document.getElementById('focusCount').textContent=`${chosen.length} of 3 capabilities selected`;
+    document.getElementById('focusSummary').textContent=chosen.length?chosen.map(c=>`${c.capability} · ${c.level}`).join(' / '):(gaps.length?'Choose up to three capabilities under Gaps to close.':'No capability gaps are shown for this shortlist.');
+    document.getElementById('developmentLink').disabled=!chosen.length;
+    stage.querySelectorAll('[data-focus]').forEach(input=>{
+      input.disabled=!input.checked&&chosen.length>=3;
+      const row=input.closest('[data-cap-row]');row.classList.toggle('focus-selected',input.checked);
+      row.querySelector('select').disabled=!input.checked;
+      row.querySelector('select').hidden=!input.checked;
+    });
+  }
+  stage.querySelectorAll('[data-focus]').forEach(input=>input.onchange=()=>{
+    const capability=CAPS[+input.dataset.focus];
+    chosen=chosen.filter(c=>c.capability!==capability);
+    if(input.checked&&chosen.length<3)chosen.push({capability,level:input.closest('[data-cap-row]').querySelector('select').value});
+    updateFocus();
+  });
+  stage.querySelectorAll('[data-focus-level]').forEach(select=>select.onchange=()=>{
+    const item=chosen.find(c=>c.capability===CAPS[+select.dataset.focusLevel]);if(item)item.level=select.value;updateFocus();
+  });
+  updateFocus();
+  document.getElementById('developmentLink').addEventListener('click',()=>{
+    if(!chosen.length)return;
+    sessionStorage.setItem('development-shortlist',JSON.stringify({role_id:cur.id,role_title:cur.t,banked:S.banked.map(i=>R[i].id),targets:tgts.map(t=>({id:t.id,title:t.t})),selected_capabilities:chosen}));
+    const key='development-plan:'+cur.id;let previous=null;try{previous=JSON.parse(sessionStorage.getItem(key)||'null')}catch(e){}
+    const unchanged=JSON.stringify(previous?.choices)===JSON.stringify(chosen);
+    sessionStorage.setItem(key,JSON.stringify({choices:chosen,stage:'activities',runs:unchanged?previous.runs:[],plan_id:unchanged?previous.plan_id:null}));
+    location.href='/activity-picker?from=shortlist&role_id='+encodeURIComponent(cur.id)+'&role_title='+encodeURIComponent(cur.t);
+  });
+}
+
+/* ============================================================
+   BUILD  — LLM: activities in the CURRENT role to close each gap
+   ============================================================ */
+function gapsFor(tgtIdx){
+  const {gaps}=capCompare(R[S.srcIdx], R[tgtIdx]); return gaps;
+}
+function renderBuild(){ location.href='/activity-picker?role_id='+encodeURIComponent(R[S.srcIdx].id)+'&role_title='+encodeURIComponent(R[S.srcIdx].t); }
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+
+function rtWorkBand(ov){ if(ov==null) return null; if(ov<0.02) return 'bridge'; return amountWord(ov); }
+function renderRoute(){
+  roleChip.hidden=false; roleChipVal.textContent=R[S.srcIdx].t;
+  const startT=R[S.srcIdx].t, targetT=R[S.pathTo].t;
+  const res=ROUTE.route(startT,targetT);
+  const back=`<button class="ws-back" id="rtBack">${ICONS.left}<span>Back to the map</span></button>`;
+  const wire=()=>{ const b=document.getElementById('rtBack'); if(b) b.addEventListener('click',()=>{ S.pathTo=null; renderExplore(); }); };
+  if(res.status==='nomatch'){
+    const miss = res.which==='target'? targetT : startT;
+    stage.innerHTML=`<div class="cmp route"><div class="cmp-head">${back}
+      <div><span class="eyebrow">The most doable path to</span><h2>${esc(targetT)}</h2></div></div>
+      <div class="route-empty">${ICONS.warn}<p>There's no route to map for <b>${esc(targetT)}</b> yet — <b>${esc(miss)}</b> isn't in the pathway graph. That's the small set of roles the two datasets don't yet share; a single shared role list would close it.</p></div></div>`;
+    wire(); return;
+  }
+  if(res.status==='same'){
+    stage.innerHTML=`<div class="cmp route"><div class="cmp-head">${back}
+      <div><span class="eyebrow">Path to</span><h2>${esc(res.targetRole.title)}</h2></div></div>
+      <div class="route-empty">${ICONS.spark}<p>That's your current role — you're already here.</p></div></div>`;
+    wire(); return;
+  }
+  const startCard=`<div class="rt-node start">
+    <span class="rt-dot"></span>
+    <div class="rt-card"><span class="rt-tag">Your role</span><h4>${esc(res.startRole.title)}</h4><div class="rt-grade">${esc(res.startRole.grade)}</div></div></div>`;
+  const stepCards=res.chain.map((c,k)=>{
+    const band=rtWorkBand(c.actOverlap);
+    let bandTxt='';
+    if(band==='bridge') bandTxt=`A bridging step — it shares little of this role's day-to-day work, but it opens the way forward.`;
+    else if(band) bandTxt=`Someone stepping here already does ${band} the work this role does.`;
+    const delta=c.dg>0?'a step more senior':(c.dg<0?'a step down':'same grade');
+    return `<div class="rt-conn"><span class="rt-delta">${esc(delta)}${c.sameField?' · same field':''}</span></div>
+    <div class="rt-node step">
+      <span class="rt-dot"></span>
+      <div class="rt-card"><span class="rt-tag step">Step ${k+1}</span><h4>${esc(c.title)}</h4><div class="rt-grade">${esc(c.grade)}</div>
+        ${bandTxt?`<p class="rt-band">${esc(bandTxt)}</p>`:''}</div></div>`;
+  }).join('');
+  const reached=(res.status==='arrived');
+  const tb=rtWorkBand(res.targetOverlap);
+  let destNote;
+  if(reached){
+    if(res.chain.length===0){
+      destNote = (tb && tb!=='bridge')
+        ? `It's a direct move — someone in your role already does ${tb} the work ${esc(res.targetRole.title)} does.`
+        : `It's a direct move — you'd already meet most of what ${esc(res.targetRole.title)} assesses, a single realistic step away.`;
+    } else {
+      destNote = (tb && tb!=='bridge')
+        ? `Within range — after these steps someone would already do ${tb} the work ${esc(res.targetRole.title)} does, a single realistic move away.`
+        : `Within range — you'd meet most of what ${esc(res.targetRole.title)} assesses, a single realistic move away.`;
+    }
+  } else if(res.status==='capped'){
+    destNote = `A sensible path as far as it runs. From the last step, ${esc(res.targetRole.title)} is a larger leap than one clean move — worth a conversation rather than a single hop.`;
+  } else if(res.status==='deadend'){
+    destNote = `A doable path reaches ${esc(res.lastTitle)}. From there, ${esc(res.targetRole.title)} needs a different kind of move than these steps offer.`;
+  } else {
+    destNote = `No single step from your role heads toward ${esc(res.targetRole.title)} — it's a bigger jump than one pathway bridges. It's likely reachable through a role in between.`;
+  }
+  const destCard=`<div class="rt-conn"><span class="rt-delta">${reached?'within range':'as far as it goes'}</span></div>
+    <div class="rt-node dest ${reached?'reached':'short'}">
+      <span class="rt-dot"></span>
+      <div class="rt-card"><span class="rt-tag dest">${reached?'Destination':'Target'}</span><h4>${esc(res.targetRole.title)}</h4><div class="rt-grade">${esc(res.targetRole.grade)}</div>
+        <p class="rt-band">${destNote}</p></div></div>`;
+  const sub = res.chain.length
+    ? `${res.chain.length} step${res.chain.length>1?'s':''} — the move the walk recommends at each stage, most doable first.`
+    : (reached?`A direct move from your role.`:`No single step bridges this yet.`);
+  stage.innerHTML=`<div class="cmp route">
+    <div class="cmp-head">${back}
+      <div><span class="eyebrow">The most doable path to</span><h2>${esc(res.targetRole.title)}</h2>
+        <div class="cmp-sub">${sub}</div></div></div>
+    <div class="rt-track">${startCard}${stepCards}${destCard}</div>
+    <p class="rt-foot">A route, not a rule — it recomputes the direct path from your role and ignores the way you wandered here. Shortest isn't always best; this favours the most doable move at each step.</p>
+  </div>`;
+  wire();
+}
+
+function render(){
+  if(S.view==='front') return renderFront();
+  if(S.view==='scanning') return renderScan();
+  return renderExplore();
+}
+
+let rt;
+let lastBatchSize=batchSize();
+window.addEventListener('resize',()=>{
+  if(S.view!=='explore') return;
+  clearTimeout(rt);
+  rt=setTimeout(()=>{
+    if(S.view!=='explore') return;
+    if(batchSize()!==lastBatchSize){          // crossing the breakpoint re-cuts the sets
+      lastBatchSize=batchSize();
+      S.batches=makeBatches(S.cands, S.hook); S.batch=0; S.selected=null;
+      renderExplore(); return;
+    }
+    if(S.revealed) layoutMap();
+  },140);
+});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape' || S.view!=='explore') return;
+  if(S.selected){ S.selected=null; renderExplore(); }
+});
+const requestedRoleId=new URLSearchParams(location.search).get('role_id');
+const requestedRoleIndex=requestedRoleId?R.findIndex(r=>r.id===requestedRoleId):-1;
+async function bootExplorer(){
+  if(new URLSearchParams(location.search).get('resume_shortlist')==='1'){
+    try{const saved=JSON.parse(sessionStorage.getItem('development-shortlist')||'null');const index=saved?R.findIndex(r=>r.id===saved.role_id):-1;
+      if(index>=0){await pickRole(index,true);S.banked=saved.banked.map(id=>R.findIndex(r=>r.id===id)).filter(i=>i>=0);S.compare=true;renderExplore();return;}
+    }catch(error){console.warn('Unable to restore shortlist');}
+  }
+  if(requestedRoleIndex>=0){
+    await pickRole(requestedRoleIndex,true);
+    if(S.view==='explore' && S.srcIdx===requestedRoleIndex && new URLSearchParams(location.search).get('view')==='all'){
+      S.view='atlas';
+      renderAtlas();
+    }
+  }else render();
+}
+bootExplorer();
+</script>
+</body>
+</html>

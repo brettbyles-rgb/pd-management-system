@@ -1,0 +1,23 @@
+{
+  "base": "C:\\Users\\BrettB\\Documents\\pd_management_system\\work\\reference-roles-20261113",
+  "changed_files": {
+    "src/pd_extractor/accountability_hosted.py": "58e1387d541f602e5a2593ccc1770f3d07c1ed3d46bcb5d5663837e217ba5961",
+    "src/pd_extractor/accountability_prototype.py": "7a5eb735d5f64e1cb5a6cf415bdb569e377004d3e60b5624081b82b0f82fff47",
+    "src/pd_extractor/accountability_shared.py": "e098373d6dc0015ca49ad0b68956ba140d55143067faadc899e396ea7cb9fabc",
+    "src/pd_extractor/work_item_api.py": "9a3d8566e3a2135038d8369347f6fabbddd82e3dfb505e31ff8b4ee15385663b",
+    "src/pd_extractor/templates/accountability_prototype.html": "c42eee526da98ca88362bd0e20ca32e1f751f60dcad6081045a8eadb4b75d2d8",
+    "src/pd_extractor/templates/accountability_manual.js": "d210aa9d447ceca0b01f0142c6cc923de5eabbfdb06d078c85e123777c04ab83",
+    "src/pd_extractor/templates/accountability_review.js": "b318a5f88558c45f5f243808d94ba3c68afa65784e3554b200e41c2c4ba055aa",
+    "src/pd_extractor/templates/accountability_shared.js": "0f7816095c5cdb24887ad80ce3c0d9aa7a47b12b8ee3f02979726739a2516a7e",
+    "migrations/postgresql/0013_accountability_runs.sql": "14ed5c79ac5984a6689901c36a6825c08dfbdf54a8e98ec1091b095e8e8bee13",
+    "data/work-items/accountability-occupations.json": "13a69c914d712dd1f7577a9468618957581004e18ca75c55a2266284ff6d4dde",
+    "src/pd_extractor/onet_review_api.py": "d1f6b14a0bdb5b17afc11f63ed8eb6d6c12051454d13a8cf2393283b04f1046e",
+    "src/pd_extractor/web_app.py": "490956889575f31b36aefb59fbcf90acb0d776fcbcb8b992fc5d8d22c628ef17",
+    "src/pd_extractor/templates/work_item_review.html": "8c28896fe9ff5643526a6b513885bac645bf0d399463c8f4f233c3f8ec8f5b4f",
+    "src/pd_extractor/accountability_integration.py": "6eb514c4de4c6b6f24441c11dafc54302566b30ddcf4dbb71cc631ce30d4d5f5",
+    "src/pd_extractor/accountability_connections.py": "dc62d31036db56a26b04800c0274ce82b2ab2315d989427e8b7271d9e90848fb",
+    "src/pd_extractor/database.py": "72cd79b221d29679d860889af993ca8cba4a86f88151726d3de5869b290f35dc",
+    "src/pd_extractor/work_item_review.py": "84d271d26414050c29b4d5f16f6e6c25d3f53f4ce1df1575be81886a2a379ded"
+  },
+  "hotfix": "Reduce round trips during original-screen saves and refresh after commit"
+}

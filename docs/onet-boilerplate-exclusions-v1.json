@@ -1,0 +1,85 @@
+{
+  "version": "approved-boilerplate-v1",
+  "status": "user_approved",
+  "scope": "Exclude from O*NET activity-scoring evidence; retain original PD records.",
+  "approval": "User approved every clause in work/boilerplate-accountability-review.md.",
+  "matching": "Whole accountability equality after whitespace collapse, strip and Unicode casefold. No fuzzy matching, substring removal or position cutoff.",
+  "rules": [
+    {
+      "rule_id": "BP001",
+      "text": "Place the customer at the centre of all decision making."
+    },
+    {
+      "rule_id": "BP002",
+      "text": "Reflect TAFE NSW’s values in the way you work and abide by policies and procedures to ensure a safe, healthy and inclusive work environment."
+    },
+    {
+      "rule_id": "BP003",
+      "text": "Work with the Line Manager to develop and review meaningful performance management and development plans."
+    },
+    {
+      "rule_id": "BP004",
+      "text": "Collaborate with staff to ensure the development and regular review of meaningful individual performance development and review plans that are clearly aligned to strategic objectives and focused to develop the individual."
+    },
+    {
+      "rule_id": "BP005",
+      "text": "Manage and develop a high performance team, aligned to the core values of integrity, collaboration, excellence and a customer first attitude, through effective leadership, support and feedback."
+    },
+    {
+      "rule_id": "BP006",
+      "text": "Work with the Line Manager to develop meaningful performance development and review plans."
+    },
+    {
+      "rule_id": "BP007",
+      "text": "Demonstrate a genuine commitment to safety excellence and safety leadership. This includes setting health and safety expectations, results and behaviours with direct reports, providing a safe workplace and ways of working, and promoting and complying with safety systems and procedures."
+    },
+    {
+      "rule_id": "BP008",
+      "text": "By example, lead the development of a safe, healthy and inclusive work environment, including implementation and review of appropriate strategies and measures."
+    },
+    {
+      "rule_id": "BP009",
+      "text": "Collaborate with staff to ensure the development and regular review of meaningful individual performance management and development plans that are clearly aligned to strategic objectives and focused to develop the individual."
+    },
+    {
+      "rule_id": "BP010",
+      "text": "Work with the Line Manager to develop and review meaningful performance development and review plans."
+    },
+    {
+      "rule_id": "BP011",
+      "text": "Manage and develop a high-performance team, aligned to the core values of integrity, collaboration, excellence and a customer first attitude, through effective leadership, support and feedback."
+    },
+    {
+      "rule_id": "BP012",
+      "text": "Demonstrate a genuine commitment to safety excellence and safety leadership. This includes actively consulting, promoting and contributing to initiatives, monitoring safety performance, and making decisions and acting on health, safety and wellbeing matters."
+    },
+    {
+      "rule_id": "BP013",
+      "text": "Build and develop a high performance team, aligned to the core values of integrity, collaboration, excellence and a customer first attitude, through effective leadership, support and feedback."
+    },
+    {
+      "rule_id": "BP014",
+      "text": "Work with the Line Manager to develop and review meaningful individual performance development and review plans."
+    },
+    {
+      "rule_id": "BP015",
+      "text": "Build and develop a high-performance team, aligned to the core values of integrity, collaboration, excellence and a customer first attitude, through effective leadership, support and feedback."
+    },
+    {
+      "rule_id": "BP016",
+      "text": "Work with the Line Manager to develop and review meaningful performance management and development plans"
+    },
+    {
+      "rule_id": "BP017",
+      "text": "Reflect TAFE NSW’s values in the way you work and abide by policies and procedures to ensure a safe, healthy, and inclusive work environment."
+    },
+    {
+      "rule_id": "BP018",
+      "text": "Work with the Line Manager to develop and review meaningful performance development and review plans"
+    },
+    {
+      "rule_id": "BP019",
+      "text": "As a member of the broader Student Services leadership team, build and nurture an engaging and inclusive Student Services community within the campus/cluster you are based. This includes providing information, guidance and support across teams, where appropriate, and supporting onboarding within the Branch."
+    }
+  ]
+}

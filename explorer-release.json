@@ -1,0 +1,12 @@
+{
+  "production_baseline": "46983c40-1dd2-4a8d-a449-bf831ab385a2",
+  "overlay": {
+    "src/pd_extractor/web_app.py": "a0672488242c70345a4d383e1b0575707f862cb314c4999d0b98e2ceb4bb6029",
+    "src/pd_extractor/development_api.py": "0af38dd26d3bca02369a5cc51fcf8afb3656507a6c181b3a1d1b0e8247cc4b00",
+    "src/pd_extractor/local_activity_picker.py": "cf5a96a3c3cd520b2456452adf1b938c519b1ebdee13b310e23e2e3a06095be4",
+    "src/pd_extractor/hosted_activity_picker.py": "a5aadc6a92b81d291bbfe933475c62343aaeb6cb8b8d37f16027fbde42e23c9b",
+    "src/pd_extractor/templates/career_pathways_reference.html": "5aca8108316ab1bcb3eb5e7b38ebba198fd7320bcb8c4b7ea1a3da3d1ca72b24",
+    "src/pd_extractor/templates/development_picker.html": "0d0080eb69c5dacd84cdd4835480d69520960f901ee18849b7f0a9ea7c8c3908",
+    "src/pd_extractor/development_store.py": "5d85287fd0357573e3cffdcb440d490ba086ced7c6093b9abfa99eb328dbe99e"
+  }
+}

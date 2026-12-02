@@ -1,0 +1,406 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>O*NET activity review pilot</title>
+
+<style>
+.selected-item.is-assigned{background:#dcf2df}
+
+body{font:16px/1.5 system-ui;margin:0;background:#f5f7fa;color:#192d3e}header{padding:20px 32px;background:#173e51;color:white}main{padding:24px;max-width:1450px;margin:auto}button,input,select,textarea{font:inherit;padding:8px;border:1px solid #a7b9c4;border-radius:5px}button{cursor:pointer;background:#e7f1f5}button:disabled{opacity:.5;cursor:default}section{background:white;padding:20px;border:1px solid #dce4e8;border-radius:8px}.columns{display:grid;grid-template-columns:1fr 1.3fr;gap:20px;margin-top:20px}article{border-top:1px solid #dce4e8;padding:16px 0}small,.hint{color:#526773}textarea{box-sizing:border-box;width:100%}#status{padding:12px 0;font-weight:600}label{display:block;margin:5px 0}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.evidence{font-size:14px;padding-left:20px}#source{white-space:pre-wrap}#savebar{position:sticky;bottom:0;padding:15px;background:#eef5f8;border:1px solid #a7b9c4}a{color:inherit}@media(max-width:850px){.columns{grid-template-columns:1fr}}[hidden]{display:none!important}
+
+section,.toolbar>label{min-width:0;max-width:100%}select,input{box-sizing:border-box;max-width:100%}pre{white-space:pre-wrap;overflow-wrap:anywhere}.columns{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}@media(max-width:850px){.columns{grid-template-columns:minmax(0,1fr)}}
+
+#selection-panel{position:fixed;left:16px;bottom:100px;width:min(290px,calc(100vw - 32px));z-index:20;background:#fff;border:1px solid #a7b9c4;border-radius:10px;box-shadow:0 4px 20px #192d3e18;font-size:14px;overflow:hidden}
+#selection-panel summary{cursor:pointer;padding:14px;font-weight:700;background:#e7f1f5}
+#selection-context,#selection-save-state{margin:10px 14px;color:#526773;overflow-wrap:anywhere}
+#selection-list{max-height:45vh;overflow-y:auto;overscroll-behavior:contain;padding:0 14px 0 36px;margin:12px 0}
+#selection-list li{padding:4px 0}#selection-list button{font:inherit;text-align:left;background:none;border:0;padding:4px;color:#173e51;width:100%;overflow-wrap:anywhere;text-decoration:underline;text-decoration-color:#a7b9c4;text-underline-offset:3px}
+#selection-empty{margin:14px;color:#526773}#cards article{scroll-margin-top:20px}#cards article:focus{outline:2px solid #3988a8;outline-offset:5px}
+@media(min-width:1250px){body:has(#workspace:not([hidden])) main{box-sizing:border-box;width:calc(100% - 300px);max-width:1600px;margin-left:300px;margin-right:0}body:has(#workspace:not([hidden])) header{padding-left:324px}#selection-panel{top:24px;bottom:auto;width:264px}#selection-list{max-height:calc(100vh - 235px)}}
+.activity-choice{font-weight:700}
+.matching-note label,.matching-note textarea{color:#b42318}
+.matching-note textarea::placeholder{color:#99514c;opacity:1}
+@media(min-width:851px){#role-evidence{position:sticky;top:24px;align-self:start;box-sizing:border-box;max-height:calc(100vh - 130px);max-height:calc(100dvh - 130px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}}
+#selection-list{list-style:none;padding-left:14px}.iwa-group h4{margin:12px 0 4px;font-size:14px;border-bottom:1px solid #dce4e8}.iwa-group ul{list-style:none;padding:0}.selected-item{border-bottom:1px solid #edf0f3}.selected-item small{display:block}.selected-item details summary{padding:4px!important;background:transparent!important;font-weight:400!important}.selected-item label{font-size:13px}.checked-activity{color:#176442}.accountability-target{border:1px solid #dce4e8;border-radius:6px;padding:10px;margin:12px 0}.accountability-target.drop-ready{outline:3px solid #3988a8;background:#eff9fc}.accountability-target p{margin:0}.accountability-links{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.accountability-links button{font-size:13px;text-align:left;background:#edf7f0;color:#176442}.drag-handle{cursor:grab!important;text-decoration:none!important}.link-help{margin:8px 14px;font-size:12px}
+#selection-details[open]{display:flex;flex-direction:column;max-height:calc(100dvh - 160px)}#selection-details>summary,#selection-details>p{flex-shrink:0}#selection-list{min-height:0;flex:1;overflow-wrap:anywhere}@media(min-width:1250px){#selection-details[open]{max-height:calc(100dvh - 48px)}}
+/* Compact reconciliation: keep controls beside wording, not in extra rows. */
+#selection-list{margin:4px 0;padding:0 10px}#selection-list li{padding:2px 0}.iwa-group h4{font-size:12px;line-height:1.25;margin:8px 0 3px;color:#526773}.selected-item{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:start;column-gap:3px;line-height:1.25}.selected-item .activity-jump{grid-column:1;grid-row:1;text-decoration:none!important;padding:2px!important}.selected-item .drag-handle{grid-column:2;grid-row:1;width:22px!important;padding:2px!important}.selected-item>details{grid-column:3;grid-row:1;font-size:11px}.selected-item>details[open]{grid-column:1/-1;grid-row:3}.selected-item>small{grid-column:1/-1;font-size:11px;line-height:1.1}.selected-item>.unchecked-activity{display:none}.selected-item details summary{padding:2px!important}#selection-context,#selection-save-state{margin:4px 10px;font-size:12px}.link-help{margin:4px 10px;font-size:11px}#selection-panel>details>summary{padding:9px}
+.accountability-target{padding:3px 0 3px 7px;margin:6px 0;border:0;border-left:2px solid #dce4e8;border-radius:0}.accountability-links{gap:3px;margin-top:3px}.accountability-links button{font-size:12px;padding:2px 5px}.linked-summary>summary{font-size:12px;line-height:1.2;color:#176442;cursor:pointer;margin-top:3px}#role-evidence{line-height:1.35}#role-evidence h2{margin:0 0 8px}#role-evidence h3{margin:10px 0 4px}#role-evidence #source{margin:6px 0}#role-evidence .toolbar{padding:3px 0!important}#role-evidence .toolbar button{padding:3px 7px;font-size:13px}#highlight-help{font-size:12px;margin:4px 0 7px}
+.alternative-label-text{color:#b42318;font-weight:600;margin:2px 0 6px}.alternative-label input{display:block;width:100%;color:#b42318;margin:6px 0}.alternative-label summary{font-size:12px;color:#526773;cursor:pointer}.alternative-label{margin-bottom:8px}
+</style>
+
+<header><a href="/">PD Management</a><h1>O*NET activity review</h1><div>Pilot · human decisions · separate from current pathway assignments</div> · <a href="/activity-components">Try highlighted-component assessment</a></header>
+
+<main><section><h2>Review a position description</h2><div class="toolbar"><label>Find a role <input id="role-search" placeholder="PD number or role title"></label><label>Position description <select id="pd-queue"></select></label><button id="generate" disabled>Generate / open suggestions</button></div><details><summary>Copy from another PD instead</summary><p>Copy a saved shortlist and its selections into a separate draft for the position description selected above. Review and submit it when ready. No TypeSafe call is made.</p><button id="load-copy">Find saved reviews</button><label>Find source PD <input id="copy-search" placeholder="PD number or title"></label><label>Copy from <select id="copy-source"></select></label><button id="copy-review" disabled>Copy to selected PD</button></details><p id="jev-progress" role="status">Loading roles…</p><p class="hint">Suggestions show scores 4–5. Search can find activities at any score. Closing this page pauses new requests; reopen the role to continue.</p></section><details><summary>Existing review snapshots</summary><div class="toolbar"><label>Activity catalogue <select id="release"></select></label><label>Role <select id="queue"></select></label><button id="open">Open review</button><label id="job-selector" hidden>Scoring job ID (optional) <input id="scoring-job" placeholder="Open a completed scoring job"></label></div></details>
+
+<details id="technical-scoring" hidden><summary>Scoring jobs — provider-neutral handoff</summary><p>Prepare requests for the selected role and vocabulary. Run them with your chosen model, then import each response. Preparing a job does not call a model.</p><button id="prepare-job">Prepare scoring job</button><button id="refresh-job">Refresh job / export requests</button><pre id="job-status"></pre><label>Batch result envelope (request_id, batch_id, provider, model, response)<textarea id="batch-result" rows="5"></textarea></label><button id="submit-result">Validate and save batch response</button></details><p id="queue-guidance">Loading the pilot catalogue and roles…</p><div id="status" role="status" aria-live="polite">Connecting to cloud review storage…</div>
+
+<div id="workspace" hidden><aside id="selection-panel" aria-label="Selected activities"><details id="selection-details"><summary>Selected activities <span id="selection-total" aria-live="polite">(0)</span></summary><p id="selection-context"></p><p id="selection-save-state"></p><p id="selection-empty">Tick an activity to add it here.</p><p class="link-help">Drag ⠿ onto an accountability, or click Link.</p><ol id="selection-list"></ol></details></aside><div class="columns"><section id="role-evidence" tabindex="0" aria-label="Role purpose and key accountabilities"><h2 id="title"></h2><p id="source"></p><h3>Key accountabilities</h3><div class="toolbar" style="position:sticky;top:0;background:white;padding:8px 0;z-index:1" aria-label="Accountability formatting"><button id="bold-evidence" type="button"><strong>Bold</strong></button><button id="unbold-evidence" type="button">Remove bold</button></div><p id="highlight-help" class="hint" role="status">Select words within an accountability, then click Bold. Formatting saves with Save draft or Complete review.</p><div id="accountabilities"></div><details><summary>Excluded standard accountabilities</summary><div id="excluded-evidence"></div></details><p id="source-warnings" role="status"></p><p class="hint">Frozen source snapshot: <span id="snapshot"></span>. Later source revisions require a new review.</p></section>
+
+<section><h2>Activity selections</h2><p id="suggestion-description" class="hint">Initial lexical shortlist only. Scores measure word overlap, not confidence or equivalence. Tick applicable activities and link their supporting accountabilities. Leaving an item unchecked is not a rejection.</p><div class="toolbar"><input id="search" aria-label="Search all activities" placeholder="Search the full loaded vocabulary"><button id="find">Search</button><button id="suggestions">Show shortlist</button></div><details id="catalogue-tools"><summary>Catalogue context and new activities</summary><p id="catalogue-status">Load catalogue details to see hierarchy and approved usage.</p><button id="load-catalogue">Load hierarchy and usage</button><p>Search existing activities before adding a new one.</p><label>Type <select id="new-kind"><option value="custom">New custom activity (no O*NET DWA code)</option><option value="variant">TAFE variant of an original DWA</option></select></label><label>Parent IWA (custom) <select id="new-iwa"></select></label><label>Original DWA (variant) <select id="new-parent"></select></label><label>Variant suffix <input id="new-suffix" placeholder="TAFE-01"></label><label>Activity wording <input id="new-wording" maxlength="1000"></label><label>Scope definition <textarea id="new-definition" maxlength="4000"></textarea></label><button id="create-activity" disabled>Create activity in cloud</button><p id="creation-status" role="status"></p></details><div id="cards"></div><h3>Vocabulary gaps or review notes</h3><textarea id="notes" rows="3" placeholder="Record missing concepts, uncertainty or why no activities apply"></textarea></section></div>
+
+<div id="savebar" class="toolbar"><button id="draft">Save draft</button><button id="complete">Complete review</button><button id="retry" hidden>Retry identical save</button><span id="progress"></span><button id="find-unsaved-notes" hidden>Find unsaved labels / notes</button><div id="save-message" role="status" aria-live="polite" style="flex-basis:100%;font-size:14px;overflow-wrap:anywhere"></div></div></div>
+
+<p id="attribution" class="hint"></p><details><summary>Pilot measures</summary><button id="metrics">Refresh measures</button><div id="measurement"></div></details></main>
+
+<script>
+
+const el=id=>document.getElementById(id);let data,words=[],decisions=new Map(),view=[],dirty=false,pending=null,active=0,lastTick=Date.now(),lastInteraction=Date.now(),busy=false;
+
+let highlights=[];let catalogueData=null,creationPending=null;const matchingDrafts=new Map();const labelDrafts=new Map();
+
+const advanced=new URLSearchParams(location.search).get('advanced')==='1';el('technical-scoring').hidden=!advanced;el('job-selector').hidden=!advanced;
+
+const tell=t=>{el('status').textContent=t;el('save-message').textContent=t;el('find-unsaved-notes').hidden=!(matchingDrafts.size||labelDrafts.size);};
+
+let preparePending=null,resultPending=null;
+
+function showJob(j){el('scoring-job').value=j.job_id;el('job-status').textContent=j.state+' · '+j.batches.filter(b=>b.state==='valid').length+'/'+j.batches.length+' valid batches'+(j.synthetic?' · SYNTHETIC TEST':'');}
+
+el('prepare-job').onclick=async()=>{try{if(!el('queue').value||!el('release').value){tell('The catalogue and a role must be loaded before preparing scoring.');return}if(!preparePending)preparePending={source:el('queue').value,version:el('release').value,body:{request_id:crypto.randomUUID(),synthetic:false}};const j=await api(encodeURIComponent(preparePending.source)+'/'+encodeURIComponent(preparePending.version)+'/prepare-scoring',preparePending.body);preparePending=null;showJob(j)}catch(e){tell(e.message);if(e.status===400||e.status===409)preparePending=null}};
+
+el('refresh-job').onclick=async()=>{try{const j=await api('jobs/'+encodeURIComponent(el('scoring-job').value.trim()));showJob(j);const a=document.createElement('a');const url=URL.createObjectURL(new Blob([JSON.stringify(j,null,2)],{type:'application/json'}));a.href=url;a.download='scoring-job-'+j.job_id+'.json';a.click();URL.revokeObjectURL(url)}catch(e){tell(e.message)}};
+
+el('submit-result').onclick=async()=>{try{if(!el('batch-result').value.trim()){tell('No response supplied. This administrator tool requires a completed model response.');return}if(!el('scoring-job').value.trim()){tell('Select a scoring job before importing a response.');return}if(!resultPending)resultPending={job:el('scoring-job').value.trim(),body:JSON.parse(el('batch-result').value)};const r=await api('jobs/'+encodeURIComponent(resultPending.job)+'/result',resultPending.body);resultPending=null;tell(r.errors.length?'Response saved with validation failures: '+r.errors.join('; '):'Validated response saved to cloud.');}catch(e){tell(e.message);if(e.status===400||e.status===409)resultPending=null}};
+
+el('metrics').onclick=async()=>{try{const m=await api('metrics');const box=el('measurement');box.replaceChildren(node('p','Median estimated active time: '+(m.median_estimated_active_seconds===null?'no completed reviews':Math.round(m.median_estimated_active_seconds/60)+' minutes')+'; '+m.timed_completed_reviews+' completed reviews. Changed completed selection sets: '+m.changed_completed_selection_sets+'.'));for(const g of m.groups){box.append(node('p',g.version+' / '+g.model_version+': '+g.completed_reviews+' complete, '+g.draft_reviews+' drafts. Selected suggestions: top 5 '+g.top5_selected+'/'+g.top5_shown+' shown; top 10 '+g.top10_selected+'/'+g.top10_shown+' shown. Approved activity recovery in top 10: '+g.top10_selected+'/'+g.approved_activities+' approved. Search additions outside shortlist: '+g.manual_additions_outside_shortlist+'.'))}for(const l of m.limitations)box.append(node('p',l))}catch(e){tell(e.message)}};
+
+async function api(path,body){const r=await fetch('/api/onet-review/'+path,{headers:{'Content-Type':'application/json','X-Review-Request':'1'},...(body?{method:'POST',body:JSON.stringify(body)}:{})});const v=await r.json();if(!r.ok){const error=Error(v.detail||v.error||'Cloud request failed');error.status=r.status;throw error}return v}
+
+let draggedActivity=null;
+function activityCode(v){const detail=catalogueData?.activities.find(a=>a.activity_id===v.activity_id)||v;return detail.original_dwa_id?(detail.original_dwa_id+(detail.variant_suffix?' / '+detail.variant_suffix:'')):v.activity_id;}
+function activityName(aid){return catalogueData?.alternative_labels?.[aid]?.text?.trim()||activityLookup().get(aid)?.wording||aid;}
+function activityLookup(){return new Map([...words,...data.candidates,...(catalogueData?.activities||[])].map(v=>[v.activity_id,v]));}
+function setAccountabilityLink(aid,acId,linked){
+ if(busy||pending)return;
+ const d=decisions.get(aid);
+ if(d?.decision!=='accept'||!data.source.accountabilities.some(a=>a.id===acId))return;
+ d.accountability_ids=linked?[...new Set([...(d.accountability_ids||[]),acId])]:(d.accountability_ids||[]).filter(id=>id!==acId);
+ changed();cards();
+ tell('Check updated. Save draft or Complete review to save it to cloud.');
+}
+function renderAccountabilities(){
+ el('accountabilities').replaceChildren(...data.source.accountabilities.map(a=>{
+  const p=node('p',a.id+'. '),span=node('span','');span.dataset.accountability=a.id;
+  const chars=Array.from(a.text);let end=0;
+  for(const h of highlights.filter(h=>h.id===a.id)){
+   span.append(document.createTextNode(chars.slice(end,h.start).join('')),node('strong',chars.slice(h.start,h.end).join('')));end=h.end;
+  }
+  span.append(document.createTextNode(chars.slice(end).join('')));p.append(span);
+  const target=node('div','');target.className='accountability-target';target.dataset.dropAccountability=a.id;target.append(p);
+  target.ondragover=e=>{if(draggedActivity&&draggedActivity.source===data.review.source_id&&!busy&&!pending){e.preventDefault();e.dataTransfer.dropEffect='link';target.classList.add('drop-ready');}};
+  target.ondragleave=e=>{if(!target.contains(e.relatedTarget))target.classList.remove('drop-ready');};
+  target.ondrop=e=>{e.preventDefault();target.classList.remove('drop-ready');const dragged=draggedActivity;draggedActivity=null;if(dragged?.source===data.review.source_id)setAccountabilityLink(dragged.id,a.id,true);};
+  const links=node('div','');links.className='accountability-links';const lookup=activityLookup();
+  for(const d of decisions.values())if(d.decision==='accept'&&(d.accountability_ids||[]).includes(a.id)){
+   const wording=activityName(d.activity_id),chip=node('button','✓ '+wording+' ×');chip.type='button';chip.disabled=busy||!!pending;chip.setAttribute('aria-label','Remove link: '+wording+' from accountability '+a.id);chip.onclick=()=>setAccountabilityLink(d.activity_id,a.id,false);links.append(chip);
+  }
+  if(links.childElementCount){const linked=node('details','');linked.className='linked-summary';linked.append(node('summary','✓ '+links.childElementCount+' linked '+(links.childElementCount===1?'activity':'activities')),links);target.append(linked);}return target;
+ }));
+}
+function formatAccountability(bold){
+ if(!data||busy||pending)return;
+ const selection=window.getSelection();
+ if(!selection.rangeCount||selection.isCollapsed){el('highlight-help').textContent='First select the words you want to format.';return;}
+ const range=selection.getRangeAt(0),parent=range.startContainer.nodeType===1?range.startContainer:range.startContainer.parentElement;
+ const span=parent.closest('[data-accountability]');
+ if(!span||!span.contains(range.endContainer)){el('highlight-help').textContent='Select words within one key accountability at a time.';return;}
+ const prefix=document.createRange();prefix.selectNodeContents(span);prefix.setEnd(range.startContainer,range.startOffset);
+ const start=Array.from(prefix.toString()).length,end=start+Array.from(range.toString()).length,id=span.dataset.accountability;
+ let ranges=highlights.filter(h=>h.id===id);
+ if(bold){ranges.push({id,start,end});ranges.sort((a,b)=>a.start-b.start);ranges=ranges.reduce((out,h)=>{const last=out.at(-1);if(last&&h.start<=last.end)last.end=Math.max(last.end,h.end);else out.push({...h});return out;},[]);}
+ else{ranges=ranges.flatMap(h=>h.end<=start||h.start>=end?[h]:[...(h.start<start?[{id,start:h.start,end:start}]:[]),...(h.end>end?[{id,start:end,end:h.end}]:[])]);}
+ highlights=[...highlights.filter(h=>h.id!==id),...ranges];renderAccountabilities();selection.removeAllRanges();changed();
+ el('highlight-help').textContent='Formatting changed. Click Save draft or Complete review to save it to cloud.';
+}
+for(const [id,bold] of [['bold-evidence',true],['unbold-evidence',false]]){
+ el(id).addEventListener('mousedown',e=>e.preventDefault());el(id).onclick=()=>formatAccountability(bold);
+}
+
+el('find-unsaved-notes').onclick=()=>{
+ if(busy||!(matchingDrafts.size||labelDrafts.size))return;
+ const aid=labelDrafts.size?labelDrafts.keys().next().value:matchingDrafts.keys().next().value;
+ view=words.filter(v=>matchingDrafts.has(v.activity_id)||labelDrafts.has(v.activity_id));cards();
+ const card=document.getElementById('activity-'+aid);
+ if(card){card.scrollIntoView({block:'center',behavior:'smooth'});if(labelDrafts.has(aid)){card.querySelector('.alternative-label details').open=true;card.querySelector('.alternative-label input')?.focus({preventScroll:true});}else card.querySelector('.matching-note textarea')?.focus({preventScroll:true});}
+ tell(labelDrafts.size+' alternative label(s) and '+matchingDrafts.size+' matching note(s) need saving. Save these changes, then Complete review.');
+};
+function path(action){return encodeURIComponent(data.review.source_id)+'/'+encodeURIComponent(data.review.version)+'/'+action}
+
+function changed(){dirty=true;lastInteraction=Date.now();count()}
+
+function count(){selectionPanel();renderAccountabilities();el('progress').textContent=[...decisions.values()].filter(d=>d.decision==='accept').length+' selected · '+(dirty?'Unsaved changes':'Saved revision '+data.review.revision)}
+
+function node(tag,text){let e=document.createElement(tag);e.textContent=text;return e}
+
+const selectionDesktop=matchMedia('(min-width:1250px)');
+el('selection-details').open=selectionDesktop.matches;
+selectionDesktop.addEventListener('change',event=>el('selection-details').open=event.matches);
+function selectionPanel(){
+ const selected=[...decisions.values()].filter(d=>d.decision==='accept'),lookup=activityLookup();
+ const opened=new Set([...el('selection-list').querySelectorAll('details[open]')].map(e=>e.dataset.activity));
+ const scroll=el('selection-list').scrollTop;
+ el('selection-total').textContent='('+selected.length+')';
+ el('selection-context').textContent=[data.source.pd_number,data.source.title].filter(Boolean).join(' · ');
+ el('selection-save-state').textContent=dirty?'Unsaved changes':'Saved revision '+data.review.revision;
+ el('selection-empty').hidden=selected.length>0;el('selection-list').replaceChildren();
+ const groups=new Map();
+ for(const d of selected){const v=lookup.get(d.activity_id)||{},key=v.iwa_id||'unknown';if(!groups.has(key))groups.set(key,{id:key,name:v.iwa_name||'IWA unavailable',items:[]});groups.get(key).items.push(d);}
+ for(const group of [...groups.values()].sort((a,b)=>a.name.localeCompare(b.name)||a.id.localeCompare(b.id))){
+  const container=node('li','');container.className='iwa-group';container.append(node('h4',group.name));const list=node('ul','');
+  for(const d of group.items.sort((a,b)=>activityName(a.activity_id).localeCompare(activityName(b.activity_id))||a.activity_id.localeCompare(b.activity_id))){
+   const wording=activityName(d.activity_id),item=node('li',''),button=node('button',wording);item.className='selected-item';item.dataset.activity=d.activity_id;button.className='activity-jump';button.type='button';button.title=(lookup.get(d.activity_id)?.wording||d.activity_id)+' · '+activityCode(lookup.get(d.activity_id)||{activity_id:d.activity_id});button.disabled=busy;
+   button.onclick=()=>{const card=document.getElementById('activity-'+d.activity_id);if(card){if(!selectionDesktop.matches)el('selection-details').open=false;card.scrollIntoView({block:'center',behavior:'smooth'});card.focus({preventScroll:true});}};
+   const links=(d.accountability_ids||[]).filter(id=>data.source.accountabilities.some(a=>a.id===id)),status=node('small',links.length?'✓ Checked · accountability '+links.join(', '):'Not checked');status.className=links.length?'checked-activity':'unchecked-activity';status.title=status.textContent;status.setAttribute('aria-label',status.textContent);status.textContent=links.length?'✓ '+links.join(', '):'';
+   item.classList.toggle('is-assigned',links.length>0);
+   const drag=node('button','⠿');drag.title='Drag to an accountability, or click to choose links';drag.className='drag-handle';drag.type='button';drag.draggable=!busy&&!pending;drag.disabled=busy||!!pending;drag.setAttribute('aria-label','Drag '+wording+' to an accountability');
+   drag.ondragstart=e=>{if(busy||pending){e.preventDefault();return;}draggedActivity={id:d.activity_id,source:data.review.source_id};e.dataTransfer.setData('text/plain',d.activity_id);e.dataTransfer.effectAllowed='link';};
+   drag.ondragend=()=>{draggedActivity=null;document.querySelectorAll('.drop-ready').forEach(e=>e.classList.remove('drop-ready'));};
+   const choices=node('details','');choices.dataset.activity=d.activity_id;choices.open=opened.has(d.activity_id);const linkSummary=node('summary','Link');linkSummary.title='Link / check accountabilities';choices.append(linkSummary);
+   drag.onclick=()=>{choices.open=!choices.open;};
+   for(const ac of data.source.accountabilities){const label=node('label',''),cb=document.createElement('input');cb.type='checkbox';cb.checked=links.includes(ac.id);cb.disabled=busy||!!pending;cb.setAttribute('aria-label','Link '+wording+' to accountability '+ac.id);cb.onchange=()=>setAccountabilityLink(d.activity_id,ac.id,cb.checked);label.append(cb,document.createTextNode(' '+ac.id+' · '+ac.text));choices.append(label);}
+   item.append(button,status,drag,choices);list.append(item);
+  }
+  container.append(list);el('selection-list').append(container);
+ }
+ el('selection-list').scrollTop=scroll;
+}
+function cards(){el('cards').replaceChildren();let ids=new Set(view.map(v=>v.activity_id));const retained=words.filter(v=>decisions.has(v.activity_id)&&!ids.has(v.activity_id));for(const v of [...retained,...view]){let a=node('article','');a.id='activity-'+v.activity_id;a.tabIndex=-1;let d=decisions.get(v.activity_id),label=node('label',''),check=document.createElement('input');check.type='checkbox';check.checked=d?.decision==='accept';check.onchange=()=>set(v,check.checked?'accept':null);label.className='activity-choice';label.append(check,document.createTextNode(' '+v.wording));a.append(label);if(catalogueData)a.append(alternativeLabelField(v));a.append(node('small',activityCode(v)+' · '+v.group_label+(v.rank?' · rank '+v.rank+(v.score!==undefined?' · score '+v.score:''):'')));let select=document.createElement('select');select.setAttribute('aria-label','Decision for '+v.wording);for(const [value,text]of [['','Not assessed'],['accept','Selected'],['reject','Explicitly reject'],['unresolved','Unresolved']]){let o=node('option',text);o.value=value;select.append(o)}select.value=d?.decision||'';select.onchange=()=>set(v,select.value||null);a.append(node('br',''),select);
+
+if(catalogueData){const detail=catalogueData.activities.find(x=>x.activity_id===v.activity_id);const u=catalogueData.usage.activities[v.activity_id];if(detail?.iwa_name)a.append(node('p',detail.gwa_name+' → '+detail.iwa_name));if(detail?.original_dwa_id)a.append(node('small','Original DWA: '+detail.original_dwa_id+(detail.variant_suffix?' / '+detail.variant_suffix:'')));a.append(node('p',(u?.role_count||0)+' of '+catalogueData.usage.denominator+' currently reviewed roles'));if(u?.examples?.length){const examples=node('details','');examples.append(node('summary','Example assigned roles'));for(const role of u.examples)examples.append(node('p',role.title));a.append(examples)}}
+
+if(catalogueData){const retire=node('button','Retire activity');retire.type='button';const known=!!catalogueData.retirement_matches,matches=catalogueData.retirement_matches?.[v.activity_id]||0;const blocked=!known||matches>0||d?.decision==='accept';retire.dataset.retireBlocked=String(blocked);retire.disabled=busy||blocked;retire.title=!known?'Refresh catalogue details to check saved selections':matches?'Cannot retire: this activity has saved selections':d?.decision==='accept'?'Unselect this activity before retiring it':'Remove from future suggestions and searches across all roles';retire.onclick=()=>retireActivity(v);a.append(node('br',''),retire);if(matches)a.append(node('small',' Protected: saved selections exist.'));}
+if(catalogueData)a.append(matchingNoteField(v));
+if(v.rationale)a.append(node('p',v.rationale));if(v.needs_human_review)a.append(node('p','Review needed: '+v.review_reason));if(v.gap_or_scope_difference)a.append(node('p','Scope / evidence gap: '+v.gap_or_scope_difference));for(const e of v.evidence||[]){if(e.quote)a.append(node('blockquote',e.accountability_id+': '+e.quote))}
+
+if(v.evidence?.length)a.append(node('div','Suggested evidence: '+v.evidence.map(e=>e.accountability_id).join(', ')));
+
+if(d?.decision==='accept'){let box=node('details','');box.append(node('summary',(data.model_version.startsWith('jev-job:')||data.model_version.startsWith('copied-review:'))?'Link supporting evidence (optional)':'Supporting accountabilities (required to complete)'));box.className='evidence';for(const ac of data.source.accountabilities){let l=node('label',''),cb=document.createElement('input');cb.type='checkbox';cb.checked=d.accountability_ids.includes(ac.id);cb.onchange=()=>setAccountabilityLink(v.activity_id,ac.id,cb.checked);l.append(cb,document.createTextNode(' '+ac.id+': '+ac.text));box.append(l)}a.append(box)}el('cards').append(a)}count()}
+
+function set(v,decision){if(decision)decisions.set(v.activity_id,{activity_id:v.activity_id,decision,accountability_ids:decisions.get(v.activity_id)?.accountability_ids||[],origin:decisions.get(v.activity_id)?.origin||(data.candidates.some(c=>c.activity_id===v.activity_id)?'suggestion':'search')});else decisions.delete(v.activity_id);changed();cards()}
+
+function lock(value){busy=value;document.querySelectorAll('#workspace input,#workspace select,#workspace textarea,#workspace button,#open,#queue,#release,#generate,#pd-queue,#role-search,#load-copy,#copy-search,#copy-source,#copy-review').forEach(e=>e.disabled=value||e.dataset.retireBlocked==='true'||e.dataset.noteBlocked==='true');el('retry').disabled=false}
+
+async function save(state){if(labelDrafts.size){tell('Save your alternative labels first. Click Find unsaved labels / notes to locate them. Your selections remain in this tab.');return;}if(matchingDrafts.size){tell('Review not saved: '+matchingDrafts.size+' matching note(s) have unsaved changes. Click Find unsaved matching notes, then Save matching note for each. Your activity selections are still in this tab.');return;}if(!pending)pending={request_id:crypto.randomUUID(),run_id:data.run_id,revision:data.review.revision,state,highlights:structuredClone(highlights),decisions:[...decisions.values()],notes:el('notes').value,active_seconds:Math.floor(active)};lock(true);tell('Saving to cloud…');try{let r=await api(path('save'),pending);data.review.revision=r.revision;pending=null;dirty=false;el('retry').hidden=true;lock(false);count();tell('Saved to cloud. Revision '+r.revision+'.')}catch(e){dirty=true;tell(e.message+' Your form is retained in this tab.');if(e.status===400||e.status===409){pending=null;lock(false);el('retry').hidden=true}else{el('retry').hidden=false}count()}}
+
+el('open').onclick=async()=>{if(labelDrafts.size){tell('Save your alternative labels first. Click Find unsaved labels / notes to locate them. Your selections remain in this tab.');return;}if(matchingDrafts.size){tell('Save or reload matching notes before switching reviews.');return;}if(creationPending){tell('Resolve the pending catalogue save by retrying it before switching roles.');return}if(dirty&&!confirm('Discard unsaved changes and open this review?'))return;lock(true);try{let source=el('queue').value,version=el('release').value;if(!source||!version)throw Error('Import a pilot source and vocabulary first.');catalogueData=null;el('create-activity').disabled=true;let job=el('scoring-job').value.trim();let loaded=await api(job?(job.startsWith('jev:')?'jev/'+encodeURIComponent(job.slice(4))+'/review':'jobs/'+encodeURIComponent(job)+'/review'):encodeURIComponent(source)+'/'+encodeURIComponent(version)+'/open',{});let vocab=await api('vocabulary/'+encodeURIComponent(loaded.review.version));data=loaded;words=vocab.map(v=>({...v,...(loaded.assessments||[]).find(a=>a.activity_id===v.activity_id)}));el('suggestion-description').textContent=loaded.source.copied_from?'Copied from '+loaded.source.copied_from.pd_number+' '+loaded.source.copied_from.title+' (revision '+loaded.source.copied_from.revision+'). Review these selections against this PD before completing. These activities have not been scored for this role.':loaded.assessments?'Suggestions show scores 4–5. Search includes all activities. Tick those that apply; leaving one unchecked is not a rejection. Scores are relevance judgements, not probabilities.':'Lexical baseline: word-overlap scores, not confidence. Leaving an item unchecked is not a rejection.';el('excluded-evidence').replaceChildren(...(loaded.exclusions||[]).map(a=>node('p',a.source_id+' · '+a.rule_id+': '+a.text)));el('source-warnings').textContent=(loaded.source_warnings||[]).join('; ');decisions=new Map(data.review.decisions.map(d=>[d.activity_id,d]));view=data.candidates.filter(v=>!loaded.assessments||(v.score||0)>=4);pending=null;dirty=false;active=0;lastTick=lastInteraction=Date.now();el('notes').value=data.review.notes;el('title').textContent=data.source.title;el('source').textContent=data.source.purpose||'No position purpose supplied in this PD.';el('snapshot').textContent=data.review.source_id;highlights=structuredClone(data.review.highlights||[]);renderAccountabilities();el('highlight-help').textContent='Select words within an accountability, then click Bold. Formatting saves with Save draft or Complete review.';el('workspace').hidden=false;el('retry').hidden=true;cards();tell('Review loaded from cloud. Suggestions remain fixed during this session.');await loadCatalogue()}catch(e){tell(e.message)}finally{lock(false)}};
+
+function alternativeLabelField(v){
+ const box=node('div','');box.className='alternative-label';
+ const saved=catalogueData.alternative_labels?.[v.activity_id]||{text:'',revision:0};
+ const display=node('div',saved.text);display.className='alternative-label-text';box.append(display);
+ const details=node('details',''),draft=labelDrafts.get(v.activity_id);details.open=!!draft;
+ details.append(node('summary',saved.text?'Edit alternative label':'Add alternative label'));
+ const input=document.createElement('input');input.type='text';input.maxLength=500;input.value=draft?.text??saved.text;input.placeholder='Everyday activity wording';input.setAttribute('aria-label','Alternative label for '+v.wording);
+ input.dataset.noteBlocked=String(!!draft?.pending);input.disabled=busy||!!draft?.pending;
+ const saveButton=node('button',draft?.pending?'Retry label save':'Save alternative label'),reload=node('button','Reload saved label'),message=node('small',draft?.message||(draft?'Unsaved alternative label':'Shared across PDs. Clear and save to use the original wording.'));
+ saveButton.type=reload.type='button';saveButton.dataset.noteBlocked=String(!draft);saveButton.disabled=busy||!draft;reload.disabled=busy;message.setAttribute('role','status');
+ input.oninput=()=>{const d=labelDrafts.get(v.activity_id)||{text:saved.text,revision:saved.revision,version:data.review.version};d.text=input.value;d.message='Unsaved alternative label';if(d.text===saved.text&&!d.pending)labelDrafts.delete(v.activity_id);else labelDrafts.set(v.activity_id,d);saveButton.dataset.noteBlocked=String(!labelDrafts.has(v.activity_id));saveButton.disabled=!labelDrafts.has(v.activity_id);message.textContent=labelDrafts.has(v.activity_id)?'Unsaved alternative label':'Saved alternative label';el('find-unsaved-notes').hidden=!(matchingDrafts.size||labelDrafts.size);};
+ saveButton.onclick=()=>saveAlternativeLabel(v.activity_id);reload.onclick=()=>reloadAlternativeLabel(v.activity_id);
+ details.append(input,saveButton,document.createTextNode(' '),reload,node('br',''),message);box.append(details);return box;
+}
+async function saveAlternativeLabel(aid){
+ if(busy||pending)return;const draft=labelDrafts.get(aid);if(!draft)return;
+ if(!draft.pending)draft.pending={request_id:crypto.randomUUID(),activity_id:aid,revision:draft.revision,text:draft.text};
+ lock(true);
+ try{const result=await api('catalogue/'+encodeURIComponent(draft.version)+'/label',draft.pending);catalogueData.alternative_labels??={};catalogueData.alternative_labels[aid]=result.label;labelDrafts.delete(aid);tell('Alternative label saved to cloud. Selected activities now use this label across PDs.');}
+ catch(e){draft.message=e.message;if(e.status===400||e.status===409)draft.pending=null;tell(e.message);}
+ finally{cards();lock(false);}
+}
+async function reloadAlternativeLabel(aid){
+ if(busy||pending)return;if(labelDrafts.has(aid)&&!confirm('Discard this unsaved alternative label and reload the saved version?'))return;
+ lock(true);try{const fresh=await api('catalogue/'+encodeURIComponent(data.review.version));catalogueData.alternative_labels=fresh.alternative_labels||{};labelDrafts.delete(aid);cards();tell('Saved alternative label reloaded.');}catch(e){tell(e.message);}finally{lock(false);}
+}
+function matchingNoteField(v){
+ const box=node('div','');box.className='matching-note';box.style.marginTop='12px';
+ const saved=catalogueData.matching_notes?.[v.activity_id]||{text:'',revision:0};
+ let draft=matchingDrafts.get(v.activity_id);
+ const label=node('label','Matching notes — shared across PDs'),input=document.createElement('textarea');
+ input.rows=2;input.maxLength=4000;input.value=draft?.text??saved.text;input.placeholder='When to use this activity, or how it differs from similar options';input.setAttribute('aria-label','Matching notes for '+v.wording);
+ const saveButton=node('button',draft?.pending?'Retry note save':'Save matching note'),reload=node('button','Reload saved note'),message=node('small',draft?.message||(draft?'Unsaved matching note':saved.revision?'Saved matching note':'Optional guidance for reviewers'));
+ saveButton.type=reload.type='button';message.setAttribute('role','status');
+ input.dataset.noteBlocked=String(!!draft?.pending);input.disabled=busy||!!draft?.pending;
+ saveButton.dataset.noteBlocked=String(!draft);saveButton.disabled=busy||!draft;
+ input.oninput=()=>{
+  draft=matchingDrafts.get(v.activity_id)||{text:saved.text,revision:saved.revision,version:data.review.version};draft.text=input.value;draft.message='Unsaved matching note';
+  if(draft.text===saved.text&&!draft.pending)matchingDrafts.delete(v.activity_id);else matchingDrafts.set(v.activity_id,draft);
+  saveButton.dataset.noteBlocked=String(!matchingDrafts.has(v.activity_id));saveButton.disabled=!matchingDrafts.has(v.activity_id);message.textContent=matchingDrafts.has(v.activity_id)?'Unsaved matching note':'Saved matching note';
+ };
+ saveButton.onclick=()=>saveMatchingNote(v.activity_id);reload.onclick=()=>reloadMatchingNote(v.activity_id);
+ label.append(input);box.append(label,saveButton,document.createTextNode(' '),reload,node('br',''),message);return box;
+}
+async function saveMatchingNote(aid){
+ if(busy)return;const draft=matchingDrafts.get(aid);if(!draft)return;
+ if(!draft.pending)draft.pending={request_id:crypto.randomUUID(),activity_id:aid,revision:draft.revision,text:draft.text};
+ lock(true);
+ try{
+  const result=await api('catalogue/'+encodeURIComponent(draft.version)+'/note',draft.pending);
+  catalogueData.matching_notes??={};catalogueData.matching_notes[aid]=result.note;
+  matchingDrafts.delete(aid);tell('Matching note saved to cloud. It will appear with this activity across PDs.');
+ }catch(e){draft.message=e.message;if(e.status===400||e.status===409)draft.pending=null;tell(e.message);}
+ finally{cards();lock(false);}
+}
+async function reloadMatchingNote(aid){
+ if(busy)return;if(matchingDrafts.has(aid)&&!confirm('Discard this unsaved matching note and reload the saved version?'))return;
+ lock(true);try{const fresh=await api('catalogue/'+encodeURIComponent(data.review.version));catalogueData.matching_notes=fresh.matching_notes||{};matchingDrafts.delete(aid);cards();tell('Saved matching note reloaded.');}catch(e){tell(e.message)}finally{lock(false)}
+}
+const retireRequests=new Map();
+async function retireActivity(v){
+ if(labelDrafts.size){tell('Save your alternative labels first. Click Find unsaved labels / notes to locate them. Your selections remain in this tab.');return;}if(matchingDrafts.size){tell('Save or reload matching notes before retiring an activity.');return;}
+ if(busy||pending||creationPending)return;
+ if(decisions.get(v.activity_id)?.decision==='accept'){tell('Unselect this activity first.');return;}
+ if(!confirm('Retire this activity from suggestions and searches for ALL roles?\n\n'+v.wording+'\n'+v.activity_id+'\n\nOnly activities with zero saved selections can be retired. Its history will be preserved.'))return;
+ const key=data.review.version+':'+v.activity_id;
+ if(!retireRequests.has(key))retireRequests.set(key,{request_id:crypto.randomUUID(),activity_id:v.activity_id});
+ lock(true);tell('Checking saved selections and retiring activity…');
+ try{
+  await api('catalogue/'+encodeURIComponent(data.review.version)+'/retire',retireRequests.get(key));
+  retireRequests.delete(key);
+  if(decisions.delete(v.activity_id))changed();
+  data.candidates=data.candidates.filter(a=>a.activity_id!==v.activity_id);
+  if(data.assessments)data.assessments=data.assessments.filter(a=>a.activity_id!==v.activity_id);
+  view=view.filter(a=>a.activity_id!==v.activity_id);words=words.filter(a=>a.activity_id!==v.activity_id);
+  cards();await loadCatalogue();
+  tell('Activity retired in cloud storage. It will no longer appear in suggestions or searches.');
+ }catch(e){tell(e.message);if(e.status===400||e.status===409)retireRequests.delete(key);}
+ finally{lock(false);}
+}
+async function loadCatalogue(){catalogueData=await api('catalogue/'+encodeURIComponent(data.review.version));words=catalogueData.activities.map(v=>({...v,...(data.assessments||[]).find(a=>a.activity_id===v.activity_id)}));const activeIds=new Set(words.map(a=>a.activity_id));view=view.filter(a=>activeIds.has(a.activity_id));data.candidates=data.candidates.filter(a=>activeIds.has(a.activity_id));el('catalogue-status').textContent=catalogueData.usage.denominator_definition+'. '+catalogueData.usage.denominator+' reviewed roles.';el('new-iwa').replaceChildren();el('new-parent').replaceChildren();const seen=new Set();for(const a of words){if(a.iwa_id&&!seen.has(a.iwa_id)){seen.add(a.iwa_id);const o=node('option',a.gwa_name+' → '+a.iwa_name);o.value=JSON.stringify([a.gwa_id,a.iwa_id]);el('new-iwa').append(o)}if(a.kind==='onet'){const o=node('option',a.original_dwa_id+' · '+a.wording);o.value=a.activity_id;el('new-parent').append(o)}}el('create-activity').disabled=false;cards()}
+
+el('load-catalogue').onclick=()=>loadCatalogue().catch(e=>el('catalogue-status').textContent=e.message);
+
+function updateActivityType(){
+ const variant=el('new-kind').value==='variant';
+ el('new-iwa').closest('label').hidden=variant;
+ el('new-parent').closest('label').hidden=!variant;
+ el('new-suffix').closest('label').hidden=!variant;
+ el('new-kind').title=variant?'Uses an original O*NET DWA code plus your suffix.':'Standalone activity under an IWA. It has a TAFE internal ID, not an O*NET DWA code.';
+}
+el('new-kind').onchange=updateActivityType;updateActivityType();
+el('create-activity').onclick=async()=>{if(!catalogueData){tell('Load catalogue details first.');return}if(!creationPending){let pair;try{pair=JSON.parse(el('new-iwa').value)}catch{tell('A catalogue with GWA/IWA metadata must be imported first.');return}creationPending={request_id:crypto.randomUUID(),kind:el('new-kind').value,gwa_id:pair[0],iwa_id:pair[1],parent_activity_id:el('new-kind').value==='variant'?el('new-parent').value:null,variant_suffix:el('new-kind').value==='variant'?el('new-suffix').value:'',wording:el('new-wording').value,definition:el('new-definition').value}}el('create-activity').disabled=true;try{const result=await api('catalogue/'+encodeURIComponent(data.review.version)+'/create',creationPending);creationPending=null;el('creation-status').textContent='Activity saved to cloud. Select it and link evidence to assign it to this role.';await loadCatalogue();view=words.filter(a=>a.activity_id===result.activity_id);cards()}catch(e){el('creation-status').textContent=e.message;if(e.status===400||e.status===409)creationPending=null;}finally{el('create-activity').disabled=false}};
+
+el('find').onclick=()=>{let q=el('search').value.trim().toLowerCase();view=words.filter(v=>[v.wording,catalogueData?.alternative_labels?.[v.activity_id]?.text,activityCode(v),v.activity_id,v.iwa_name,v.gwa_name,v.original_dwa_id].filter(Boolean).some(x=>x.toLowerCase().includes(q)));cards();tell(view.length+' vocabulary matches. Existing decisions remain visible.')};el('suggestions').onclick=()=>{view=data.candidates.filter(v=>!data.assessments||(v.score||0)>=4);cards()};el('notes').oninput=changed;el('draft').onclick=()=>save('draft');el('complete').onclick=()=>save('complete');el('retry').onclick=()=>save();
+
+for(const event of ['pointerdown','keydown','scroll'])document.addEventListener(event,()=>lastInteraction=Date.now(),{passive:true});setInterval(()=>{let t=Date.now();if(data&&!busy&&!document.hidden&&t-lastInteraction<60000)active+=Math.min((t-lastTick)/1000,2);lastTick=t},1000);window.addEventListener('beforeunload',e=>{if(dirty||pending||creationPending||matchingDrafts.size||labelDrafts.size){e.preventDefault();e.returnValue=''}});
+
+let liveRoles=[],generating=false,jevConfigured=false,progressSeq=0,roleTimer;
+
+function rememberRole(){const pd=el('pd-queue').value;if(!pd)return;const url=new URL(location.href);url.searchParams.set('pd',pd);history.replaceState(null,'',url);try{sessionStorage.setItem('jev-last-pd',pd)}catch{}}
+
+async function refreshRoleProgress(){if(generating||!liveRoles.length||!el('release').value)return;const seq=++progressSeq,pd=el('pd-queue').value;el('generate').disabled=!jevConfigured||!pd;if(!pd)return;rememberRole();el('generate').textContent='Checking saved progress…';try{const j=await api('pd/'+encodeURIComponent(pd)+'/progress?version='+encodeURIComponent(el('release').value));if(seq!==progressSeq||generating)return;el('generate').disabled=!jevConfigured&&j.state!=='copied';el('generate').textContent=j.state==='copied'?'Open copied review':j.state==='ready'?'Open saved suggestions':j.state==='not_started'?'Generate suggestions':'Resume suggestions';el('jev-progress').textContent=j.state==='copied'?'A copied review is saved in cloud storage. Open it to review or continue editing.':j.state==='ready'?'All suggestions are saved in cloud storage. Open them to review.':j.state==='not_started'?'This role has not been scored against its current PD text.':j.counts.complete+' / '+j.total+' batches saved. '+(j.counts.failed?'A failed request needs administrator review.':j.counts.running?'Some requests are running or awaiting confirmation.':'Click Resume suggestions to continue.');}catch(e){if(seq===progressSeq){el('generate').textContent='Check / open suggestions';el('jev-progress').textContent=e.message;}}}
+
+function roleOptions(){const current=el('pd-queue').value,q=el('role-search').value.toLowerCase();el('pd-queue').replaceChildren();for(const r of liveRoles.filter(r=>(r.position_description_no+' '+r.role_title).toLowerCase().includes(q))){const o=node('option',r.position_description_no+' · '+r.role_title);o.value=r.id;el('pd-queue').append(o)}if([...el('pd-queue').options].some(o=>o.value===current))el('pd-queue').value=current;}
+
+el('role-search').oninput=()=>{roleOptions();clearTimeout(roleTimer);roleTimer=setTimeout(refreshRoleProgress,300)};
+
+el('pd-queue').onchange=refreshRoleProgress;el('release').onchange=refreshRoleProgress;
+
+api('roles').then(q=>{liveRoles=q.roles;jevConfigured=q.configured;roleOptions();let pd=new URLSearchParams(location.search).get('pd');try{pd=pd||sessionStorage.getItem('jev-last-pd')}catch{}if(pd&&liveRoles.some(r=>String(r.id)===pd))el('pd-queue').value=pd;el('generate').disabled=!q.configured;el('jev-progress').textContent=q.configured?'Choose a role to generate suggestions or reopen its saved review.':'Jev access is not configured.';refreshRoleProgress()}).catch(e=>el('jev-progress').textContent=e.message);
+
+el('generate').onclick=async()=>{
+
+ if(generating||pending||creationPending)return;
+ if(labelDrafts.size){tell('Save your alternative labels first. Click Find unsaved labels / notes to locate them. Your selections remain in this tab.');return;}if(matchingDrafts.size){tell('Save or reload matching notes before switching reviews.');return;}
+
+ if(dirty&&!confirm('Discard unsaved changes and open another review?'))return;
+
+ const pd=el('pd-queue').value,version=el('release').value;
+
+ if(!pd||!version){tell('Choose a role and a loaded activity catalogue.');return;}
+
+ rememberRole();progressSeq++;generating=true;lock(true);el('generate').textContent='Working…';el('jev-progress').textContent='Checking saved progress…';tell('Checking saved progress…');el('workspace').hidden=true;
+
+ try{
+
+  const existing=await api('pd/'+encodeURIComponent(pd)+'/progress?version='+encodeURIComponent(version));
+
+  if(existing.state==='copied'){await openCopy(existing.source_id,version);return;}
+
+  let job=existing.state==='ready'&&existing.job_id?existing:await api('pd/'+encodeURIComponent(pd)+'/start',{version});
+
+  if(job.state!=='ready'){
+
+   if(job.counts.failed)throw Error('Some requests failed. Saved results are retained; contact the administrator before retrying paid requests.');
+
+   let stopped=false,completed=job.counts.complete;
+
+   async function worker(){
+
+    try{
+
+     while(!stopped){
+
+      const progress=await api('jev/'+job.job_id+'/step',{});
+
+      completed=Math.max(completed,progress.counts.complete);
+
+      el('jev-progress').textContent='Scoring activities: '+completed+' / '+progress.total+' batches saved to cloud…';
+
+      if(progress.counts.failed)throw Error('Some requests failed. Saved results are retained; contact the administrator before retrying paid requests.');
+
+      if(!progress.counts.pending)return;
+
+     }
+
+    }catch(e){stopped=true;throw e;}
+
+   }
+
+   // Independent lanes: one slow provider response must not stall all new work.
+
+   const workers=await Promise.allSettled(Array.from({length:Math.min(6,job.counts.pending)},worker));
+
+   const failure=workers.find(r=>r.status==='rejected');if(failure)throw failure.reason;
+
+   job=await api('jev/'+job.job_id);
+
+   if(job.state!=='ready')throw Error('Requests are still running or their outcome is uncertain. Reopen this role to check progress. Uncertain requests will not be repeated.');
+
+  }
+
+  el('jev-progress').textContent='All activities scored and saved. Estimated token cost: US$'+job.estimated_cost_usd.toFixed(4)+'.';
+
+  if(![...el('queue').options].some(o=>o.value===job.source_id)){const o=node('option',el('pd-queue').selectedOptions[0].textContent);o.value=job.source_id;el('queue').append(o)}
+
+  el('queue').value=job.source_id;el('scoring-job').value='jev:'+job.job_id;
+
+  dirty=false;await el('open').onclick();
+
+ }catch(e){tell(e.message);el('jev-progress').textContent='Progress is saved. '+e.message;}
+
+ finally{generating=false;lock(false);el('generate').textContent='Check / open suggestions';refreshRoleProgress()}
+
+};
+
+let copySources=[];
+
+function copyOptions(){const q=el('copy-search').value.toLowerCase();el('copy-source').replaceChildren();for(const r of copySources.filter(r=>String(r.pd_id)!==el('pd-queue').value&&(r.pd_number+' '+r.title).toLowerCase().includes(q))){const o=node('option',r.pd_number+' · '+r.title+' · '+r.selected+' selected · '+r.state+' · revision '+r.revision);o.value=r.source_id;el('copy-source').append(o)}el('copy-review').disabled=busy||!el('copy-source').value;}
+
+el('copy-search').oninput=copyOptions;
+
+el('load-copy').onclick=async()=>{try{copySources=await api('copy-options?version='+encodeURIComponent(el('release').value));copyOptions();if(!copySources.length)tell('Save a review first to make it available for copying.')}catch(e){tell(e.message)}};
+
+async function openCopy(source,version){if(![...el('queue').options].some(o=>o.value===source)){const o=node('option',el('pd-queue').selectedOptions[0].textContent);o.value=source;el('queue').append(o)}el('queue').value=source;el('release').value=version;el('scoring-job').value='';dirty=false;await el('open').onclick();}
+
+el('copy-review').onclick=async()=>{
+
+ if(busy||generating||pending||creationPending)return;
+ if(labelDrafts.size){tell('Save your alternative labels first. Click Find unsaved labels / notes to locate them. Your selections remain in this tab.');return;}if(matchingDrafts.size){tell('Save or reload matching notes before switching reviews.');return;}
+
+ if(dirty&&!confirm('Discard unsaved changes and open the copied review?'))return;
+
+ const source=copySources.find(r=>r.source_id===el('copy-source').value),pd=el('pd-queue').value,version=el('release').value;
+
+ if(!source||!pd)return;
+
+ lock(true);tell('Saving a separate copied draft to cloud…');
+
+ try{const copied=await api('pd/'+encodeURIComponent(pd)+'/copy',{version,source_id:source.source_id,revision:source.revision});rememberRole();await openCopy(copied.review.source_id,version);tell('Copied draft saved to cloud. Review the selections, then click Complete review.');}
+
+ catch(e){tell(e.message)}finally{lock(false);refreshRoleProgress()}
+
+};
+
+api('queue').then(q=>{for(const r of q.releases){let o=node('option',r.version);o.value=r.version;el('release').append(o)}for(const s of q.sources){let o=node('option',s.title+' · '+s.source_id.slice(0,8));o.value=s.source_id;el('queue').append(o)}el('attribution').textContent=q.releases.map(r=>r.attribution).join(' | ');el('open').disabled=!(q.sources.length&&q.releases.length);el('prepare-job').disabled=el('open').disabled;el('queue-guidance').textContent=el('open').disabled?'The pilot data is being prepared. There is nothing you need to enter yet.':'Earlier snapshots remain available here. Use Generate / open suggestions above for Jev scoring against the current PD.';tell(q.sources.length?'Cloud connected. '+q.sources.length+' pilot roles available.':'Cloud connected. Waiting for the pilot catalogue and roles.');refreshRoleProgress()} ).catch(e=>tell(e.message));
+
+</script></html>
+

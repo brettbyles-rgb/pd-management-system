@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Accountability matching · Prototype</title>
+<style>
+:root{font-family:Segoe UI,Arial,sans-serif;color:#172b43;background:#f2f5f9;font-size:16px}*{box-sizing:border-box}body{margin:0}header{background:#102b46;color:white;padding:24px 5vw}header p{color:#cbdbea;margin:7px 0 0}h1{font-size:1.65rem;margin:0}h2{font-size:1.2rem;margin:0 0 16px}h3{font-size:1rem}main{max-width:1400px;margin:auto;padding:25px;display:grid;grid-template-columns:360px 1fr;gap:22px}section,.panel{background:white;border:1px solid #d5dfe9;border-radius:10px;padding:22px;margin-bottom:18px}label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}input,select,button{font:inherit}input,select{width:100%;padding:10px;border:1px solid #a4b4c5;border-radius:6px;background:white;color:#172b43}button{background:#185ea7;color:white;border:0;border-radius:6px;padding:10px 14px;cursor:pointer;margin:5px 5px 5px 0}button.secondary{background:#e8eff7;color:#164b80}button:disabled{opacity:.45;cursor:default}button.small{padding:5px 9px;font-size:.875rem}small,.muted{font-size:.875rem;color:#52657b;line-height:1.5}p{line-height:1.5}.badge{display:inline-block;background:#e7f2ee;color:#17604c;padding:4px 8px;border-radius:5px;font-size:.85rem}.rank{border:1px solid #ccd7e3;border-radius:6px;padding:10px;margin:8px 0}.metrics{display:flex;gap:12px;flex-wrap:wrap}.metric{background:#f0f5fb;padding:12px 16px;border-radius:7px;min-width:115px}.metric strong{display:block;font-size:1.4rem}.notice{background:#fff5dc;border-left:4px solid #c78c13;padding:12px 16px;font-size:.9rem}#message{position:sticky;top:0;z-index:3;margin:0;background:#e2edf9;color:#173f66;padding:13px 5vw;min-height:44px}progress{width:100%;height:18px;margin:16px 0}.task{border:1px solid #d6e0ea;border-radius:7px;padding:14px;margin-top:12px}.taskhead{display:flex;justify-content:space-between;gap:16px}.score{white-space:nowrap;font-weight:700;color:#175b4d}.task input[type=checkbox]{width:auto;margin-right:8px}summary{cursor:pointer;color:#315a83}.toolbar{display:flex;align-items:end;gap:12px;flex-wrap:wrap}.toolbar>div{flex:1;min-width:130px}.empty{padding:40px 10px;text-align:center;color:#52657b}.error{color:#a32c2c}.candidate{padding:10px 0;border-bottom:1px solid #e0e7ef}.candidate button{float:right}.occupation-title{max-width:76%;display:inline-block}#evidence{max-height:270px;overflow:auto}.statusline{margin:8px 0}a{color:#185ea7}.wide{grid-column:1/-1}details{margin-top:12px}@media(max-width:850px){main{grid-template-columns:1fr;padding:14px}header{padding:20px}section{padding:16px}}
+
+/* Full-width comparison area; setup controls remain above the review. */
+#results-panel{padding:26px;min-width:0;scroll-margin-top:70px}#results-panel>.toolbar{align-items:center}
+#results-panel>.toolbar>div{max-width:340px;margin-right:auto}
+.review-intro{max-width:850px;color:#415772;line-height:1.6}
+.choice-summary{background:#edf3fa;border-radius:6px;padding:12px 16px;color:#27496c;font-size:.9rem}
+.accountability-group{border:0;border-radius:0;padding:24px 0 4px;margin:0;background:transparent}
+.accountability-heading{display:flex;gap:24px;align-items:flex-start;border-top:1px solid #ccd8e5;padding-top:22px;margin-bottom:16px}
+.accountability-heading h3{margin:0;font-size:1.08rem;line-height:1.6;max-width:1020px}
+.match-count{white-space:nowrap;color:#52657b;font-size:.875rem;padding-top:5px;margin-left:auto}
+.comparison-row{border:1px solid #bdcddd;border-radius:9px;margin:14px 0 20px;overflow:hidden;background:white}
+.comparison-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.comparison-side{padding:20px 24px;min-width:0}.task-side{border-right:1px solid #ccd8e5}
+.dwa-side{background:#f7f9fc}.option-heading{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.eyebrow{font-size:.875rem;font-weight:700;letter-spacing:.04em;color:#425e7a}
+.option-wording{font-size:1.06rem;line-height:1.6;margin:0 0 10px;font-weight:600;overflow-wrap:anywhere}
+.catalogue-status{font-size:.875rem;color:#52657b;margin:0 0 14px}
+.unscored{font-size:.875rem;color:#52657b;white-space:nowrap}
+.choice-control{display:flex;align-items:center;gap:9px;width:fit-content;cursor:pointer;margin:10px 0;font-size:.95rem;font-weight:600;line-height:1.5}
+.choice-control input{appearance:auto;width:18px;height:18px;margin:0;accent-color:#185ea7;flex-shrink:0}
+.choice-control:focus-within{outline:2px solid #185ea7;outline-offset:5px;border-radius:2px}
+.chosen{background:#edf6ff;box-shadow:inset 3px 0 #185ea7}.dwa-option.chosen{padding:12px;margin:-12px -12px 12px;border-radius:5px}
+.dwa-option+.dwa-option{border-top:1px solid #ccd8e5;margin-top:20px;padding-top:18px}
+.wording-details{font-size:.875rem;margin-top:16px}.wording-details summary{font-size:.875rem}.wording-details p{line-height:1.6}
+.comparison-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid #d6e0ea;padding:8px 24px;background:#fafcfe}
+.selection-status{font-size:.875rem;color:#52657b;text-align:right}
+@media(max-width:700px){#results-panel{padding:16px}.comparison-grid{grid-template-columns:1fr}.task-side{border-right:0;border-bottom:1px solid #ccd8e5}.comparison-side{padding:18px}.comparison-footer{padding:8px 18px}.accountability-heading{gap:12px}.option-heading{flex-wrap:wrap}.selection-status{max-width:60%}}
+
+
+main{max-width:1760px;grid-template-columns:minmax(0,1fr)}
+.setup-panel{border:1px solid #d5dfe9;background:white;border-radius:9px;margin:0;padding:16px 20px}
+.setup-panel>summary{font-size:1rem;font-weight:600;color:#244969}
+.setup-grid{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:22px;padding-top:20px;align-items:start}
+.setup-grid section{margin-bottom:14px}.setup-grid>section{border:0}
+.review-layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:26px;align-items:start}
+.selection-sidebar{position:sticky;top:68px;max-height:calc(100vh - 90px);overflow:auto;padding:18px;border:1px solid #d0dce7;border-radius:9px;background:#f8fbfe;scrollbar-gutter:stable}
+.selection-sidebar details{margin:0}.selection-sidebar>details>summary{font-size:1.2rem;font-weight:700;color:#193e59;padding:4px 0 8px}
+.selection-group{border-top:1px solid #d5dfe9;margin-top:16px;padding-top:12px}.selection-group h3{font-size:.95rem;line-height:1.5;margin:0 0 10px}
+.selected-item{background:#e7f3e9;border-radius:5px;margin:7px 0;padding:10px 12px;overflow-wrap:anywhere}.selected-wording{font-size:1rem;line-height:1.5;margin:0 26px 7px 0;font-weight:500}
+.selected-item details{margin-top:8px}.selected-item summary{font-size:.875rem}.selected-item details p{margin:10px 0 4px}
+.remove-selection{float:right;padding:2px 8px;margin:0 0 5px 6px;background:#f8fbfe;border:1px solid #aabed0;color:#234a6a;font-size:1.1rem}
+.alternate-label,.label-notes{color:#bc271c}.original-wording{font-size:.9rem;color:#586b7c;line-height:1.5;margin:0 0 12px;overflow-wrap:anywhere}
+.label-notes{font-size:.95rem;line-height:1.5;margin:8px 0 12px}.item-id{font-size:.875rem;color:#52657b;line-height:1.4;margin:8px 0;overflow-wrap:anywhere}
+#label-editor{width:min(680px,calc(100vw - 32px));border:1px solid #c5d3e0;border-radius:12px;padding:26px;color:#172b43;box-shadow:0 14px 70px #132b4666}
+#label-editor::backdrop{background:#102b4670}textarea{font:inherit;width:100%;padding:10px;border:1px solid #a4b4c5;border-radius:6px;resize:vertical}.editor-actions{margin-top:18px}
+.comparison-side{padding:18px}.comparison-row{scroll-margin-top:80px}.comparison-row:focus{outline:2px solid #185ea7;outline-offset:3px}
+@media(max-width:1150px){.review-layout{grid-template-columns:minmax(0,1fr)}.selection-sidebar{position:static;max-height:none;grid-row:1}.selection-sidebar>details[open]{max-height:420px;overflow:auto}.comparison-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:700px){.setup-grid{grid-template-columns:1fr}.comparison-grid{grid-template-columns:1fr}.setup-panel{padding:14px}.selection-sidebar{padding:14px}}
+
+
+[hidden]{display:none!important}
+#manual-picker,#manual-assignment{border:1px solid #c5d3e0;border-radius:12px;padding:24px;color:#172b43;max-height:90vh;overflow:auto;box-shadow:0 14px 70px #132b4666}
+#manual-picker{width:min(1000px,calc(100vw - 32px))}#manual-assignment{width:min(750px,calc(100vw - 32px))}
+#manual-picker::backdrop,#manual-assignment::backdrop{background:#102b4670}
+.picker-heading{display:flex;align-items:center;justify-content:space-between;gap:16px}.picker-heading h2{margin:0}
+.picker-tabs{display:flex;border-bottom:1px solid #ccd8e5;padding:8px 0 14px;gap:8px}.picker-tabs button[aria-pressed=true]{background:#185ea7;color:white}
+.manual-item{border-bottom:1px solid #d7e1ec;padding:16px 0}.manual-item:last-child{border-bottom:0}
+.reference-pickers{display:grid;grid-template-columns:1fr 1fr;gap:16px}.reference-evidence{background:#f0f5fb;padding:12px;border-radius:6px}
+.manual-link{display:flex;align-items:flex-start;gap:10px;line-height:1.5;font-weight:400;padding:10px 0;border-bottom:1px solid #e4eaf2}
+.manual-link input{width:18px;height:18px;flex-shrink:0;margin-top:3px}.manual-savebar{position:sticky;bottom:-24px;background:white;padding:12px 0;margin-top:12px;border-top:1px solid #ccd8e5}
+.manual-selected{background:#f7fafe;margin:16px 0;padding:18px;border:1px solid #d1dfec}
+@media(max-width:700px){.reference-pickers{grid-template-columns:1fr}#manual-picker,#manual-assignment{padding:16px}}
+
+
+:root{--message-height:48px}
+.accountability-heading{position:sticky;top:var(--message-height);z-index:2;background:#fff;padding:14px 12px;margin:0 -12px 16px;border-bottom:1px solid #d4dfea;box-shadow:0 4px 7px #17334d0c;max-height:35vh;overflow:auto}
+.accountability-heading h3{line-height:1.5}.selection-sidebar{top:calc(var(--message-height) + 12px);max-height:calc(100vh - var(--message-height) - 30px)}
+@media(max-width:1150px){.selection-sidebar{position:static;max-height:none}}
+
+.accountability-title{flex:1;min-width:0}.highlight-controls{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.highlight-controls button{font-size:.78rem;padding:5px 9px}.accountability-title mark{background:#ffff00;color:#000;box-decoration-break:clone;-webkit-box-decoration-break:clone}.task-side.already-selected,.dwa-option.already-selected{background:#f0f2f4;box-shadow:inset 3px 0 #9aa4af;color:#596470}.dwa-option.already-selected{padding:12px;border-radius:5px}.already-selected .alternate-label{color:#596470}.duplicate-notice{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.85rem;font-weight:600;border-bottom:1px solid #c7ced6;padding-bottom:10px;margin-bottom:12px}.duplicate-notice button{font-size:.78rem;padding:5px 9px}
+
+/* Mapping density follows the existing review screen; setup retains its layout. */
+#results-panel{padding:clamp(10px,1.2vw,18px)}
+.review-layout{gap:14px}
+.accountability-group{padding:8px 0 0}
+.accountability-heading{padding:7px 8px;margin:0 0 5px;gap:10px}
+.accountability-heading h3{font-size:1rem;line-height:1.35}
+.comparison-row{margin:4px 0;border-radius:4px}
+.comparison-side{padding:6px 10px}
+.option-heading{margin:0 0 3px}
+.option-wording{font-size:1rem;line-height:1.35;margin:0 0 2px}
+.original-wording,.label-notes{line-height:1.35;margin:2px 0}
+.item-id,.catalogue-status{display:inline;font-size:.82rem;line-height:1.35;margin:0}
+.catalogue-status::before{content:' · '}
+.choice-control{display:inline-flex;margin:2px 8px 2px 0;min-height:26px}
+.item-id~.choice-control::before{content:none}
+.catalogue-status::after{content:'';display:block}
+.comparison-side button.small{padding:3px 7px;margin:2px 0;min-height:25px}
+.wording-details{margin:1px 0}
+.dwa-option+.dwa-option{margin-top:5px;padding-top:5px}
+.dwa-option.chosen{margin:0;padding:3px 6px}
+.selection-sidebar{padding:10px}
+.selection-group{margin-top:7px;padding-top:5px}
+.selection-group h3,.selected-wording{line-height:1.35;margin-bottom:3px}
+.selected-item{padding:5px 8px;margin:3px 0}
+.selected-item details{margin-top:2px}
+</style></head><body>
+<header><h1>Accountability matching</h1><p>Occupation-led task discovery · Cost and quality trial</p></header>
+<div id="message" role="status" aria-live="polite">Loading your PD and catalogue snapshot…</div>
+<main><aside>
+<section><h2>1. Choose a position</h2><label for="filter">Find a PD</label><input id="filter" placeholder="Role title or PD number"><label for="pd">Position description</label><select id="pd"></select><div id="evidence"></div><small id="snapshot"></small></section>
+<section><h2>2. Rank occupations</h2><p class="muted">Confirm up to three. The primary occupation determines task source precedence and numbering.</p><label for="occupation-query">Refine occupation search</label><input id="occupation-query" placeholder="e.g. database administrator"><button id="find" class="secondary">Find candidates</button><button id="jev">Prepare Jev ranking</button><p id="jev-feedback" role="status" class="muted">Prepare a ranking request, then choose Start paid run. Preparing alone makes no API call.</p><p class="muted">Jev ranks 30 retrieved occupations. Maximum allowance US$0.01. You can also add any occupation below.</p><div id="ranked"></div><label for="all-occ">All O*NET occupations</label><select id="all-occ"></select><button id="add-occ" class="secondary">Add occupation</button><details><summary>Occupation candidates</summary><div id="candidates"></div></details></section>
+<section><h2>API access</h2><p id="key-status" class="muted"></p><button id="check-openai" class="secondary">Check OpenAI access (no scoring)</button><p id="access-status" role="status"></p><details><summary>Provide or replace API keys</summary><label for="openai-key">OpenAI API key</label><input id="openai-key" type="password" autocomplete="off"><label for="jev-key">Jev API key</label><input id="jev-key" type="password" autocomplete="off"><button id="keys">Use keys for this session</button><p class="muted">Held in server memory only. Re-enter after a server restart or deployment. Never saved in trial results.</p></details></section>
+</aside><div>
+<section><h2>3. Preview and run</h2><div class="notice">Trial mode: your catalogue and assignments are read-only. Choose tasks or broader activities and edit proposed task wording here; these choices stay in this browser.</div><div class="toolbar"><div><label for="model">Scoring model</label><select id="model"><option>gpt-6-luna</option><option>gpt-6.2-sol</option><option>gpt-6.2-astra</option></select></div><div><label for="budget">Run allowance (USD)</label><input id="budget" type="number" value="0.25" min="0.001" max="25" step="0.05"></div></div><button id="preview">Preview workload</button><div id="estimate"></div><button id="create" disabled>Create trial queue</button><small>Creating a queue makes no paid calls. Review it below before starting.</small></section>
+<section><div class="toolbar"><div><h2>Saved trial runs</h2><select id="history" aria-label="Saved trial runs"></select></div><button id="open" class="secondary">Open run</button></div><p id="open-feedback" class="muted" role="status" aria-live="polite"></p><div id="run-empty" class="empty">Choose a PD and occupations, then preview your first trial.</div><div id="run-panel" hidden><p id="run-name"></p><div id="metrics" class="metrics"></div><progress id="progress" max="1" value="0"></progress><div id="run-status"></div><p id="execution-alert" class="notice" role="alert" hidden></p><button id="start">Start paid run</button><button id="pause" class="secondary">Pause</button><button id="raise" class="secondary">Apply allowance above</button><button id="export" class="secondary">Download results</button><p class="muted">Five independent calls at a time. Each scoring call contains exactly one accountability and one task. No automatic retries. Uncertain charges retain their reserved allowance. Each session stops after ten minutes; completed work is retained.</p><details><summary>Failures and incomplete requests</summary><div id="errors"></div></details></div></section>
+<section id="results-panel" class="wide" hidden><div class="toolbar"><div><h2>4. Review task matches</h2><label for="threshold">Minimum score displayed</label><select id="threshold"><option value="4">4 · Strong</option><option value="5">5 · Direct</option><option value="3">3 · Partial</option><option value="2">2 · Weak</option><option value="1">1 · No support (show all assessed)</option><option value="0">0 · Include unable to assess</option></select></div><button id="manual-open" class="secondary">Add work item / reference roles</button><button id="labels" class="secondary">Prepare alternate labels</button><button id="compare" class="secondary">Prepare Astra sample</button></div><p class="muted">Labels use existing catalogue wording first. New suggestions are one request per task and have a separate US$0.10 allowance. The Astra sample selects up to 12 scored pairs spread across score levels, with its own US$0.50 allowance. Both require Start paid run after preparation.</p><p class="review-intro">Choose the specific task or a linked broader activity for each matching row. Click a selected option again to leave the row blank. DWA options come from O*NET relationships; they are not scored and incur no additional API cost.</p><p id="purpose-note" class="muted"></p><p id="choice-summary" class="choice-summary" aria-live="polite"></p><div class="review-layout"><div id="results"></div><aside class="selection-sidebar"><details id="selection-panel" open><summary id="selected-count">Selected 0</summary><p class="muted">Grouped by linked DWA. Each selected item appears once, including choices hidden by the score filter.</p><div id="selected-list"></div></details></aside></div></section>
+</div></main>
+<dialog id="manual-picker" aria-labelledby="manual-title"><div class="picker-heading"><h2 id="manual-title">Add work items to this trial</h2><button id="manual-close" class="secondary">Done</button></div><p class="muted">Search the shared catalogue or full O*NET list, or choose items from completed reference roles. No paid scoring or database changes.</p><div class="picker-tabs"><button id="manual-search-tab" class="secondary" aria-pressed="true">Search work items</button><button id="manual-reference-tab" class="secondary" aria-pressed="false">Reference roles</button></div><div id="manual-search-pane"><label for="manual-query">Label, original wording or code</label><input id="manual-query" placeholder="Search the catalogue"><button id="manual-search" class="secondary">Search catalogue</button><button id="manual-full" class="secondary">Search full O*NET list</button><button id="manual-clear" class="secondary">Clear search</button><p id="manual-status" role="status"></p><div id="manual-results"></div><button id="manual-more" class="secondary" hidden>Show more</button></div><div id="manual-reference-pane" hidden><label for="reference-filter">Find completed reference roles</label><input id="reference-filter" placeholder="PD number or title"><div class="reference-pickers"><div><label for="reference-one">First reference</label><select id="reference-one"></select></div><div><label for="reference-two">Second reference (optional)</label><select id="reference-two"></select></div></div><button id="reference-show" class="secondary">Show selected work items</button><p id="reference-snapshot" class="muted"></p><p id="reference-status" role="status"></p><div id="reference-results"></div></div></dialog>
+<dialog id="manual-assignment" aria-labelledby="manual-item-title"><h2 id="manual-item-title">Assign to trial</h2><p class="muted">Manual choice · not scored. Existing scored links remain unchanged. Leave the boxes unticked to keep this as a role-level selection.</p><p id="manual-original" class="original-wording"></p><label for="manual-label">Alternate label</label><textarea id="manual-label" rows="2" maxlength="500"></textarea><label for="manual-notes">Notes</label><textarea id="manual-notes" rows="2" maxlength="4000"></textarea><h3>Link to this role’s accountabilities</h3><div id="manual-links"></div><div class="manual-savebar"><button id="manual-save">Save to trial</button><button id="manual-cancel" class="secondary">Cancel</button></div></dialog>
+<dialog id="label-editor" aria-labelledby="editor-title"><h2 id="editor-title">Edit label / notes</h2><p class="muted">Trial edit only. The shared catalogue is unchanged.</p><label>Original wording</label><p id="edit-original" class="original-wording"></p><label for="edit-label">Alternate label</label><textarea id="edit-label" rows="3" maxlength="500"></textarea><label for="edit-notes">Notes</label><textarea id="edit-notes" rows="3" maxlength="4000"></textarea><div class="editor-actions"><button id="save-label">Save trial edit</button><button id="cancel-label" class="secondary">Cancel</button></div></dialog>
+<script src="/manual.js"></script>
+<script src="/review.js"></script>
+<script>
+const $=id=>document.getElementById(id), token='__TOKEN__';let options,role,ranked=[],run=null,assessment=null,cat=[],labelMap={},previewSignature='',queueRequestId=null,polling=false,dwaRunId=null,roleGeneration=0;
+const money=n=>'US$'+Number(n||0).toFixed(4), say=t=>$('message').textContent=t;
+async function api(path,body){const r=await fetch('/api/'+path,{method:body===undefined?'GET':'POST',headers:body===undefined?{}:{'Content-Type':'application/json','X-Prototype-Token':token},body:body===undefined?undefined:JSON.stringify(body)});if(!r.ok)throw Error(await r.text());return r.json()}
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
+function button(text,fn,cls='secondary small'){const b=el('button',text,cls);b.onclick=()=>guard(fn);return b}
+async function guard(fn){try{await fn()}catch(e){say(e.message)}}
+function request(){return {pd_id:Number($('pd').value),occupations:ranked.map(o=>o.id),model:$('model').value,budget:Number($('budget').value)}}
+function invalidate(){previewSignature='';$('create').disabled=true;$('estimate').replaceChildren()}
+function roleOptions(){const q=$('filter').value.toLowerCase(),old=$('pd').value;$('pd').replaceChildren();for(const r of options.roles.filter(r=>(r.title+' '+r.number).toLowerCase().includes(q))){let o=el('option',r.number+' · '+r.title);o.value=r.id;$('pd').append(o)}if([...$('pd').options].some(o=>o.value===old))$('pd').value=old;else guard(loadRole)}
+async function loadRole(){if(!$('pd').value)return;const selected=$('pd').value,generation=++roleGeneration;const loaded=await api('roles/'+selected);if(generation!==roleGeneration||selected!==$('pd').value)return;role=loaded;ranked=[];renderRanks();invalidate();$('evidence').replaceChildren();$('evidence').append(el('p',role.purpose,'muted'));const ol=el('ol');for(const a of role.accountabilities.filter(a=>a.id!=='PURPOSE'))ol.append(el('li',a.text));$('evidence').append(el('p',role.accountabilities.filter(a=>a.id!=='PURPOSE').length+' accountabilities'+(role.accountabilities.some(a=>a.id==='PURPOSE')?' + primary purpose':'')+' to assess · '+role.excluded_accountabilities.length+' boilerplate excluded','muted'),ol);if(role.excluded_accountabilities.length){const details=el('details');details.append(el('summary','Excluded boilerplate ('+role.excluded_accountabilities.length+')'));for(const a of role.excluded_accountabilities)details.append(el('p',a.text,'muted'));$('evidence').append(details)}$('candidates').replaceChildren()}
+function renderRanks(){$('ranked').replaceChildren();ranked.forEach((o,i)=>{const d=el('div',undefined,'rank');d.append(el('strong',(i===0?'Primary':i===1?'Secondary':'Third')+' · '+o.title));d.append(el('div',o.count+' source tasks','muted'));if(i)d.append(button('Move up',()=>{[ranked[i-1],ranked[i]]=[ranked[i],ranked[i-1]];renderRanks();invalidate()}));d.append(button('Remove',()=>{ranked.splice(i,1);renderRanks();invalidate()}));$('ranked').append(d)})}
+function add(o){if(ranked.length>=3)throw Error('Choose no more than three occupations.');if(ranked.some(x=>x.id===o.id))return;ranked.push(o);renderRanks();invalidate()}
+function candidates(items,scores={}){$('candidates').replaceChildren();items=[...items].sort((a,b)=>(scores[b.id]||0)-(scores[a.id]||0));for(const o of items){const d=el('div',undefined,'candidate');d.append(button('Add',()=>add(o)),el('span',o.title+(scores[o.id]?' · '+scores[o.id]+'/5':''),'occupation-title'));$('candidates').append(d)}$('candidates').parentElement.open=true}
+async function history(){let list=await api('runs');$('history').replaceChildren();for(const r of list){const o=el('option',new Date(r.created*1000).toLocaleString()+' · '+r.kind+' · '+r.state);o.value=r.id;$('history').append(o)}if(run)$('history').value=run.id}
+async function adopt(s){run=s;$('run-empty').hidden=true;$('run-panel').hidden=false;const c=s.counts;$('run-name').textContent=s.kind+' · '+(s.payload.role?.title||'Parent trial '+s.payload.parent)+' · '+s.id.slice(0,8);$('metrics').replaceChildren();for(const [v,l] of [[c.complete+'/'+s.jobs.length,'Completed'],[c.uncertain?'Unknown':money(s.cost),c.uncertain?'Unconfirmed API cost':'Token-priced usage'],[money(s.held),'Reserved / uncertain'],[money(s.budget),'Total allowance'],[Math.round(s.elapsed_seconds||0)+'s','Execution time']]){const d=el('div',undefined,'metric');d.append(el('strong',v),el('span',l,'muted'));$('metrics').append(d)}$('progress').max=s.jobs.length||1;$('progress').value=c.complete;$('run-status').textContent=s.state+' · '+c.pending+' pending · '+c.running+' running · '+(c.failed+c.uncertain)+' need attention · '+s.usage.input_tokens+' input / '+s.usage.output_tokens+' output tokens';$('execution-alert').hidden=!(c.failed||c.uncertain||s.payload.last_error);$('execution-alert').textContent=(c.failed||c.uncertain)?'No new requests will be dispatched after an error. '+(c.failed+c.uncertain)+' request(s) need attention. '+(s.jobs.find(j=>j.error)?.error||'')+(c.uncertain?' Actual charges could not be confirmed; zero recorded usage does not mean zero cost.':''):(s.payload.last_error||'');$('errors').replaceChildren();for(const j of s.jobs.filter(j=>j.error))$('errors').append(el('p',JSON.stringify(j.meta)+': '+j.error,'error'));if(s.state==='session limit reached')$('run-status').append(' · Ten-minute session ended. Resume pending requests to continue; completed scores will not be repeated.');if(s.state==='budget limit reached')$('run-status').append(' · The remaining allowance cannot cover the next request.');$('start').disabled=!c.pending||s.state==='running';$('pause').disabled=s.state!=='running';$('start').textContent=(s.cost||c.failed||c.uncertain)?'Resume pending requests only':'Start paid run';if(s.kind==='shortlist'){const j=s.jobs.find(j=>j.state==='complete');if(j)candidates(s.payload.candidates,j.result)}if(s.kind==='assessment'||s.kind==='comparison'){assessment=s;labelMap={};if(dwaRunId!==assessment.id){await loadDwaLinks(assessment.id);dwaRunId=assessment.id;}if(!document.activeElement?.closest('#results'))renderResults()}if(s.kind==='labels'){assessment=await api('runs/'+s.payload.parent);if(dwaRunId!==assessment.id){await loadDwaLinks(assessment.id);dwaRunId=assessment.id;}labelMap=Object.fromEntries(s.jobs.filter(j=>j.state==='complete').map(j=>[j.meta.task_id,j.result.label]));renderResults()}if(s.kind==='shortlist')$('results-panel').hidden=true;location.hash=s.id;}
+$('filter').oninput=roleOptions;$('pd').onchange=()=>guard(loadRole);$('model').onchange=invalidate;$('budget').oninput=invalidate;
+$('find').onclick=()=>guard(async()=>candidates(await api('candidates',{pd_id:Number($('pd').value),query:$('occupation-query').value})));
+$('add-occ').onclick=()=>guard(()=>add(options.occupations.find(o=>o.id===$('all-occ').value)));
+$('jev').onclick=async()=>{
+ $('jev').disabled=true;$('jev').textContent='Preparing…';$('jev-feedback').textContent='Preparing the occupation ranking request…';
+ try{
+  await adopt(await api('shortlist',{pd_id:Number($('pd').value),query:$('occupation-query').value,budget:.01}));
+  await history();
+  const message='Ranking request ready. Click Start paid run below to send it to Jev (allowance US$0.01).';
+  $('jev-feedback').textContent=message;$('open-feedback').textContent=message;say(message);
+  $('start').focus({preventScroll:true});$('run-panel').scrollIntoView({behavior:'smooth',block:'center'});
+ }catch(e){$('jev-feedback').textContent='Could not prepare ranking: '+e.message;say('Could not prepare ranking: '+e.message)}
+ finally{$('jev').disabled=false;$('jev').textContent='Prepare Jev ranking'}
+};
+$('preview').onclick=()=>guard(async()=>{const p=request(),s=await api('preview',p);if(JSON.stringify(p)!==JSON.stringify(request()))return;$('estimate').replaceChildren(el('p',s.accountabilities+' matching rows, including primary purpose when available ('+s.excluded_accountabilities.length+' boilerplate excluded) × '+s.tasks+' unique tasks = '+s.calls+' independent API requests.'),el('p','Indicative cost '+money(s.estimated_usd)+' assuming 100 total output tokens per request. Actual reasoning usage varies. Each next call reserves up to '+money(s.max_next_call_allowance)+'.','muted'));previewSignature=JSON.stringify(p);queueRequestId=crypto.randomUUID();$('create').disabled=false});
+$('create').onclick=async()=>{
+ if($('create').disabled)return;
+ if(previewSignature!==JSON.stringify(request())){say('Preview the updated workload first.');return;}
+ const control=$('create');control.disabled=true;control.textContent='Creating queue…';say('Creating your comparison queue. No paid requests are being sent.');
+ try{const created=await api('create',{...request(),request_id:queueRequestId});await adopt(created);await history();say('Trial queue saved. Click Start paid run when ready.');$('run-panel').scrollIntoView({behavior:'smooth',block:'center'});}
+ catch(e){control.disabled=false;say('Could not confirm the queue: '+e.message+' You can retry this same request safely.');}
+ finally{control.textContent='Create trial queue';}
+};
+$('start').onclick=async()=>{
+ $('start').disabled=true;$('start').textContent='Checking access…';
+ try{await adopt(await api('runs/'+run.id+'/start',{}));say(run.state==='running'?'Running: one comparison is checked first, then up to five run concurrently.':('Run status: '+run.state+'.'))}
+ catch(e){$('execution-alert').hidden=false;$('execution-alert').textContent=e.message;say(e.message);$('start').disabled=false;$('start').textContent='Start / resume pending requests'}
+};
+$('check-openai').onclick=async()=>{
+ $('check-openai').disabled=true;$('access-status').textContent='Checking key and model access…';
+ try{const r=await api('check-openai',{model:$('model').value});$('access-status').textContent=r.message;say(r.message)}
+ catch(e){$('access-status').textContent=e.message;say(e.message)}
+ finally{$('check-openai').disabled=false}
+};
+$('pause').onclick=()=>guard(async()=>{await adopt(await api('runs/'+run.id+'/pause',{}));say('Pausing. Already dispatched requests will finish or time out.')});
+$('raise').onclick=()=>guard(async()=>{await adopt(await api('runs/'+run.id+'/budget',{budget:Number($('budget').value)}));say('Total allowance updated. Resume when ready.')});
+$('open').onclick=async()=>{
+ const id=$('history').value;
+ if(!id){$('open-feedback').textContent='Choose a saved run first.';return}
+ $('open').disabled=true;$('open').textContent='Opening…';$('open-feedback').textContent='Loading saved results…';
+ try{
+  await adopt(await api('runs/'+id));
+  const isShortlist=run.kind==='shortlist';
+  if(!isShortlist)renderResults();
+  const message='Opened '+(run.payload.role?.title||assessment?.payload.role?.title||'saved trial')+' · '+run.kind+' · '+run.state+'.';
+  $('open-feedback').textContent=message;say(message);
+  const target=isShortlist?$('candidates'):$('results-panel');
+  if(isShortlist)target.parentElement.open=true;
+  target.setAttribute('tabindex','-1');target.focus({preventScroll:true});target.scrollIntoView({behavior:'smooth',block:'start'});
+ }catch(e){$('open-feedback').textContent='Could not open run: '+e.message;say('Could not open run: '+e.message)}
+ finally{$('open').disabled=false;$('open').textContent='Open run'}
+};
+$('threshold').onchange=renderResults;
+$('labels').onclick=()=>guard(async()=>{await adopt(await api('runs/'+assessment.id+'/labels',{threshold:Math.max(1,Number($('threshold').value)),budget:.10}));await history();say('Alternate-label queue prepared. Existing labels are reused. Click Start paid run for new suggestions.')});
+$('compare').onclick=()=>guard(async()=>{await adopt(await api('runs/'+assessment.id+'/compare',{}));await history();say('Astra sample prepared. Click Start paid run to assess the same pairs independently.')});
+$('export').onclick=()=>{const blob=new Blob([JSON.stringify({run,trial_choices:assessment?drafts():{},accountability_choices:assessment?pairChoices():{},highlights:assessment?trialHighlights():[],resolved_selections:resolvedSelections(),manual_selections:assessment?manualDrafts():{}},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download='accountability-trial-'+run.id+'.json';a.click();URL.revokeObjectURL(url)};
+$('keys').onclick=async()=>{
+ const openai=$('openai-key').value.trim(),jev=$('jev-key').value.trim();
+ if(!openai&&!jev){$('access-status').textContent='Enter a key first.';return;}
+ $('keys').disabled=true;$('access-status').textContent='Submitting key…';
+ try{const result=await api('keys',{openai,jev});
+ if(openai&&!result.openai||jev&&!result.jev)throw Error('The server did not confirm the key.');
+ $('openai-key').value='';$('jev-key').value='';
+ $('key-status').textContent='OpenAI: '+(result.openai?'configured':'needed')+' · Jev: '+(result.jev?'configured':'needed');
+ $('access-status').textContent='Key received. Click Check OpenAI access to verify model access; no scoring is sent by that check.';
+ if($('execution-alert').textContent.includes('API key is not configured')){$('execution-alert').hidden=true;$('execution-alert').textContent='';}
+ say('Key received by the server.');
+ }catch(e){$('access-status').textContent=e.message;say(e.message);}
+ finally{$('keys').disabled=false;}
+};
+async function keyStatus(){const o=await api('key-status');$('key-status').textContent='OpenAI: '+(o.openai?'configured':'needed')+' · Jev: '+(o.jev?'configured':'needed')}
+setInterval(async()=>{if(!run||polling||run.state!=='running'&&!run.counts.running)return;polling=true;const owner=run.id;try{const updated=await api('runs/'+owner);if(run?.id===owner)await adopt(updated)}catch(e){say('Progress connection interrupted. Your saved run remains available.')}finally{polling=false}},4000);
+new ResizeObserver(entries=>document.documentElement.style.setProperty('--message-height',entries[0].target.getBoundingClientRect().height+'px')).observe($('message'));
+const main=document.querySelector('main'),setupAside=main.querySelector(':scope > aside'),runColumn=main.querySelector(':scope > div');
+const setup=el('details',undefined,'wide setup-panel');setup.id='setup-panel';setup.open=true;
+setup.append(el('summary','Position, occupation search & run setup'));
+const setupGrid=el('div',undefined,'setup-grid');setupGrid.append(setupAside,runColumn.firstElementChild);setup.append(setupGrid);
+main.prepend(setup);runColumn.classList.add('wide');main.append($('results-panel'));
+$('manual-open').onclick=()=>guard(()=>openManualPicker());
+$('manual-close').onclick=()=>$('manual-picker').close();
+$('manual-search-tab').onclick=()=>setManualTab('search');$('manual-reference-tab').onclick=()=>setManualTab('references');
+$('manual-search').onclick=()=>guard(()=>searchManual('catalogue'));$('manual-full').onclick=()=>guard(()=>searchManual('onet'));
+$('manual-more').onclick=()=>guard(()=>searchManual(manualSource,true));
+let manualTimer; $('manual-query').oninput=()=>{clearTimeout(manualTimer);manualGeneration++;manualTimer=setTimeout(()=>guard(()=>searchManual('catalogue')),250)};
+$('manual-clear').onclick=()=>{clearTimeout(manualTimer);manualGeneration++;$('manual-query').value='';$('manual-results').replaceChildren();$('manual-status').textContent='';$('manual-more').hidden=true;$('manual-query').focus()};
+$('reference-filter').oninput=referenceOptions;$('reference-show').onclick=()=>guard(showReferenceItems);
+$('manual-save').onclick=()=>guard(saveManualAssignment);$('manual-cancel').onclick=()=>$('manual-assignment').close();
+$('save-label').onclick=()=>guard(saveLabelEditor);$('cancel-label').onclick=()=>$('label-editor').close();
+guard(async()=>{options=await api('options');cat=await api('catalogue');roleOptions();await loadRole();for(const o of options.occupations){const op=el('option',o.id+' · '+o.title+' ('+o.count+')');op.value=o.id;$('all-occ').append(op)}$('snapshot').textContent='Read-only snapshot: '+new Date(options.as_of).toLocaleString();await keyStatus();await history();if(location.hash)await adopt(await api('runs/'+location.hash.slice(1)));say('Ready. Choose a PD, then confirm and rank its O*NET occupations.')});
+</script></body></html>

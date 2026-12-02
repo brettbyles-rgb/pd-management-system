@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prepare Mapping Assistant</title>
+<style>body{font:18px/1.5 system-ui,sans-serif;color:#102c43;background:#f3f6f9;margin:0}main{max-width:760px;margin:60px auto;padding:32px;background:white;border-radius:12px}a{color:#4b1482}button{font:inherit;background:#4b1482;color:white;border:0;border-radius:6px;padding:12px;cursor:pointer}button:disabled{opacity:.6}</style>
+<main><h1>Prepare Mapping Assistant</h1><p id="status" role="status">Checking this PD before preparing similarity evidence…</p><button id="retry" hidden>Retry preparation</button><p><a href="/pd-preparation?pd=__PD_ID__">Return to PD preparation</a> · <a href="/validation?pd=__PD_ID__">Open validation</a></p></main>
+<script>
+async function prepare(){
+  const status=document.querySelector('#status'),button=document.querySelector('#retry');
+  button.hidden=true;
+  try{
+    const recordResponse=await fetch('/api/validation/pds/__PD_ID__');
+    if(!recordResponse.ok)throw new Error('Unable to check validation. Please retry.');
+    const record=await recordResponse.json();
+    if(record.validation_status!=='Validated'){status.textContent='Validate this PD first, then return here to prepare similarity evidence.';return;}
+    status.textContent='Preparing similarity evidence. The first run may take a few minutes. This page will open Mapping Assistant when ready.';
+    const response=await fetch('/api/validation/pds/__PD_ID__/prepare-intelligence',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+    const result=await response.json();
+    if(!response.ok)throw new Error(result.error||'Preparation failed. Please retry.');
+    if(!result.summary?.pd_embeddings)throw new Error('No similarity evidence could be generated. Check that the validated PD contains role text.');
+    location.reload();
+  }catch(error){status.textContent=error.message;button.hidden=false;}
+}
+document.querySelector('#retry').onclick=prepare;
+prepare();
+</script></html>

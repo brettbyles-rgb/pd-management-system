@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en-AU"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Your development plan</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#102c43;font:16px/1.55 system-ui}header,main{max-width:1180px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid #dce3ed}a{color:#4b1482}h1{font-size:34px;line-height:1.2;margin:20px 0 12px}h2{font-size:21px;margin:30px 0 6px}h3{font-size:15px;margin:0 0 12px}p{margin:10px 0}button,select{font:inherit;border-radius:6px;padding:10px 16px;border:1px solid #b9c7d8}button{background:#4b1482;color:white;cursor:pointer}button.secondary{background:white;color:#102c43}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #087e94;outline-offset:3px}.muted,small{color:#586c80}.journey{display:flex;gap:8px;margin:22px 0;font-size:13px;flex-wrap:wrap}.journey span{padding:7px 12px;background:#e7ebf1;border-radius:20px}.journey [aria-current]{background:#4b1482;color:white}.eyebrow{font-size:13px;font-weight:650;color:#4b1482}.toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:24px 0}.toolbar button{font-size:14px}.activity{border:1px solid #cbd6e3;border-radius:9px;background:white;margin:12px 0;overflow:hidden}.activity summary{cursor:pointer;display:flex;align-items:center;gap:14px;padding:18px 20px;list-style:none}.activity summary::-webkit-details-marker{display:none}.activity summary:before{content:'›';font-size:25px;color:#4b1482;transition:transform .15s}.activity[open] summary:before{transform:rotate(90deg)}.summary-text{flex:1;min-width:0}.summary-text strong{display:block;font-size:16px}.summary-text small{display:block;margin-top:3px}.badge{font-size:12px;padding:5px 10px;border-radius:20px;background:#eef1f5;white-space:nowrap}.activity.keep{border-color:#559b7c}.keep .badge{background:#e2f3e9;color:#245b43}.remove .badge{background:#f4ece8;color:#7e4e37}.details-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:0;border-top:1px solid #dce3ed}.detail-column{padding:22px;min-width:0}.detail-column+ .detail-column{border-left:1px solid #e2e7ef}.detail-column h3{color:#4b1482;font-size:12px;text-transform:uppercase;letter-spacing:.08em}.detail-column p,.detail-column li{font-size:14px}.detail-column ul,.detail-column ol{padding-left:19px}.detail-column li{margin-bottom:10px}.review-actions{display:flex;align-items:center;gap:10px;padding:16px 22px;background:#f8f9fc;border-top:1px solid #e2e7ef;flex-wrap:wrap}.review-actions p{margin:0 auto 0 0;font-size:14px}.remove-reasons{border:0;border-top:1px solid #e2e7ef;margin:0;padding:18px 22px}.remove-reasons legend{font-size:14px;font-weight:600;padding-top:12px}.reason-list{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px}.reason-list label{font-size:14px;display:flex;gap:8px;align-items:flex-start}.reason-list input{accent-color:#4b1482;margin-top:5px;width:16px;height:16px;flex-shrink:0}.review-bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 22px;margin:0 0 24px;background:#fff;border:1px solid #cbd6e3;border-radius:9px;box-shadow:0 -4px 20px #102c4309}.review-bar p{margin:2px 0;font-size:13px}.review-bar strong{font-size:16px}#status{white-space:pre-wrap}#status:not(:empty){padding:14px 18px;background:#fff4df;border-radius:7px}#summary article{background:white;border:1px solid #cbd6e3;border-radius:9px;padding:24px;margin:18px 0}#summary article h2{margin-top:0}#setup fieldset{background:white;border:1px solid #cbd6e3;margin:15px 0;padding:16px}#setup label{display:block;margin:8px 0}#setup select{max-width:100%}.print-controls{display:flex;gap:12px;margin:24px 0}footer{font-size:12px;color:#586c80;margin:24px 0}.cap-meta{font-size:14px;color:#586c80;margin-bottom:14px}.save-error{color:#9c3028}input{accent-color:#4b1482}[hidden]{display:none!important}@media(max-width:760px){header,main{padding:18px}h1{font-size:28px}.details-grid{grid-template-columns:1fr}.detail-column+.detail-column{border-left:0;border-top:1px solid #e2e7ef}.activity summary{padding:15px;flex-wrap:wrap;gap:8px}.badge{margin-left:24px}.reason-list{grid-template-columns:1fr}.review-bar{flex-direction:column;align-items:stretch}.review-bar button{width:100%}.toolbar{align-items:flex-start}.print-controls{flex-wrap:wrap}}@media print{#resetSample,#sampleEntry,header,.journey,.toolbar,#setup,#results,#reviewBar,#status,.print-controls,footer{display:none!important}body{background:white}main{padding:0}#summary{display:block!important}#summary article{break-inside:avoid;border:0;padding:0}}
+
+/* Compact, persistent context; the content below remains one natural scroll surface. */
+:root{--header-height:140px}header{position:sticky;top:0;z-index:5;background:#f4f7fbf5;backdrop-filter:blur(12px);max-width:none;padding:12px max(24px,calc((100vw - 1132px)/2));display:block;box-shadow:0 1px 0 #dce3ed}.brand-row{display:flex;justify-content:space-between;gap:16px;font-size:13px}.journey{margin:8px 0 6px;font-size:11px;gap:6px}.journey span{padding:3px 9px}h1{font-size:25px;margin:4px 0}#role{font-size:14px;margin:2px 0;color:#586c80}main{padding-top:10px}#intro{font-size:14px;margin:0 0 6px}.eyebrow{display:none}#sampleBanner{font-size:12px;margin:4px 0;color:#586c80}#resetSample{padding:3px 9px;font-size:12px;margin-left:6px}#status:empty{display:none}.toolbar{margin:8px 0;gap:8px}.toolbar button{padding:5px 10px;font-size:13px}.review-bar{top:var(--header-height);padding:9px 14px;margin:0 0 12px;gap:10px;border-radius:7px}.review-bar strong{font-size:14px}.review-bar p{font-size:12px}#saveStatus{min-height:0}#saveStatus:empty{display:none}#saveStatus:not(:empty){position:absolute;right:180px;bottom:10px;font-size:11px}.review-bar>div{padding-right:90px}#finish{padding:8px 12px;font-size:13px}h2{font-size:18px;margin:16px 0 8px}.cap-meta{display:none}.activity{margin:8px 0;overflow-anchor:none}.activity summary{padding:12px 16px;gap:12px}.summary-text strong{font-size:14px}.summary-text small{font-size:11px}.header-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}.header-actions button{font-size:12px;padding:7px 10px;transition:background .18s,border-color .18s}.header-actions [aria-pressed=true]{background:#e2f3e9;color:#245b43;border-color:#559b7c}.header-actions [data-decision=remove][aria-pressed=true]{background:#f4ece8;color:#7e4e37;border-color:#be9c89}.header-actions [data-decision=pending]{padding:7px 4px;border:0;background:transparent;color:#586c80}.detail-column{padding:16px}.detail-column li{margin-bottom:7px}.remove-reasons{background:#fff8ef;padding:12px 18px 16px;border-bottom:1px solid #eaded0}.remove-reasons legend{float:left;width:100%;padding:0;margin-bottom:10px}.reason-list{clear:both}.activity-body{display:flow-root}html{overflow-anchor:none}.activity{transition:border-color .2s}.activity summary:before{flex-shrink:0}.activity:focus-within{border-color:#8b6aae}
+@media(max-width:760px){header{padding:10px 16px}.brand-row strong{display:none}main{padding:10px 16px}h1{font-size:21px}.journey{font-size:10px}#role{font-size:12px}.review-bar{flex-direction:row;align-items:center}.review-bar>div{padding-right:0}.review-bar button{width:auto;white-space:nowrap}#saveStatus:not(:empty){position:static;font-size:11px}.activity summary{gap:8px;padding:12px}.header-actions{width:100%;padding-left:20px}.summary-text{flex-basis:85%}.reason-list{grid-template-columns:1fr}.detail-column{padding:14px}.review-bar strong{font-size:12px}#includedCount{font-size:10px}#sampleBanner{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*,*:before{transition:none!important;scroll-behavior:auto!important}}
+@media print{header{position:static}#sampleBanner{display:block}.header-actions{display:none}}
+body,dialog{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:#05284a;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.activity,.review-bar,dialog{border:1px solid #dbe3ee;border-radius:12px}.summary-text strong{font-size:15px;font-weight:500}.detail-column h3{color:#0f6e86}.activity.remove{background:#f3f5f8}.activity.remove .summary-text{color:#5d7085}.header-actions button,button.secondary{border-radius:20px;border-color:#dbe3ee}.detail-column p,.detail-column li,#intro{color:#5b6b7f}dialog{padding:22px;max-width:min(500px,92vw);max-height:85vh;box-shadow:0 8px 24px #05284a18}dialog::backdrop{background:#05284a55}dialog h2{margin:0}dialog .reason-list{grid-template-columns:1fr;margin:14px 0}dialog form>div:last-child{display:flex;justify-content:flex-end;gap:10px}
+.summary-text small[data-removed]::after{content:" · Removed from plan";font-weight:600}#pdrpText{display:block;width:100%;padding:14px;margin:8px 0 12px;border:1px solid #dbe3ee;border-radius:10px;font:inherit;color:inherit;background:white;resize:vertical}#copyStatus{font-size:14px}@media print{#pdrp{display:none}}#reviewBar{--tone:#b65720;--wash:#fff3e8;display:grid;grid-template-columns:minmax(165px,210px) 1fr auto;gap:0 22px;align-items:center;padding:13px 18px;background:linear-gradient(105deg,var(--wash),white 65%);box-shadow:0 3px 14px #05284a0c}
+#reviewBar[data-band="medium"]{--tone:#ecaa68;--wash:#fff7ee}
+#reviewBar[data-band="focused"]{--tone:#93cda7;--wash:#eff9f3}
+#reviewBar[data-band="empty"]{--tone:#9eafbf;--wash:#f4f7fb}
+#reviewBar .plan-meter{padding:0}
+#progress{display:flex;align-items:baseline;gap:8px;font-size:13px;font-weight:550}
+#progress strong{font-size:38px;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.six-steps{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:7px}
+.six-steps i{height:7px;border-radius:6px;background:#e4e9ee;overflow:hidden}
+.six-steps i:after{content:"";display:block;height:100%;background:var(--tone);transform:scaleX(0);transform-origin:left;transition:transform .38s ease-in-out,background-color .38s}
+.six-steps i.filled:after{transform:scaleX(1)}
+#reviewBar #includedCount{font-size:14px;color:#445c72;line-height:1.45;max-width:54ch}
+#reviewBar #saveStatus{position:static;grid-column:1/-1;font-size:11px}
+#reviewBar #saveStatus.quiet{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:680px){#reviewBar{grid-template-columns:1fr auto;gap:6px 14px;padding:9px 12px}#progress strong{font-size:28px}.six-steps{max-width:155px}#reviewBar #includedCount{grid-row:2;grid-column:1/-1;font-size:12px}#reviewBar #finish{grid-column:2;grid-row:1}}
+@media(prefers-reduced-motion:reduce){.six-steps i:after{transition:none}}
+.comparison-preview .summary-text small{font-size:13px;line-height:1.45;color:#5d7085}.comparison-preview .summary-text strong{font-weight:600}@media(max-width:680px){.comparison-preview #reviewBar{grid-template-columns:minmax(0,1fr) auto}.comparison-preview #finish{font-size:12px;padding:7px 9px}}
+</style>
+<header id="pageHeader"><div class="brand-row"><a href="/career-explorer?resume_shortlist=1">← Career explorer</a><strong>Career Pathways · Development</strong></div>
+<nav class="journey" aria-label="Plan progress"><span>1 · Select capabilities</span><span id="reviewStep" aria-current="step">2 · Review draft plan</span><span id="finishedStep">3 · Your plan</span></nav>
+<h1 id="heading">Your draft development plan</h1><p id="role"></p></header>
+<main><p id="intro">Review the activities and remove any you don’t want.</p>
+<section id="setup" hidden><div id="choices"></div><button id="add" class="secondary">Add a capability</button> <button id="generate">Create my draft plan</button></section>
+<p id="status" role="status" aria-live="polite"></p>
+<p id="sampleBanner" hidden><strong>Interactive sample</strong> · Example content only. Decisions stay in this tab. <button id="resetSample" class="secondary">Reset sample</button></p>
+<p id="sampleEntry"><a href="/development?demo=1">Try an interactive sample plan</a> while development suggestions are being prepared.</p>
+<div class="toolbar"><button id="editCapabilities" class="secondary">← Change capabilities</button><button id="collapseAll" class="secondary" hidden>Collapse all</button></div>
+<div id="reviewBar" class="review-bar" hidden>
+ <div class="plan-meter"><div id="progress" aria-live="polite" aria-atomic="true"><strong id="planNumber"></strong> <span id="planUnit"></span></div>
+ <div class="six-steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+ <p id="includedCount"></p><button id="finish" disabled>Finish my plan →</button><p id="saveStatus" role="status"></p>
+</div>
+<section id="results"></section>
+<section id="pdrp" hidden><h2>Copy into your PDRP</h2><label for="pdrpText">Development activities and evidence of success</label><textarea id="pdrpText" readonly rows="8"></textarea><button id="copyPdrp">Copy for my PDRP</button> <span id="copyStatus" role="status"></span></section><section id="summary" hidden></section><div id="printControls" class="print-controls" hidden><button id="editPlan" class="secondary">Review activities again</button><button id="print">Print / Save as PDF</button></div>
+<footer>Decisions are saved anonymously. Your plan is available in this browser tab; print or save a PDF to keep a copy. Keeping an activity records your preference, not proof that it develops the capability.</footer></main>
+<dialog id="removePrompt" aria-labelledby="promptTitle"><form method="dialog"><h2 id="promptTitle">Remove this activity?</h2><p id="promptActivity"></p><fieldset><legend>Reason for removal (optional)</legend><div class="reason-list" id="promptReasons"></div></fieldset><div><button value="cancel" class="secondary" autofocus>Cancel</button><button value="remove">Remove activity</button></div></form></dialog>
+<script>
+const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const query=new URLSearchParams(location.search),demo=query.get('demo')==='1',roleId=demo?'sample-student-admin':query.get('role_id'),draftKey=(demo?'development-sample:':'development-plan:')+roleId
+ + (demo && query.get('preview') === 'activity-review' ? ':activity-review' : '');
+let config,choices=[],plan=null,planId=null,busy=false,saving=false,finished=false;const runs=new Map(),openItems=new Set();let shortlist=null;
+try{const s=JSON.parse(sessionStorage.getItem('development-shortlist')||'null');if(s?.role_id===roleId)shortlist=s}catch(e){}
+async function api(path,body){if(demo)return sampleApi(path,body);const r=await fetch('/api/development/'+path,body?{method:'POST',headers:{'Content-Type':'application/json','X-Development-Request':'1'},body:JSON.stringify(body)}:{});const data=await r.json();if(!r.ok)throw Error(typeof data.detail==='string'?data.detail:data.error||'Unable to save. Please try again.');return data}
+// Sample mode uses the real UI but never calls assessment, generation or feedback APIs.
+const sampleSpecs=[
+ {capability:'Deliver Results',indicators:['Agree practical timeframes and standards for a work task.','Monitor progress and address issues affecting delivery.','Review completed work and identify improvements.'],activities:[
+  ['Improve the accuracy of an enrolment checklist','Trial a clearer enrolment checklist to reduce missing information and repeat follow-up.','Choose one recurring enrolment process and agree a small checklist improvement with your supervisor.',['Review a small set of de-identified examples to identify recurring omissions.','Trial the revised checklist for an agreed period within existing procedures.','Compare missing information and follow-up effort, then discuss the results.'],'The revised checklist, a de-identified before-and-after tally, and supervisor feedback.'],
+  ['Track a recurring administration deadline','Use a simple task tracker to deliver a recurring administration task reliably and on time.','Agree one regular task to track, such as preparing a weekly enrolment status update.',['Agree the deadline, quality checks and escalation points.','Track progress through two or three cycles and flag obstacles early.','Review what helped delivery and propose one practical adjustment.'],'A completed task tracker, evidence of timeliness and quality checks, and a short reflection.']]},
+ {capability:'Commit to Customer Service',indicators:['Clarify customer needs before responding.','Provide accurate, timely information within your responsibilities.','Use customer feedback to improve service.'],activities:[
+  ['Make a common student enquiry easier to resolve','Trial a clearer response to a common student enquiry and check whether it answers their needs.','Select a frequent enquiry and review the response with your supervisor.',['Identify where students commonly need clarification using de-identified examples.','Draft a plain-language response and have it checked against current guidance.','Trial the approved response and seek brief feedback on its clarity.'],'An approved response template, a summary of feedback and examples of refinements.'],
+  ['Improve a student service handover','Test a clearer handover so students referred to another team receive consistent support.','Review a recurring referral with a colleague in the receiving team.',['Identify what information the receiving team needs under existing privacy procedures.','Agree a simple handover checklist within current responsibilities.','Trial it on suitable enquiries and ask the receiving team what improved.'],'A handover checklist, de-identified referral observations and colleague feedback.']]},
+ {capability:'Demonstrate Accountability',indicators:['Follow relevant procedures and maintain accurate records.','Recognise the limits of your authority and escalate appropriately.','Take responsibility for checking the quality of your work.'],activities:[
+  ['Strengthen a routine records quality check','Trial a short quality check for a routine record update and document any corrections.','Agree a small sample of your own routine record updates to review with your supervisor.',['Confirm the applicable procedure and required checks.','Review the sample within authorised access and correct or escalate issues appropriately.','Summarise recurring issues without identifying students and discuss a preventive step.'],'A de-identified check log, a record of actions taken and an agreed preventive improvement.'],
+  ['Clarify when an enquiry needs escalation','Practise identifying escalation points for common enquiries and verify your decisions with a supervisor.','Use de-identified or fictional enquiry scenarios to clarify what you can resolve and what requires referral.',['Choose several common scenarios with your supervisor.','Record the relevant procedure, decision and escalation point for each.','Discuss your reasoning, correct any gaps and create a personal reference guide.'],'A supervisor-reviewed scenario log and reference guide showing appropriate decisions and boundaries.']]}
+];
+const sampleComparisons = [
+ ['Improve an enrolment checklist', 'A revised checklist and a tally of missing information before and after the trial.'],
+ ['Track a weekly deadline', 'A task tracker showing which deadlines and quality checks you met.'],
+ ['Clarify a common student enquiry', 'An approved response template and student feedback on its clarity.'],
+ ['Improve a student referral', 'A handover checklist and feedback from the team receiving referrals.'],
+ ['Check the quality of record updates', 'A de-identified check log and an agreed fix for a recurring issue.'],
+ ['Practise escalation decisions', 'A supervisor-reviewed scenario log and a guide to when to escalate.']
+];
+const sampleRuns=sampleSpecs.map((s,i)=>({id:'sample-run-'+i,capability:s.capability,level:'Adept',selected_indicators:s.indicators.map((text,n)=>({id:'sample-indicator-'+n,text})),options:s.activities.map((a,n)=>({id:'sample-activity-'+n,title:sampleComparisons[2*i+n][0],evidence:sampleComparisons[2*i+n][1],summary:a[1],what_to_do:a[2],steps:a[3],demonstrable_outcome:a[4],conditions:'Agree the scope with your supervisor. Use authorised access and de-identified records only.',role_connection:'Illustrative sample'}))}));
+function sampleApi(path,body){
+ const storageKey=draftKey+':review';let saved=JSON.parse(sessionStorage.getItem(storageKey)||'null');
+ if(path==='options')return {can_generate:true,capabilities:sampleSpecs.map(s=>s.capability),levels:['Adept'],removal_reasons:{not_relevant:'Not relevant to my role',outside_scope:'Outside my responsibilities or authority',not_practical:'Not practical with available time, resources or access',too_basic:'Too basic / not enough stretch',unclear:'Unclear what I would do',capability_fit:'Does not develop the selected capability',not_priority:'Not a priority right now',too_many:'Too many activities in my plan'}};
+ if(path==='start')return sampleRuns.find(r=>r.capability===body.capability);
+ if(path.startsWith('run?'))return sampleRuns.find(r=>r.id===new URLSearchParams(path.split('?')[1]).get('id'));
+ if(path==='plan/start'){
+  if(!saved||saved.id!==body.plan_id)saved={id:body.plan_id,version:1,finished_at:null,items:sampleRuns.filter(r=>body.run_ids.includes(r.id)).flatMap(r=>r.options.map(o=>({run_id:r.id,candidate_id:o.id,decision:'pending',reasons:[]})))};
+ }else if(path==='plan/decision'){
+  Object.assign(saved.items.find(i=>i.run_id===body.run_id&&i.candidate_id===body.candidate_id),{decision:body.decision,reasons:body.reasons});saved.version++;saved.finished_at=null;
+ }else if(path==='plan/finish'){
+  if(saved.items.some(i=>i.decision==='pending'))throw Error('Review every activity first.');saved.finished_at=new Date().toISOString();saved.version++;
+ }else if(path!=='plan/read')throw Error('Unknown sample action.');
+ sessionStorage.setItem(storageKey,JSON.stringify(saved));return structuredClone(saved);
+}
+if(demo){
+ document.body.classList.add('comparison-preview');
+ $('#finish').textContent='Preview my PDRP text →';
+ $('#sampleBanner').hidden=false;$('#sampleEntry').hidden=true;
+ $('footer').textContent='Interactive sample only. Decisions are stored in this browser tab, not in the feedback database. Printed plans contain illustrative content.';
+ $('#resetSample').onclick=()=>{sessionStorage.removeItem(draftKey);sessionStorage.removeItem(draftKey+':review');location.reload()};
+ if(!sessionStorage.getItem(draftKey))sessionStorage.setItem(draftKey,JSON.stringify({choices:sampleRuns.map(r=>({capability:r.capability,level:r.level})),runs:sampleRuns.map(r=>r.id)}));
+}
+function persist(){sessionStorage.setItem(draftKey,JSON.stringify({choices,stage:finished?'plan':'activities',runs:[...runs.keys()],plan_id:planId}))}
+function key(r,c){return r+'|'+c}
+function item(r,c){return plan?.items.find(x=>x.run_id===r&&x.candidate_id===c)}
+function indicators(run){return (run.selected_indicators||[]).map(i=>`<li>${esc(i.text)}</li>`).join('')||'<li>Behavioural indicators are not available for this saved suggestion.</li>'}
+function describeError(message){if(/activity review|review.*draft/i.test(message))return 'Development suggestions are not ready for this starting role. Its role activities need to be reviewed first. Your capability selections have been kept.';if(/OPENAI|not available|not ready|sign-in/i.test(message))return 'Development suggestions are not available yet. Your capability selections have been kept.';return message}
+function render(){
+ $('#results').hidden=finished;$('#summary').hidden=!finished;$('#printControls').hidden=!finished;$('#collapseAll').hidden=finished||!runs.size;$('#reviewBar').hidden=finished||!runs.size;
+ $('#heading').textContent=finished?'Your development plan':runs.size?'Your draft development plan':busy?'Preparing your draft plan':'Your draft plan is not ready yet';
+ $('#intro').textContent=finished?'Your activities are ready to paste into your PDRP.':'Your draft includes both activities for each capability. Remove any you don’t want, then finish your plan.';
+ $('#reviewStep').toggleAttribute('aria-current',!finished);$('#finishedStep').toggleAttribute('aria-current',finished);
+ const signature=JSON.stringify([...runs.values()]);
+ if($('#results').dataset.signature!==signature){$('#results').dataset.signature=signature;
+ $('#results').innerHTML=[...runs.values()].map(run=>`<section><h2>${esc(run.capability)} <span class="muted">· ${esc(run.level)}</span></h2><p class="cap-meta">Two suggestions · keep either, both or neither.</p>${run.options.map((o,index)=>{
+ const state=item(run.id,o.id)||{decision:'pending',reasons:[]},id=key(run.id,o.id),badge=state.decision==='keep'?'Kept in plan':state.decision==='remove'?'Removed':'Included · review needed';
+ return `<details class="activity" data-item="${esc(id)}" ${openItems.has(id)?'open':''}><summary><span class="summary-text"><strong>${esc(demo?o.title:o.summary||o.title)}</strong><small>${demo?'You’ll have: '+esc(o.evidence):'Activity '+(index+1)+(o.role_connection?' · '+esc(o.role_connection):'')}</small></span><span class="header-actions"><button class="secondary" data-action data-run="${esc(run.id)}" data-candidate="${esc(o.id)}">Remove</button></span></summary><div class="activity-body"><div class="details-grid"><div class="detail-column"><h3>What</h3><p>${esc(o.what_to_do)}</p><ol>${o.steps.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>${o.conditions?`<p><b>Support needed:</b> ${esc(o.conditions)}</p>`:''}</div><div class="detail-column"><h3>Behavioural Indicators</h3><ul>${indicators(run)}</ul></div><div class="detail-column"><h3>Outcome</h3><p>${esc(o.demonstrable_outcome)}</p></div></div></div></details>`
+ }).join('')}</section>`).join('');
+ document.querySelectorAll('details.activity').forEach(el=>{
+  el.querySelector('summary').onclick=e=>{if(e.target.closest('button'))return;e.preventDefault();toggleActivity(el,!openItems.has(el.dataset.item))};
+ });
+ document.querySelectorAll('[data-action]').forEach(button=>button.onclick=event=>{
+  event.preventDefault();event.stopPropagation();
+  const {run,candidate}=button.dataset;
+  if(item(run,candidate)?.decision==='remove'){saveDecision(run,candidate,'keep',[]);return}
+  const prompt=$('#removePrompt');
+  $('#promptActivity').textContent=button.closest('summary').querySelector('strong').textContent;
+  $('#promptReasons').innerHTML=Object.entries(config.removal_reasons||{}).map(([code,label])=>`<label><input type="checkbox" value="${esc(code)}">${esc(label)}</label>`).join('');
+  prompt.returnValue='';prompt.onclose=()=>{
+   if(prompt.returnValue==='remove')saveDecision(run,candidate,'remove',[...prompt.querySelectorAll('input:checked')].map(input=>input.value));
+  };prompt.showModal();
+ });
+ }
+ document.querySelectorAll('[data-action]').forEach(button=>{
+  const removed=item(button.dataset.run,button.dataset.candidate)?.decision==='remove';
+  button.closest('details').classList.toggle('remove',removed);
+  button.textContent=removed?'Restore activity':'Remove';
+  button.closest('summary').querySelector('small').toggleAttribute('data-removed',removed);
+  button.disabled=saving||!plan;
+ });
+ const all=plan?.items||[],reviewed=all.filter(i=>i.decision!=='pending').length,kept=all.filter(i=>i.decision==='keep').length,removed=all.filter(i=>i.decision==='remove').length;
+ const included = all.length - removed;
+ const number = $('#planNumber');
+ const value = plan ? String(included) : '–';
+ if (number.textContent !== value) {
+  if (number.textContent && !reducedMotion()) number.animate(
+   [{opacity:.45, transform:'translateY(3px)'}, {opacity:1, transform:'translateY(0)'}],
+   {duration:260, easing:'ease-out'}
+  );
+  number.textContent = value;
+ }
+ $('#planUnit').textContent = included === 1 ? 'activity in your plan' : 'activities in your plan';
+ const band = included >= 5 ? 'full' : included >= 3 ? 'medium' : included ? 'focused' : 'empty';
+ $('#reviewBar').dataset.band = band;
+ document.querySelectorAll('.six-steps i').forEach((step,index)=>step.classList.toggle('filled', index < included));
+ const planningAdvice = {
+  full: 'That’s a lot to focus on at once. If you keep them all, consider spreading them across the year.',
+  medium: 'Give each activity time. Start with one or two, then take up the next when you’re ready.',
+  focused: 'A good number to focus on now. Aim to complete your plan over the next six months, then revisit it.',
+  empty: 'Restore an activity if you’d like to include it.'
+ };
+ const previewAdvice = {
+  full: 'Consider spreading these activities across the year.',
+  medium: 'Start with one or two. Save the others for later in the year.',
+  focused: 'A manageable focus for the next six months.',
+  empty: planningAdvice.empty
+ };
+ $('#includedCount').textContent = plan ? (demo ? previewAdvice : planningAdvice)[band] : 'Preparing your suggestions.';
+ $('#saveStatus').classList.toggle('quiet', $('#saveStatus').textContent === 'Decision saved.');
+ $('#finish').disabled=saving||busy||!plan;
+ if(finished){const keptItems=all.filter(i=>i.decision==='keep');$('#summary').innerHTML=keptItems.length?keptItems.map(i=>{const run=runs.get(i.run_id),o=run.options.find(o=>o.id===i.candidate_id);return `<article><h2>${esc(run.capability)} · ${esc(run.level)}</h2><h3>${esc(o.title)}</h3><div class="details-grid"><div class="detail-column"><h3>What</h3><p>${esc(o.what_to_do)}</p><ol>${o.steps.map(t=>`<li>${esc(t)}</li>`).join('')}</ol><p>${esc(o.conditions)}</p></div><div class="detail-column"><h3>Behavioural Indicators</h3><ul>${indicators(run)}</ul></div><div class="detail-column"><h3>Outcome</h3><p>${esc(o.demonstrable_outcome)}</p></div></div></article>`}).join(''):'<h2>No activities kept</h2><p>You reviewed every suggestion and removed them all. You can revisit your decisions or change capabilities.</p>';$('#print').disabled=!keptItems.length}
+ updatePdrp();
+}
+const reducedMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+new ResizeObserver(()=>document.documentElement.style.setProperty('--header-height',$('#pageHeader').offsetHeight+'px')).observe($('#pageHeader'));
+let scrollingActivity = null;
+function releaseActivityScroll() { scrollingActivity = null; }
+window.addEventListener('wheel', releaseActivityScroll, {passive:true});
+window.addEventListener('touchmove', releaseActivityScroll, {passive:true});
+window.addEventListener('keydown', event => {
+ if (['PageDown','PageUp','ArrowDown','ArrowUp','Home','End',' '].includes(event.key)) releaseActivityScroll();
+});
+function toggleActivity(el, opening, shouldReveal = true) {
+ const startHeight = el.getBoundingClientRect().height;
+ cancelAnimationFrame(el.motionFrame);
+ releaseActivityScroll();
+ el.style.height = '';
+ if (opening) openItems.add(el.dataset.item);
+ else openItems.delete(el.dataset.item);
+ el.open = true;
+ const expanded = el.getBoundingClientRect();
+ const borderHeight = el.offsetHeight - el.clientHeight;
+ const endHeight = opening ? expanded.height : el.querySelector('summary').getBoundingClientRect().height + borderHeight;
+ const scrollStart = window.scrollY;
+ let scrollDelta = 0;
+ if (opening && shouldReveal) {
+  const top = $('#pageHeader').getBoundingClientRect().bottom + ($('#reviewBar').hidden ? 0 : $('#reviewBar').offsetHeight) + 12;
+  const bottom = innerHeight - 16;
+  scrollDelta = expanded.height > bottom - top || expanded.top < top
+   ? expanded.top - top : Math.max(0, expanded.bottom - bottom);
+  if (Math.abs(scrollDelta) > 2) scrollingActivity = el;
+ }
+ const duration = reducedMotion() ? 0 : opening ? 420 : 320;
+ const started = performance.now();
+ function frame(now) {
+  const fraction = duration ? Math.min(1, Math.max(0, (now - started) / duration)) : 1;
+  // Both height and viewport position accelerate and settle on the same curve.
+  const progress = fraction * fraction * (3 - 2 * fraction);
+  el.style.height = (startHeight + (endHeight - startHeight) * progress) + 'px';
+  if (scrollingActivity === el) window.scrollTo({top:scrollStart + scrollDelta * progress, behavior:'instant'});
+  if (fraction < 1) el.motionFrame = requestAnimationFrame(frame);
+  else {
+   el.open = opening;
+   el.style.height = '';
+   if (scrollingActivity === el) releaseActivityScroll();
+  }
+ }
+ frame(started);
+}
+function updatePdrp() {
+ const entries = finished ? plan.items.filter(activity => activity.decision === 'keep') : [];
+ $('#pdrp').hidden = !entries.length;
+ $('#copyStatus').textContent = '';
+ $('#pdrpText').value = entries.map(activity => {
+  const run = runs.get(activity.run_id);
+  const option = run.options.find(candidate => candidate.id === activity.candidate_id);
+  const steps = option.steps.map((step, index) => (index + 1) + '. ' + step).join('\n');
+  return [run.capability + ' · ' + run.level, option.title, option.what_to_do, steps,
+   option.conditions && 'Support needed: ' + option.conditions,
+   'Evidence of success: ' + option.demonstrable_outcome].filter(Boolean).join('\n');
+ }).join('\n\n');
+}
+$('#copyPdrp').onclick = async () => {
+ const field = $('#pdrpText');
+ try {
+  await navigator.clipboard.writeText(field.value);
+  $('#copyStatus').textContent = 'Copied. Paste into your PDRP.';
+ } catch {
+  field.focus();
+  field.select();
+  $('#copyStatus').textContent = 'Text selected. Use your usual Copy command, then paste into your PDRP.';
+ }
+};
+async function saveDecision(runId,candidateId,decision,reasons){
+ if(saving||!plan)return;
+ const el=[...document.querySelectorAll('details.activity')].find(el=>el.dataset.item===key(runId,candidateId));
+ const focus=document.activeElement;
+ saving=true;$('#saveStatus').textContent='Saving…';render();
+ try{plan=await api('plan/decision',{plan_id:plan.id,version:plan.version,run_id:runId,candidate_id:candidateId,decision,reasons});finished=false;$('#saveStatus').textContent='Decision saved.';persist()}
+ catch(e){$('#saveStatus').textContent='Not saved. '+e.message;try{plan=await api('plan/read',{plan_id:plan.id})}catch(ignore){}}
+ finally{
+  saving=false;render();if(focus?.isConnected&&!focus.hidden)focus.focus({preventScroll:true});
+  if (decision === "remove" && item(runId,candidateId)?.decision === "remove" && el.open) {
+   toggleActivity(el, false, false);
+  }
+ }
+}
+async function attachPlan(){
+ const ids=[...runs.keys()];if(ids.length!==choices.length)return;
+ if(!planId)planId=crypto.randomUUID();persist();
+ try{plan=await api('plan/start',{plan_id:planId,run_ids:ids})}catch(e){if(e.message.includes('different draft')){planId=crypto.randomUUID();persist();plan=await api('plan/start',{plan_id:planId,run_ids:ids})}else throw e}
+ finished=!!plan.finished_at;persist();render();
+}
+async function generate(){if(busy)return;busy=true;finished=false;$('#setup').hidden=true;$('#editCapabilities').disabled=true;const failures=new Set();render();try{for(const c of choices){if([...runs.values()].some(r=>r.capability===c.capability&&r.level===c.level))continue;try{$('#status').textContent='Preparing '+c.capability+'…';let run=await api('start',{role_id:roleId,...c});if(!run.options.length&&!config.can_generate)throw Error('Suggestions are not available yet.');while(!run.options.length){if(run.error)throw Error(run.error);if(run.assessment_complete&&!run.sufficient)throw Error('There are not enough behavioural connections to prepare suitable activities for '+c.capability+'.');run=await api('step',{id:run.id})}runs.set(run.id,run);persist();render()}catch(e){failures.add(describeError(e.message))}}if(runs.size===choices.length)await attachPlan();$('#status').textContent=[...failures].join('\n')}catch(e){$('#status').textContent=describeError(e.message)}finally{busy=false;$('#editCapabilities').disabled=false;render()}}
+function renderChoices(){$('#choices').innerHTML=choices.map((c,i)=>`<fieldset><legend>Capability ${i+1}</legend><label>Capability <select data-cap="${i}">${config.capabilities.map(n=>`<option ${n===c.capability?'selected':''}>${esc(n)}</option>`).join('')}</select></label><label>Target level <select data-level="${i}">${config.levels.map(n=>`<option ${n===c.level?'selected':''}>${esc(n)}</option>`).join('')}</select></label>${choices.length>1?`<button class="secondary" data-remove="${i}">Remove capability</button>`:''}</fieldset>`).join('');$('#add').disabled=choices.length>=3;document.querySelectorAll('[data-cap],[data-level]').forEach(el=>el.onchange=()=>{choices[+(el.dataset.cap??el.dataset.level)][el.dataset.cap!==undefined?'capability':'level']=el.value;runs.clear();plan=null;planId=null;persist()});document.querySelectorAll('[data-remove]').forEach(el=>el.onclick=()=>{choices.splice(+el.dataset.remove,1);runs.clear();plan=null;planId=null;persist();renderChoices()})}
+$('#generate').onclick=()=>{if(new Set(choices.map(c=>c.capability)).size!==choices.length){$('#status').textContent='Choose each capability only once.';return}generate()};
+$('#add').onclick=()=>{if(choices.length<3){choices.push({capability:config.capabilities.find(n=>!choices.some(c=>c.capability===n)),level:'Adept'});runs.clear();plan=null;planId=null;persist();renderChoices()}};
+$('#editCapabilities').onclick=()=>{if(query.get('from')==='shortlist'){location.href='/career-explorer?resume_shortlist=1'}else{$('#setup').hidden=false;$('#pdrp').hidden=true;$('#results').hidden=true;$('#reviewBar').hidden=true;$('#summary').hidden=true;$('#printControls').hidden=true}};
+$('#collapseAll').onclick=()=>{document.querySelectorAll('details.activity').forEach(el=>{if(el.open)toggleActivity(el,false,false)})};
+$('#finish').onclick=async()=>{if(saving||!plan)return;saving=true;render();try{
+ for(const activity of plan.items.filter(entry=>entry.decision==='pending')){
+  plan=await api('plan/decision',{plan_id:plan.id,version:plan.version,run_id:activity.run_id,candidate_id:activity.candidate_id,decision:'keep',reasons:[]});
+ }
+ plan=await api('plan/finish',{plan_id:plan.id,version:plan.version});finished=true;persist();window.scrollTo(0,0)}catch(e){$('#saveStatus').textContent=e.message;try{plan=await api('plan/read',{plan_id:plan.id});finished=!!plan.finished_at}catch(ignore){}}finally{saving=false;render()}};
+$('#editPlan').onclick=()=>{finished=false;render();persist()};$('#print').onclick=()=>window.print();
+(async()=>{try{if(!roleId)throw Error('Return to the career explorer and select your starting role.');config=await api('options');$('#role').textContent=demo?'Student Administration Officer · sample':shortlist?.role_title||query.get('role_title')||'Your current role';let draft=null;try{draft=JSON.parse(sessionStorage.getItem(draftKey)||'null')}catch(e){}choices=(draft?.choices||[]).filter(c=>config.capabilities.includes(c.capability)&&config.levels.includes(c.level)).slice(0,3);planId=draft?.plan_id||null;if(!choices.length){if(query.get('from')==='shortlist'){location.href='/career-explorer?resume_shortlist=1';return}choices=[{capability:config.capabilities.includes(query.get('capability'))?query.get('capability'):config.capabilities[0],level:config.levels.includes(query.get('level'))?query.get('level'):'Adept'}]}renderChoices();for(const id of draft?.runs||[]){try{const run=await api('run?id='+encodeURIComponent(id));if(run.options.length===2&&choices.some(c=>c.capability===run.capability&&c.level===run.level))runs.set(id,run)}catch(e){}}if(runs.size===choices.length){await attachPlan();render()}else if(query.get('from')==='shortlist')await generate();else{$('#setup').hidden=false;$('#heading').textContent='Create your draft development plan'}}catch(e){$('#status').textContent=describeError(e.message);$('#heading').textContent='Your draft plan is not ready yet'}})();
+</script></html>

@@ -1,0 +1,143 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Activities · PD Management</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#102f49;font:15px/1.45 "Segoe UI",Arial,sans-serif}main{max-width:1450px;margin:auto;padding:28px}a{color:#4b1482}h1{margin:12px 0}h2{font-size:19px;margin:0 0 12px}h3{font-size:16px}section,footer{background:white;border:1px solid #d6dfeb;border-radius:10px;padding:20px;margin:14px 0}header,.filters,.bar,.transfer{display:flex;align-items:end;gap:12px;flex-wrap:wrap}header{justify-content:space-between}label{display:grid;gap:4px;font-size:13px;font-weight:600}input,select,button{font:inherit;padding:8px;border:1px solid #a9b7c8;border-radius:5px;background:white;color:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:default}button.primary,button[aria-pressed=true]{color:white;background:#4b1482;border-color:#4b1482}input[type=checkbox]{width:18px;height:18px}.catalog{display:grid;grid-template-columns:minmax(250px,1fr) 2fr;gap:22px}.catalog select,.transfer select{width:100%;padding:4px}.transfer label{flex:1;min-width:170px}.moves{display:grid;gap:8px;align-self:center}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px;border-bottom:1px solid #d6dfeb}thead th{position:sticky;top:0;background:#eff3f9;z-index:1}small,.meta{color:#50677e}.scroll{max-height:48vh;overflow:auto}.scroll td:not(:first-child){text-align:center}footer{position:sticky;bottom:0;z-index:2;box-shadow:0 -3px 15px #102f490b}#status{font-weight:600}dialog{border:1px solid #bdcbd7;border-radius:10px;width:min(600px,95%);max-height:80vh}dialog::backdrop{background:#102f4970}[hidden]{display:none!important}@media(max-width:760px){main{padding:12px}.catalog{grid-template-columns:1fr}.transfer{align-items:stretch}.transfer label{flex-basis:100%}.moves{display:flex}}
+</style><main><nav><a href="/admin">← PD Management admin</a></nav>
+<header><h1>Activities</h1><label>Catalogue<select id="version"></select></label></header>
+<p id="assignmentSource" role="status">Loading assignments…</p>
+<div class="bar"><button id="byActivity" aria-pressed="true">By activity</button><button id="byRole" aria-pressed="false">Compare roles</button></div>
+<section id="catalogue"><h2>Activity catalogue</h2><div class="catalog"><div><label>Find a task or DWA<input type="search" id="itemSearch" placeholder="Label, code or hierarchy"></label><label>Catalogue items<select size="9" id="item"></select></label></div><div id="detail"></div></div><details><summary>Add an O*NET task or DWA</summary><div class="bar"><label>Search official wording or code<input id="officialQuery" type="search"></label><button id="findOfficial">Search O*NET</button></div><div id="official"></div></details></section>
+<section><h2 id="roleHeading">Assign roles</h2><div class="filters"><label>Role or PD number<input type="search" id="query"></label><label>Job-family mapping<input type="search" id="family"></label><label>Grade<select id="grade"></select></label><label>Review status<select id="state"><option value="">All statuses</option><option>unreviewed</option><option>draft</option><option>complete</option></select></label></div>
+<div id="bulk"><p>Select roles from either list to stage changes for the selected activity.</p><div class="transfer"><label>Available roles<select multiple size="10" id="available"></select><button id="allAvailable">Select all available in filter</button></label><div class="moves"><button id="add">Assign →</button><button id="remove">← Remove</button></div><label>Assigned roles<select multiple size="10" id="assigned"></select><button id="allAssigned">Select all assigned in filter</button></label></div></div>
+<div id="compare" hidden><div class="bar"><label>Choose up to four roles<select id="rolePicker"></select></label><button id="addRole">Add role to comparison</button></div><p id="chips"></p><div class="bar"><label>Find activities<input type="search" id="rowSearch" placeholder="Label or code"></label><label><span><input type="checkbox" id="assignedOnly" checked> Assigned activities only</span></label></div><div class="scroll"><table id="matrix"></table></div></div></section>
+<footer><div class="bar"><span id="count"></span><button id="draft">Save draft</button><button id="complete" class="primary">Mark complete</button><button id="discard">Discard assignment edits</button></div><div role="status" id="status"></div></footer>
+<dialog id="evidence"><h2 id="evidenceTitle">PD evidence</h2><div id="evidenceText"></div><button id="closeEvidence">Close</button></dialog><dialog id="preview"><h2>Review assignment changes</h2><p id="summary"></p><div id="changes"></div><div class="bar"><button id="cancel">Back</button><button id="confirm" class="primary">Confirm save</button></div></dialog></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const option=(v,label)=>'<option value="'+esc(v)+'">'+esc(label)+'</option>';
+const base='/api/onet-review/activity-admin/';
+let data,items,roles,mode=new URLSearchParams(location.search).has('pd')?'role':'activity',columns=[Number(new URLSearchParams(location.search).get('pd'))].filter(Boolean),staged=new Map(),proposal,busy=false;
+const selected=r=>staged.get(r.id)??new Set(r.selected);
+const roleName=r=>[r.title,r.number,r.grade].filter(Boolean).join(' · ');
+const matches=(text,q)=>String(text||'').toLowerCase().includes(q.trim().toLowerCase());
+const itemText=i=>[i.id,i.legacy_id,i.onet_id,i.label,i.original_wording,i.dwa_wording,i.dwa_code,i.iwa_name,i.iwa_id,i.gwa_name,i.gwa_id].join(' ');
+const type=i=>i.type==='task'?'Task':'DWA';
+function msg(s){$('status').textContent=s}
+async function api(path,body){
+ const r=await fetch(base+path,body?{method:'POST',headers:{'Content-Type':'application/json','X-Review-Request':'1'},body:JSON.stringify(body)}:{});
+ const d=await r.json();if(!r.ok)throw Error(d.detail||d.error||'Could not load activities');return d;
+}
+function stage(role,id,on){
+ const set=selected(role);if(on)set.add(id);else set.delete(id);
+ if(set.size===role.selected.length&&role.selected.every(i=>set.has(i)))staged.delete(role.id);else staged.set(role.id,set);
+}
+function filtered(){return data.roles.filter(r=>matches(roleName(r),$('query').value)&&matches(r.family,$('family').value)&&(!$('grade').value||r.grade===$('grade').value)&&(!$('state').value||r.state===$('state').value))}
+function catalogList(){
+ const old=$('item').value;
+ $('item').innerHTML=data.items.filter(i=>matches(itemText(i),$('itemSearch').value)).map(i=>option(i.id,type(i)+' · '+i.label+(i.retired?' (retired)':''))).join('');
+ if([...$('item').options].some(o=>o.value===old))$('item').value=old;else $('item').selectedIndex=0;
+ detail();render();
+}
+function detail(){
+ const i=items.get($('item').value),box=$('detail');if(!i){box.textContent='No matching catalogue item.';return}
+ const hierarchy=[...(i.type==='task'?[['Task',i.onet_id,i.original_wording]]:[]),['DWA',i.dwa_code,i.dwa_wording],['IWA',i.iwa_id,i.iwa_name],['GWA',i.gwa_id,i.gwa_name]];
+ box.innerHTML='<h2>'+esc(i.label)+'</h2><p class="meta">Catalogue '+esc(i.id)+(i.legacy_id?' · Legacy '+esc(i.legacy_id):'')+'</p><table>'+hierarchy.map(([level,code,name])=>'<tr><th>'+level+'</th><td>'+esc(code||'—')+'</td><td>'+esc(name||'—')+'</td></tr>').join('')+'</table><p><label>Alternative label<input id="alt" maxlength="500"></label></p><div class="bar"><label>Show in explorer<select id="show"><option value="item">'+type(i)+' wording</option>'+(i.type==='task'&&i.dwa_wording?'<option value="dwa">Parent DWA wording</option>':'')+'</select></label><button id="saveLabel">Save wording</button><button id="lifecycle">'+(i.retired?'Restore item':'Retire item')+'</button></div>';
+ $('alt').value=i.label===i.original_wording?'':i.label;$('show').value=i.show||'item';
+ $('lifecycle').onclick=()=>run(async()=>{
+ const action=i.retired?'restore':'retire';
+ if(confirm((i.retired?'Restore ':'Retire ')+i.label+'?'))await catalogueEdit({action,id:i.id});
+ });
+ $('saveLabel').onclick=()=>run(async()=>{
+ const label=$('alt').value.trim()||i.original_wording,show=$('show').value;
+ const result=await api('display',{version:data.version,revision:data.revision,id:i.id,text:label,show,request_id:crypto.randomUUID()});
+ i.label=label;i.show=show;data.revision=result.revision;catalogList();msg('Catalogue wording saved.');
+ });
+}
+function render(){
+ if(!data)return;
+ const comparison=mode==='role',visible=filtered(),id=$('item').value;
+ $('compare').hidden=!comparison;$('bulk').hidden=comparison;$('catalogue').hidden=comparison;
+ $('byRole').setAttribute('aria-pressed',comparison);$('byActivity').setAttribute('aria-pressed',!comparison);
+ $('roleHeading').textContent=comparison?'Compare role assignments':'Assign roles';
+ if(comparison){
+ $('rolePicker').innerHTML=visible.filter(r=>!columns.includes(r.id)).map(r=>option(r.id,roleName(r))).join('');
+ $('addRole').disabled=columns.length>=4||!$('rolePicker').options.length;
+ $('chips').innerHTML=columns.map(id=>'<button data-drop="'+id+'">'+esc(roles.get(id).title)+' ×</button>').join(' ');
+ const shown=data.items.filter(i=>matches(itemText(i),$('rowSearch').value)&&(!$('assignedOnly').checked||columns.some(id=>selected(roles.get(id)).has(i.id))));
+ $('matrix').innerHTML=columns.length?'<thead><tr><th>Activity</th>'+columns.map(id=>'<th>'+esc(roleName(roles.get(id)))+'<br><small>'+esc(roles.get(id).state)+'</small><br><button data-evidence="'+id+'">PD evidence</button></th>').join('')+'</tr></thead><tbody>'+shown.map(i=>'<tr><td>'+esc(i.label)+'<br><small>'+type(i)+' · '+esc(i.onet_id)+'</small></td>'+columns.map(id=>{const has=selected(roles.get(id)).has(i.id);return '<td><input type="checkbox" aria-label="'+esc(i.label+' for '+roles.get(id).title)+'" data-role="'+id+'" data-item="'+esc(i.id)+'" '+(has?'checked':'')+(i.retired&&!has?' disabled':'')+'></td>'}).join('')+'</tr>').join('')+'</tbody>':'';
+ }else{
+ for(const [list,on] of [['available',false],['assigned',true]])$(list).innerHTML=id?visible.filter(r=>selected(r).has(id)===on).map(r=>option(r.id,roleName(r))).join(''):'';
+ $('add').disabled=!id||items.get(id)?.retired||!$('available').length;$('remove').disabled=!$('assigned').length;
+ }
+ updateActions();
+}
+function updateActions(){
+ const comparison=mode==='role';
+ $('count').textContent=staged.size+' roles with assignment changes';
+ $('draft').disabled=!staged.size;$('complete').disabled=!staged.size&&!(comparison&&columns.some(id=>roles.get(id).state!=='complete'));
+ $('discard').disabled=!staged.size;
+}
+async function load(version=''){
+ $('assignmentSource').textContent='Loading assignments…';
+ let d;
+ try{d=await api('data?version='+encodeURIComponent(version))}
+ catch(error){$('assignmentSource').textContent='Could not load current assignments. '+error.message;throw error}
+ data=d;roles=new Map(d.roles.map(r=>[r.id,r]));items=new Map(d.items.map(i=>[i.id,i]));staged.clear();
+ $('assignmentSource').textContent=({
+   hosted:'Hosted assignments',
+   'refreshed-preview':'Hosted assignments checked at '+new Date().toLocaleTimeString()+'. Preview edits are saved locally.',
+   local:'Local assignments only. Hosted reviews may be missing from this database.'
+ })[d.assignment_source]||'Assignment source unverified.';
+ $('version').innerHTML=d.versions.map(v=>option(v,v)).join('');$('version').value=d.version;
+ const oldGrade=$('grade').value;$('grade').innerHTML=option('','All grades')+[...new Set(d.roles.map(r=>r.grade).filter(Boolean))].sort().map(v=>option(v,v)).join('');
+ if([...$('grade').options].some(o=>o.value===oldGrade))$('grade').value=oldGrade;columns=columns.filter(id=>roles.has(id));catalogList();
+}
+async function run(fn){if(busy)return;busy=true;document.querySelector('main').inert=true;try{await fn()}catch(e){msg(e.message);if($('preview').open){$('preview').close()}}finally{busy=false;document.querySelector('main').inert=false}}
+function preview(state){
+ const ids=new Set(staged.keys());if(!ids.size&&state==='complete'&&mode==='role')columns.filter(id=>roles.get(id).state!=='complete').forEach(id=>ids.add(id));
+ const changes=[...ids].map(id=>{const r=roles.get(id);return {id,revision:r.revision,review_id:r.review_id,selected:[...selected(r)]}});
+ proposal={request_id:crypto.randomUUID(),version:data.version,catalogue_revision:data.revision,state,changes};
+ $('summary').textContent=state==='complete'?'Publish selections for '+ids.size+' '+(ids.size===1?'role':'roles')+' to the explorer?':'Save drafts for '+ids.size+' '+(ids.size===1?'role':'roles')+'? Staff will continue to see the last completed selections.';
+ $('changes').innerHTML=changes.map(x=>{const r=roles.get(x.id);const diff=[...x.selected.filter(i=>!r.selected.includes(i)).map(i=>'Add · '+items.get(i).label),...r.selected.filter(i=>!x.selected.includes(i)).map(i=>'Remove · '+items.get(i).label)];return '<h3>'+esc(roleName(r))+'</h3><ul>'+diff.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>'+(!diff.length?'Complete existing selections':'')}).join('');$('preview').showModal();
+}
+$('confirm').onclick=()=>run(async()=>{const result=await api('save',proposal);$('preview').close();await load(data.version);msg(result.saved+' roles saved as '+proposal.state+'.')});
+$('cancel').onclick=()=>$('preview').close();$('draft').onclick=()=>preview('draft');$('complete').onclick=()=>preview('complete');
+$('byRole').onclick=()=>{mode='role';render()};$('byActivity').onclick=()=>{mode='activity';render()};
+$('version').onchange=()=>{const v=$('version').value;if(staged.size&&!confirm('Discard staged assignments and change catalogue?')){$('version').value=data.version;return}run(()=>load(v))};
+$('itemSearch').oninput=catalogList;$('item').onchange=()=>{detail();render()};
+for(const id of ['query','family','grade','state','rowSearch','assignedOnly'])$(id).oninput=render;
+$('addRole').onclick=()=>{columns.push(Number($('rolePicker').value));render()};
+$('chips').onclick=e=>{if(e.target.dataset.drop){columns=columns.filter(i=>i!==Number(e.target.dataset.drop));render()}};
+$('matrix').onchange=e=>{const b=e.target;stage(roles.get(Number(b.dataset.role)),b.dataset.item,b.checked);if($('assignedOnly').checked&&!columns.some(id=>selected(roles.get(id)).has(b.dataset.item)))b.closest('tr').remove();updateActions()};
+for(const [button,list,on] of [['add','available',true],['remove','assigned',false]]){
+ $(button).onclick=()=>{for(const o of $(list).selectedOptions)stage(roles.get(Number(o.value)),$('item').value,on);render()};
+ $(on?'allAvailable':'allAssigned').onclick=()=>{for(const o of $(list).options)o.selected=true};
+}
+$('discard').onclick=()=>{staged.clear();render();msg('Staged assignments discarded.')};
+window.addEventListener('beforeunload',e=>{if(staged.size){e.preventDefault();e.returnValue=''}});
+async function catalogueEdit(fields){
+ const result=await api('catalogue',{...fields,version:data.version,revision:data.revision,request_id:crypto.randomUUID()});
+ const fresh=await api('data?version='+encodeURIComponent(data.version));
+ data.revision=fresh.revision;data.items=fresh.items;items=new Map(fresh.items.map(i=>[i.id,i]));
+ $('itemSearch').value='';catalogList();$('item').value=result.id;detail();render();$('official').replaceChildren();msg('Catalogue updated.');
+}
+$('findOfficial').onclick=()=>run(async()=>{
+ const found=await api('search?version='+encodeURIComponent(data.version)+'&q='+encodeURIComponent($('officialQuery').value));
+ const choices=found.flatMap(x=>x.hierarchies.map(h=>({x,h})));
+ $('official').innerHTML=choices.length?'<label>Official items<select id="found">'+choices.map(({x,h},n)=>option(n,type(x)+' '+x.onet_id+' · '+x.original_wording+' · DWA '+h.dwa_id+(x.existing_ids.length?' (in catalogue)':''))).join('')+'</select></label><button id="insert">Add selected item</button>':'<p>No matching items.</p>';
+ if(choices.length){
+ const available=()=>$('insert').disabled=!!choices[$('found').value].x.existing_ids.length;
+ $('found').onchange=available;available();
+ $('insert').onclick=()=>run(async()=>{const {x,h}=choices[$('found').value];await catalogueEdit({action:'add',reference_id:x.reference_id,dwa_id:h.dwa_id})});
+ }
+});
+$('matrix').onclick=e=>{if(!e.target.dataset.evidence)return;run(async()=>{
+ const id=Number(e.target.dataset.evidence),r=roles.get(id),d=await api('evidence?pd_id='+id+'&version='+encodeURIComponent(data.version));
+ $('evidenceTitle').textContent=r.title+' · PD evidence';
+ $('evidenceText').innerHTML=d.evidence.map(x=>{const linked=Object.keys(d.links).filter(i=>d.links[i].includes(x.source_id));return '<p>'+esc(x.text)+'</p>'+(linked.length?'<ul>'+linked.map(i=>'<li>'+esc(items.get(i)?.label||i)+'</li>').join('')+'</ul>':'')}).join('')||'<p>No supporting text recorded.</p>';
+ $('evidence').showModal();
+})};
+$('closeEvidence').onclick=()=>$('evidence').close();
+run(()=>load());
+</script></html>

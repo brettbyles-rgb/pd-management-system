@@ -1,0 +1,9 @@
+{
+  "base": "bulk-assignments-20261026",
+  "migration_required": false,
+  "files": {
+    "src/pd_extractor/work_item_review.py": "436c6575b6b224d1364e88d176f5c7a8f1f773db4290ce53eef9c48c5109ee1b",
+    "src/pd_extractor/work_item_catalogue.py": "9b5a464794a0191a0169382040bee4633ffd5d1d41c18e3478a4d7fc1fcb077a",
+    "src/pd_extractor/templates/work_item_review.html": "37341427edd1186c3b148c60611a04d4ccb84310102c927d3d4435fece679f87"
+  }
+}

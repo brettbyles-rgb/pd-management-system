@@ -1,0 +1,10 @@
+{
+  "base": "work/component-assessment-20261024",
+  "changed": [
+    "src/pd_extractor/component_review.py",
+    "src/pd_extractor/component_review_api.py",
+    "src/pd_extractor/templates/activity_components.html"
+  ],
+  "migration_required": false,
+  "scoring_rules_unchanged": true
+}
