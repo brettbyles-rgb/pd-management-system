@@ -73,6 +73,7 @@ from .reference_workbook import (
     validate_reference_workbook,
 )
 from .onet_review_api import make_router as onet_review_router, is_review_write, review_origin_allowed
+from .hosted_login import LOGIN_PATHS, install_hosted_login, login_redirect, session_user
 from .development_api import make_router as development_router, is_development_write
 from .validation_app import (
     confirm_validation,
@@ -109,6 +110,17 @@ EXPLORER_DEMO_PATHS = {
     "/health/ready",
 }
 POC_PUBLIC_PATHS = {"/health/ready"}  # Railway readiness probe
+# Shared stylesheet and typeface. Public so the sign-in page can use them.
+ASSET_DIRECTORY = Path(__file__).with_name("static")
+ASSET_TYPES = {
+    "cpe.css": "text/css; charset=utf-8",
+    "public-sans-latin-wght-normal.woff2": "font/woff2",
+    "public-sans-latin-wght-italic.woff2": "font/woff2",
+}
+
+
+def _is_asset(path: str) -> bool:
+    return path.startswith("/assets/") and path[len("/assets/"):] in ASSET_TYPES
 POC_DISABLED_PATHS = {
     # The hosted PoC intentionally omits the local ML runtime. Stored similarity
     # data remains readable, but free-text searches requiring a live model do not.
@@ -194,14 +206,6 @@ def _valid_basic_credentials(request: Request, settings: WebSettings) -> bool:
         and settings.admin_password
         and secrets.compare_digest(username, settings.admin_username)
         and secrets.compare_digest(password, settings.admin_password)
-    )
-
-
-def _basic_challenge() -> JSONResponse:
-    return JSONResponse(
-        {"error": "Authentication required"},
-        status_code=401,
-        headers={"WWW-Authenticate": 'Basic realm="PD Management PoC", charset="UTF-8"'},
     )
 
 
@@ -322,6 +326,16 @@ def create_app(settings: WebSettings | None = None) -> FastAPI:
     install_picker(app, lambda: _connect(settings), settings.database_path.parent,
                    hosted_cache=cached_result if settings.database_url else None)
     catalogue_enabled = hosted_catalogue.enabled(settings)
+    session_secret = os.environ.get("PD_MANAGEMENT_SESSION_SECRET") or None
+    if settings.deployment_profile == "admin-poc-readonly":
+        install_hosted_login(app, settings, session_secret)
+
+    @app.get("/assets/{name}")
+    def asset(name: str):
+        if name not in ASSET_TYPES:
+            return _json({"error": "Not found"}, 404)
+        return FileResponse(ASSET_DIRECTORY / name, media_type=ASSET_TYPES[name],
+                            headers={"Cache-Control": "public, max-age=86400"})
     uploads_enabled = hosted_uploads.enabled(settings)
     onet_writes_enabled = bool(settings.database_url and os.environ.get('PD_ACTIVITY_REVIEW_DATABASE_URL'))
 
@@ -329,19 +343,35 @@ def create_app(settings: WebSettings | None = None) -> FastAPI:
     async def operational_controls(request: Request, call_next):
         request_id = request.headers.get("X-Request-ID", str(uuid.uuid4()))[:128]
         started = time.perf_counter()
+        path = request.url.path
         if (
             settings.deployment_profile == "explorer-demo"
             and (
                 request.method != "GET"
-                or request.url.path not in EXPLORER_DEMO_PATHS
+                or (path not in EXPLORER_DEMO_PATHS and not _is_asset(path))
             )
         ):
             response = _json({"error": "Not found"}, 404)
+        elif settings.deployment_profile == "admin-poc-readonly" and path in LOGIN_PATHS:
+            # Sign-in, sign-out: same-site only, never behind the session check.
+            if request.method == "POST" and (
+                request.headers.get("sec-fetch-site") == "cross-site" or not review_origin_allowed(request)
+            ):
+                response = _json({"error": "Cross-site sign-in rejected"}, 403)
+            else:
+                response = await call_next(request)
         elif settings.deployment_profile == "admin-poc-readonly" and (
-            request.url.path not in POC_PUBLIC_PATHS
+            path not in POC_PUBLIC_PATHS and not _is_asset(path)
         ):
-            if not _valid_basic_credentials(request, settings):
-                response = _basic_challenge()
+            authenticated = session_user(request, settings, session_secret) or _valid_basic_credentials(request, settings)
+            if not authenticated:
+                # API callers get JSON; people are sent to the sign-in page.
+                # No WWW-Authenticate header, so browsers never show the pop-up.
+                response = (
+                    _json({"error": "Please sign in to continue."}, 401)
+                    if path.startswith("/api/") or request.method != "GET"
+                    else login_redirect(request)
+                )
             elif (is_review_write(request) or is_development_write(request) or hosted_uploads.is_upload_write(request) or hosted_catalogue.write_request(request)) and (
                 (hosted_catalogue.write_request(request) and request.headers.get("content-type","").split(";")[0] != "application/json") or
                 (is_review_write(request) and request.headers.get('X-Review-Request') != '1')
@@ -399,11 +429,12 @@ def create_app(settings: WebSettings | None = None) -> FastAPI:
         protected_poc_response = (
             settings.deployment_profile == "admin-poc-readonly"
             and request.url.path not in POC_PUBLIC_PATHS
+            and not _is_asset(request.url.path)
         )
         if request.url.path == "/" or request.url.path.endswith("explorer") or response.headers.get("content-type", "").startswith("application/json") or protected_poc_response:
             response.headers["Cache-Control"] = "no-store"
         if protected_poc_response:
-            response.headers["Vary"] = "Authorization"
+            response.headers["Vary"] = "Authorization, Cookie"
         LOGGER.info(
             "request_completed",
             extra={
@@ -541,7 +572,7 @@ def create_app(settings: WebSettings | None = None) -> FastAPI:
     @app.get('/admin/career-explorer')
     def administrator_explorer():
         html = explorer_page()
-        return HTMLResponse(html.replace('<body>', '<body><div style="padding:8px 24px;background:#eee6f8;color:#102c43;font:14px system-ui">Administrator testing · <a href="/admin/catalogue">Job Catalogue Admin</a> · <a href="/">Home</a></div>', 1))
+        return HTMLResponse(html.replace('<body>', '<body><div style="padding:8px 24px;background:#ECE6DC;color:#22272B;font:14px var(--font)">Administrator testing · <a href="/admin/catalogue">Job catalogue admin</a> · <a href="/">Home</a></div>', 1))
 
     @app.get("/api/career-explorer/candidates")
     def constellation_candidates(request: Request):
@@ -999,7 +1030,7 @@ def create_app(settings: WebSettings | None = None) -> FastAPI:
 
     if settings.admin_login_enabled and settings.deployment_profile=='full':
         from .admin_login import install_login
-        install_login(app,settings,_connect,POC_PUBLIC_PATHS)
+        install_login(app,settings,_connect,POC_PUBLIC_PATHS|{f'/assets/{name}' for name in ASSET_TYPES})
     return app
 
 
