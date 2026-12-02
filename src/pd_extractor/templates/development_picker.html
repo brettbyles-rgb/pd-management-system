@@ -126,7 +126,7 @@ function journey(step){
 }
 function statusNotice(r){
   if(!r)return '';
-  if(r.error)return `<div class="notice error" role="alert">${ICON.warn}<span>${esc(r.error)}</span><button class="btn ghost" id="retry" style="padding:6px 12px">Try again</button></div>`;
+  if(r.error)return `<div class="notice error" role="alert">${ICON.warn}<span>${esc(r.error)}</span>${r.final?'':'<button class="btn ghost" id="retry" style="padding:6px 12px">Try again</button>'}</div>`;
   if(r.status==='stretch')return `<div class="notice info">${ICON.info}<span><b>A stretch at this level.</b> One behavioural indicator connects clearly to your current work, so these activities all practise that one in different ways.</span></div>`;
   if(r.status==='infeasible')return `<div class="notice warning">${ICON.warn}<span>We couldn't find activities for this capability at this level within your current accountabilities. Try a different level, or talk to your manager about a short project that would give you the chance.</span></div>`;
   if(r.status==='missing')return `<div class="notice warning">${ICON.warn}<span>Your position description doesn't list accountabilities we can work from, so there are no suggestions for this capability yet.</span></div>`;
@@ -201,10 +201,13 @@ async function prepare(i){
   try{
     const response=await fetch('/api/activity-picker/prepare',{method:'POST',headers:{'Content-Type':'application/json','X-Development-Request':'1'},body:JSON.stringify({role_id:roleId,...choices[i]})});
     if(response.status===409){await new Promise(r=>setTimeout(r,4000));return prepare(i)}
-    if(!response.ok){let detail='';try{detail=(await response.json()).detail}catch(e){}throw Error(response.status>=500?'We couldn\'t prepare suggestions just now. Try again in a moment.':(detail||'We couldn\'t prepare suggestions for this capability.'))}
+    if(!response.ok){let detail='';try{detail=(await response.json()).detail}catch(e){}
+      // A failed request is held for an administrator; retrying from here can't clear it.
+      if(response.status===503&&/administrator review/i.test(detail||''))throw Object.assign(Error('Suggestions for this capability are on hold after an earlier error. An administrator needs to clear it before they can be prepared again.'),{final:true});
+      throw Object.assign(Error(response.status>=500?'We couldn\'t prepare suggestions this time. The request has been held for an administrator to check.':(detail||'We couldn\'t prepare suggestions for this capability.')),{final:response.status>=500})}
     results[i]=await response.json();
     if(results[i].role){$('role').textContent=results[i].role}
-  }catch(error){results[i]={error:error.message}}
+  }catch(error){results[i]={error:error.message,final:!!error.final}}
   loading=-1;render();
 }
 $('role').textContent=roleTitle||'Your role';

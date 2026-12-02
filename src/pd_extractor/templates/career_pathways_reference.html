@@ -652,7 +652,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:none}
 .cmp-col-h{padding:10px 12px;font-size:12px;font-weight:700;color:var(--ink);border-bottom:1px solid var(--line);border-left:1px solid var(--line-soft);line-height:1.25;text-align:center}
 .cmp-col-h span{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-top:2px}
 .cmp-col-h.you{background:rgba(34,39,43,.03)}
-.cmp-col-h .ybadge{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.1em;color:#fff;background:var(--ink);border-radius:4px;padding:1px 6px;margin-bottom:4px}
+.cmp-col-h .ybadge{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.1em;color:#fff;background:var(--ink);border-radius:4px;padding:1px 6px;margin-bottom:4px;margin-right:6px}
 .cmp-band{max-width:980px;margin:20px auto 0;padding:8px 2px}
 .cmp-band .eyebrow{color:var(--success)} .cmp-band.gap .eyebrow{color:var(--warning)}
 .cmp-band em{font-style:normal;font-weight:600;color:var(--muted);text-transform:none;letter-spacing:0}
@@ -1301,7 +1301,7 @@ async function pickRole(i,onwards){
   if(roleLoadController)roleLoadController.abort();
   const controller=new AbortController();roleLoadController=controller;
   const timeout=setTimeout(()=>controller.abort(),60000);
-  stage.innerHTML=`<div class="scan"><div class="load-card"><span class="eyebrow">Finding your options</span><h2 class="scan-role" style="margin-bottom:0">${esc(R[i].t)}</h2><div class="progress-line" aria-hidden="true"></div><p role="status">Comparing this role with ${R.length.toLocaleString()} others. This usually takes a few seconds.</p><button class="btn ghost" id="cancelRoleLoad">Cancel</button></div></div>`;
+  stage.innerHTML=`<div class="scan"><div class="load-card"><span class="eyebrow">Finding your options</span><h2 class="scan-role" style="margin-bottom:0">${esc(R[i].t)}</h2><div class="progress-line" aria-hidden="true"></div><p role="status">Comparing this role with ${(R.length-1).toLocaleString()} others. This usually takes a few seconds.</p><button class="btn ghost" id="cancelRoleLoad">Cancel</button></div></div>`;
   document.getElementById('cancelRoleLoad').onclick=()=>{roleLoadController=null;controller.abort();S.view='front';renderFront();};
   let poolData;
   try { poolData=await candidates(i,controller.signal); }
