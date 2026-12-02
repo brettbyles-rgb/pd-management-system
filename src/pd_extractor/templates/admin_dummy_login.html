@@ -1,4 +1,13 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PD Manager — Local testing</title>
-<style>body{font:16px/1.5 system-ui;background:#f3f6f9;color:#102c43;margin:0}main{max-width:420px;margin:10vh auto;padding:32px;background:white;border:1px solid #d9e0e7;border-radius:12px}button{padding:12px;width:100%;font:inherit;background:#4b1482;color:white;border:0;border-radius:6px;cursor:pointer}small{color:#566777}#message{color:#8a311b}</style>
-<main><small>Local testing</small><h1>PD Manager</h1><p>Continue to manage the job catalogue, upload positions and test career pathways.</p><button id="continue">Continue to PD Manager →</button><p>No username or password needed for this test version.</p><p id="message" role="status"></p></main>
-<script>document.querySelector('#continue').onclick=async()=>{const b=document.querySelector('#continue');b.disabled=true;try{const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});if(!r.ok){const d=await r.json();throw Error(d.error||'Unable to continue.')}location.href='/'}catch(e){document.querySelector('#message').textContent=e.message;b.disabled=false}};</script></html>
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Local testing — Career Pathways</title>
+<link rel="stylesheet" href="/assets/cpe.css">
+<style>body{min-height:100vh;display:flex;flex-direction:column}main{flex:1;display:grid;place-items:center;padding:40px 20px}.card{width:min(420px,100%);padding:32px}h1{font-size:26px;margin:10px 0 6px}p{color:var(--muted)}.btn.primary{width:100%;padding:13px}#message:empty{display:none}</style>
+</head>
+<body>
+<header class="appbar"><div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div><div class="brand"><strong>Career Pathways</strong><span>TAFE NSW</span></div><span class="poc-tag">Local testing</span></header>
+<main><section class="card"><span class="eyebrow">Local testing</span><h1>PD Manager</h1><p>Continue to manage the job catalogue, upload positions and test career pathways. No username or password is needed for this test version.</p><button class="btn primary" id="continue">Continue to PD Manager</button><p id="message" class="notice error" role="alert"></p></section></main>
+<script>document.querySelector('#continue').onclick=async()=>{const b=document.querySelector('#continue');b.disabled=true;try{const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});if(!r.ok){const d=await r.json();throw Error(d.error||'Unable to continue.')}location.href='/'}catch(e){document.querySelector('#message').textContent=e.message;b.disabled=false}};</script>
+</body></html>
