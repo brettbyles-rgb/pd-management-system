@@ -160,7 +160,7 @@ def export_reference_workbook(connection: Any) -> bytes:
     readme.append([FRAMEWORK_SHEET, "Job-family hierarchy", "Codes must be unique; every parent code must exist."])
     readme.append([MAPPING_SHEET, "Role-to-family mappings", "Use full PD numbers (XXXXX-XX). Mapping codes must exist in the framework; maximum three per role."])
     readme.append([BASELINE, "Cross-family defaults", "Blank = distant; 1 = adjacent; 2 = close. Fill the upper triangle only."])
-    readme.append([LEAVES, "Sub-family and specialisation exceptions", "Filled cells override the baseline; blank cells inherit it. Generalists inherit descendant leaves."])
+    readme.append([LEAVES, "Sub-family and specialisation exceptions", "Across sub-families in the same family, blank means distant. Across families, blank inherits the family baseline. Shared sub-families are automatic."])
     readme.append([])
     readme.append(["Workflow", "Download → edit → validate preview → explicitly apply. Never alter sheet names or header rows."])
     readme["A1"].font = Font(size=15, bold=True, color="082646")

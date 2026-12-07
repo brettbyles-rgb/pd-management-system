@@ -1080,7 +1080,7 @@ function gradeDelta(a,b){
 }
 function honestTake(src,c){
   const g = gradeDelta(src.go,c.role.go);
-  const sameFam = c.rel===-1;
+  const sameFam = src.f===c.role.f;
   if(c.band.key==='close'){
     if(g==='up') return `Most of this job is work someone here already does, at a higher grade. A real step up, not a sideways move.`;
     if(g==='down') return `A lot of common ground, but at a lower grade. One for someone who cares more about the work than the level.`;
@@ -1097,7 +1097,8 @@ function honestTake(src,c){
 }
 
 function relLabel(c,src){
-  if(c.rel===-1) return 'Same job family';
+  if(c.rel===-1) return c.role.unit===src.unit ? 'Same mapped unit' : 'Same sub-family';
+  if(c.role.f===src.f) return 'Different sub-family within '+FAM[c.role.f];
   return FAM[c.role.f];
 }
 function titleCase(s){

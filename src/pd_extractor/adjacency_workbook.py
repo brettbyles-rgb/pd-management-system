@@ -4,7 +4,7 @@ Workbook cells blank/1/2 mean distant/adjacent/close. Database tiers retain
 their historical 2/1/0 encoding, converted only at this boundary.
 """
 from .job_family_import import _code
-from .pathways.adjacency import AdjacencyResolver
+from .pathways.adjacency import AdjacencyResolver, automatic_match
 
 BASELINE = "Family baseline"
 LEAVES = "Leaf exceptions"
@@ -38,8 +38,8 @@ def parse_grids(workbook, framework):
                     continue
                 if isinstance(value, bool) or value not in (1, 2):
                     raise ValueError(f"{name}: {source} / {target} must be blank, 1 or 2")
-                if resolver.path(source)[0] == resolver.path(target)[0]:
-                    raise ValueError(f"{name}: adjacency must be cross-family: {source} / {target}")
+                if automatic_match(resolver.path(source), resolver.path(target)):
+                    raise ValueError(f"{name}: identical units and shared sub-families are automatic: {source} / {target}")
                 cells[source, target] = 2 - int(value)
         for (a, b), tier in cells.items():
             if (b, a) in cells and cells[b, a] != tier:
@@ -65,7 +65,7 @@ def append_grids(workbook, framework, adjacency):
         for i, a in enumerate(codes, 3):
             for j, b in enumerate(codes, 3):
                 cell = sheet.cell(i, j)
-                if resolver.path(a)[0] == resolver.path(b)[0]:
+                if automatic_match(resolver.path(a), resolver.path(b)):
                     cell.fill = PatternFill("solid", fgColor="D9D9D9")
                 elif j > i:
                     tier = adjacency.get((a, b), adjacency.get((b, a), 2))
