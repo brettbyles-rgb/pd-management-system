@@ -31,7 +31,7 @@ from .extractor import extract_document
 from .intelligence_prepare import prepare_pd_intelligence
 from .job_family_import import import_job_family_workbook
 from .career_explorer_ui import render_career_explorer
-from .career_explorer_reference_data import build_reference_payloads
+from .career_explorer_reference_data import build_reference_payloads, explicitly_unmapped_role_ids
 from .mapping_suggestions import (
     _mapping_hierarchy,
     _to_jsonable,
@@ -479,7 +479,8 @@ def career_explorer_neighbours(
     labels that fallback explicitly in the response.
     """
     role_id = str(role_id or "").strip()
-    if not role_id or connection.execute(
+    excluded = explicitly_unmapped_role_ids(connection)
+    if not role_id or role_id in excluded or connection.execute(
         "SELECT 1 FROM position_descriptions WHERE role_id = ?", (role_id,)
     ).fetchone() is None:
         raise KeyError("Role not found")
@@ -530,7 +531,8 @@ def career_explorer_neighbours(
         provisional = True
 
     anchored = {str(value) for value in anchored_role_ids if value}
-    available = [row for row in rows if str(row["role_id"]) not in anchored]
+    hidden = anchored | excluded
+    available = [row for row in rows if str(row["role_id"]) not in hidden]
     total = len(available)
     start = max(0, int(cursor))
     if total and start >= total:

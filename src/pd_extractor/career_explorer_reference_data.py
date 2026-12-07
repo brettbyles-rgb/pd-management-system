@@ -87,6 +87,15 @@ def _family_model(connection: sqlite3.Connection) -> tuple[list[str], list[list[
     return families, tiers
 
 
+def explicitly_unmapped_role_ids(connection):
+    return {str(row["role_id"]) for row in connection.execute(
+        """SELECT p.role_id FROM active_pd_job_family_mappings m
+           JOIN position_descriptions p ON p.id=m.position_description_id
+           WHERE m.mapping_code IS NULL AND LOWER(TRIM(m.mapping_validated))='no mapping'
+             AND p.role_id IS NOT NULL"""
+    )}
+
+
 def build_reference_payloads(connection: sqlite3.Connection) -> tuple[dict[str, Any], dict[str, Any]]:
     """Project the unified database into the reference prototype's two data contracts."""
     node_rows = connection.execute(
@@ -133,6 +142,8 @@ def build_reference_payloads(connection: sqlite3.Connection) -> tuple[dict[str, 
            ORDER BY LOWER(pd.role_title), pd.role_id"""
     ).fetchall()
 
+    excluded = explicitly_unmapped_role_ids(connection)
+    role_rows = [row for row in role_rows if str(row["role_id"]) not in excluded]
     role_ids = [str(row["role_id"]) for row in role_rows]
     role_index = {role_id: index for index, role_id in enumerate(role_ids)}
     total_roles = len(role_ids)
@@ -210,6 +221,8 @@ def build_reference_payloads(connection: sqlite3.Connection) -> tuple[dict[str, 
         ("NSW Public Sector Capability Framework",),
     ):
         role_id = str(row["role_id"])
+        if role_id not in role_index:
+            continue
         name = str(row["capability_name"])
         level = _level(row["normalized_level"])
         if not 1 <= level <= 5:
@@ -318,7 +331,7 @@ def build_reference_payloads(connection: sqlite3.Connection) -> tuple[dict[str, 
         if left != right
     }
     capability_rarity = {
-        name: round(1 - (len(cap_roles[name]) / total_roles), 3)
+        name: round(1 - (len(cap_roles[name]) / max(1, total_roles)), 3)
         for name in capability_names
     }
     route_payload = {

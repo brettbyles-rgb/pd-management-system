@@ -386,7 +386,12 @@ def validate_reference_workbook(connection: Any, path: Path) -> dict[str, Any]:
             errors.append("Every mapping row requires the full PD number (XXXXX-XX) in pd_id")
         elif not re.fullmatch(r"[0-9]{5}-[0-9]{2}", row["pd_id"]):
             errors.append(f"Role {row['pd_id']}: use the full PD number (XXXXX-XX), not the five-digit base ID")
-        if not row["primary_mapping_code"]:
+        no_mapping = row["mapping_validated"].casefold() == "no mapping"
+        if no_mapping and row["primary_mapping_code"]:
+            warnings.append(f"Role {row['pd_id']} has a primary mapping and is treated as mapped despite its No Mapping label")
+        intentional_blank = no_mapping and not any(row[key] for key in (
+            "primary_mapping_code", "secondary_mapping_code", "secondary_2_mapping_code"))
+        if not row["primary_mapping_code"] and not intentional_blank:
             errors.append(f"Role {row['pd_id'] or '(blank)'} requires a primary mapping code")
         role_codes = [
             row[field]
@@ -532,9 +537,10 @@ def apply_reference_workbook(connection: Any, path: Path, *, manage_transaction:
             for position_id in targets:
                 for rank, code_key in ranked:
                     code = source[code_key]
-                    if not code:
+                    # Retain an explicit decision in this release so it survives export and rollback.
+                    if not code and not (rank == 1 and source["mapping_validated"].casefold() == "no mapping"):
                         continue
-                    framework = by_code[code]
+                    framework = by_code.get(code, {})
                     mapping_rows.append(
                         (
                             mapping_id,
@@ -544,12 +550,12 @@ def apply_reference_workbook(connection: Any, path: Path, *, manage_transaction:
                             source["position_title"],
                             source["position_grade"],
                             rank,
-                            code,
-                            framework["name"],
-                            framework["level"],
+                            code or None,
+                            framework.get("name"),
+                            framework.get("level"),
                             source["mapping_validated"],
                             source["validation_notes"],
-                            1,
+                            int(bool(code)),
                         )
                     )
                     mapping_id += 1
