@@ -96,7 +96,7 @@ def explicitly_unmapped_role_ids(connection):
     )}
 
 
-def build_reference_payloads(connection: sqlite3.Connection) -> tuple[dict[str, Any], dict[str, Any]]:
+def build_reference_payloads(connection: sqlite3.Connection, *, eligible_codes=None) -> tuple[dict[str, Any], dict[str, Any]]:
     """Project the unified database into the reference prototype's two data contracts."""
     node_rows = connection.execute(
         "SELECT code, name, level, parent_code FROM job_family_nodes"
@@ -144,6 +144,8 @@ def build_reference_payloads(connection: sqlite3.Connection) -> tuple[dict[str, 
 
     excluded = explicitly_unmapped_role_ids(connection)
     role_rows = [row for row in role_rows if str(row["role_id"]) not in excluded]
+    if eligible_codes is not None:
+        role_rows = [row for row in role_rows if primary_mappings.get(str(row["role_id"])) in eligible_codes]
     role_ids = [str(row["role_id"]) for row in role_rows]
     role_index = {role_id: index for index, role_id in enumerate(role_ids)}
     total_roles = len(role_ids)

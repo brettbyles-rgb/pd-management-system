@@ -552,10 +552,12 @@ def create_app(settings: WebSettings | None = None) -> FastAPI:
             except ValueError as error:
                 return _json({'error':str(error)},400)
 
-    def explorer_page():
+    def explorer_page(request):
         from .activity_admin import published
         with hosted_catalogue.writer(settings, _connect) as connection:
-            route_payload, constellation_payload = build_reference_payloads(connection)
+            from .matrix_suggestions import matrix_ratings
+            eligible_codes = matrix_ratings() if request.query_params.get("ranking") == "matrix" else None
+            route_payload, constellation_payload = build_reference_payloads(connection, eligible_codes=eligible_codes)
             if settings.database_url and os.environ.get('PD_ACTIVITY_REVIEW_DATABASE_URL'):
                 from contextlib import closing
                 from .onet_review_api import cloud_connector
@@ -566,12 +568,12 @@ def create_app(settings: WebSettings | None = None) -> FastAPI:
         return render_career_explorer(route_payload, constellation_payload)
 
     @app.get("/career-explorer")
-    def career_explorer():
-        return HTMLResponse(explorer_page())
+    def career_explorer(request: Request):
+        return HTMLResponse(explorer_page(request))
 
     @app.get('/admin/career-explorer')
-    def administrator_explorer():
-        html = explorer_page()
+    def administrator_explorer(request: Request):
+        html = explorer_page(request)
         return HTMLResponse(html.replace('<body>', '<body><div style="padding:8px 24px;background:#ECE6DC;color:#22272B;font:14px var(--font)">Administrator testing · <a href="/admin/catalogue">Job catalogue admin</a> · <a href="/">Home</a></div>', 1))
 
     @app.get("/api/career-explorer/candidates")
@@ -579,6 +581,9 @@ def create_app(settings: WebSettings | None = None) -> FastAPI:
         from .constellation_service import ranked_explorer_candidates
         with _connect(settings) as connection:
             try:
+                if request.query_params.get("ranking") == "matrix":
+                    from .matrix_suggestions import matrix_candidates
+                    return _json(matrix_candidates(connection, request.query_params.get("role_id", "")))
                 return _json(ranked_explorer_candidates(connection,
                     request.query_params.get("role_id", ""),
                     allow_down=request.query_params.get("allow_down", "false") == "true"))

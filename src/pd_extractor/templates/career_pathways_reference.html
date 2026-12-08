@@ -970,12 +970,13 @@ function exactWork(source,target){
   return {shared:right.filter(id=>have.has(id)),gap:right.filter(id=>!have.has(id)),
     basis:reviewed?'Completed activity reviews':'Existing role profiles'};
 }
+const matrixMode = new URLSearchParams(location.search).get('ranking') === 'matrix';
 const candidatePools = new Map();
 let allowDown = false;
 async function candidates(srcIdx,signal){
   const key=R[srcIdx].id+'|'+allowDown;
   if(candidatePools.has(key)) return candidatePools.get(key);
-  const response=await fetch('/api/career-explorer/candidates?role_id='+encodeURIComponent(R[srcIdx].id)+'&allow_down='+allowDown,{signal});
+  const response=await fetch('/api/career-explorer/candidates?role_id='+encodeURIComponent(R[srcIdx].id)+'&allow_down='+allowDown+(matrixMode?'&ranking=matrix':''),{signal});
   if(!response.ok) throw new Error('Could not load pathway suggestions. Please try again.');
   const data=await response.json();
   const byId=new Map(R.map((r,i)=>[r.id,i]));
@@ -1046,6 +1047,11 @@ function roleSim(a,b){
    and let each set step further out. Set one is the reassuring neighbourhood;
    cycling is the act of choosing to look further afield. */
 function makeBatches(cands, hook, max=25){
+  if(matrixMode){
+    const batches=[];
+    for(let i=0;i<cands.length;i+=batchSize()) batches.push(cands.slice(i,i+batchSize()));
+    return batches;
+  }
   const BATCH = batchSize();
   const anchor = hook ? hook.role : (cands[0] && cands[0].role);
   const active = prefsActive();
@@ -1079,6 +1085,7 @@ function gradeDelta(a,b){
   return 'level';
 }
 function honestTake(src,c){
+  if(matrixMode) return c.link_label+' · '+c.source_code+' ↔ '+c.target_code;
   const g = gradeDelta(src.go,c.role.go);
   const sameFam = src.f===c.role.f;
   if(c.band.key==='close'){
@@ -1228,7 +1235,7 @@ function renderFront(){
         <div class="search-field">
           ${ICONS.search}
           <input id="q" type="text" autocomplete="off" spellcheck="false"
-                 placeholder="Search ${R.length.toLocaleString()} roles by title" value="${esc(S.query)}"
+                 placeholder="${matrixMode?'Matrix test · ':''}Search ${R.length.toLocaleString()} roles by title" value="${esc(S.query)}"
                  role="combobox" aria-expanded="${S.results.length>0}" aria-controls="results" aria-autocomplete="list">
           <button class="clear" id="clearQ" aria-label="Clear search" ${S.query?'':'hidden'}>&times;</button>
         </div>
@@ -1326,7 +1333,7 @@ async function pickRole(i,onwards){
   const notDown = c => c.role.go >= srcGo - 8;
   const cross   = c => c.rel !== -1;
   const openMove = S.pref.move==='any';
-  const pool = S.cands.slice().sort((a,b)=>{
+  const pool = matrixMode ? S.cands : S.cands.slice().sort((a,b)=>{
     if(!openMove){ const ad=notDown(a)?0:1, bd=notDown(b)?0:1; if(ad!==bd) return ad-bd; }
     const ac=cross(a)?0:1, bc=cross(b)?0:1; if(ac!==bc) return ac-bc;
     return (b.prop-a.prop)||(b.score-a.score);
@@ -1378,7 +1385,7 @@ function walkHTML(){
   if(!h){
     return `<div class="walk-body"><div class="step-mid">
       <h3 class="step-h">We could not find a confident direction from this role yet.</h3>
-      <p class="step-p">That usually means the role's activity profile is thin, or its job family has few close neighbours. Try a nearby role to see how the tool behaves.</p>
+      <p class="step-p">${matrixMode?'No other active catalogue role has a matching primary code or a rated link from this code.':"That usually means the role's activity profile is thin, or its job family has few close neighbours. Try a nearby role to see how the tool behaves."}</p>
     </div></div>
     <div class="walk-foot"><button class="btn ghost grow" id="backToSearch">Choose another role</button></div>`;
   }
@@ -1389,7 +1396,7 @@ function walkHTML(){
       <span class="hook-from">Starting from <b>${esc(src.t)}</b></span>
       <h3 class="step-h">${esc(h.role.t)}</h3>
       <p class="step-p">Your role shares ${h.shared.length} ${h.shared.length===1?'activity':'activities'} with this role.</p>
-      <p class="step-p">[Placeholder text - probably not the first place you'd look]</p>
+      <p class="step-p">${matrixMode?esc(h.link_label+' · '+h.source_code+' ↔ '+h.target_code):''}</p>
       ${S.away&&S.away.length>1?`<button class="hook-swap" id="hookSwap">Not the direction you'd pick? Show another &rarr;</button>`:''}
     </div>`;
   } else if(S.step===2){
@@ -1500,7 +1507,7 @@ function branchButtons(node){
   const count=page&&page.total?`${page.start}–${page.end} of ${page.total}`:'0 of 0';
   return `<div class="branch-row">
     <button class="btn wide" id="nextFan" ${pool.length&&S.g.nodes.filter(n=>n.parent===source.id&&n.anchored).length<3?'':'disabled'}>Less obvious › ${count}</button>
-    <label><input type="checkbox" id="allowDown" ${allowDown?'checked':''}> Permit lower-graded roles</label>
+    ${matrixMode?'':`<label><input type="checkbox" id="allowDown" ${allowDown?'checked':''}> Permit lower-graded roles</label>`}
   </div>`;
 }
 let panelExpanded=false;
@@ -1527,7 +1534,8 @@ function detailHTML(){
         <h2>${esc(node.role.t)}</h2>
         <div class="detail-meta"><span class="tag">${esc(node.role.g)}</span></div>
       </div>
-      <div class="detail-b"><p class="overlap-line">These are the strongest matches from your role. Keep a suggestion to explore from it, or page through less obvious options.</p></div>
+      <div class="detail-b"><p class="overlap-line">${matrixMode?'Matrix links from primary code '+esc(src.unit||'unmapped')+'. Exact matches first, then strong (2), then adjacent (1).':'These are the strongest matches from your role. Keep a suggestion to explore from it, or page through less obvious options.'}</p>
+      ${matrixMode?`<details><summary>Review all ${S.cands.length} matrix links</summary><ol>${S.cands.map(c=>`<li>${esc(c.role.t)} · ${esc(c.target_code)} · ${esc(c.link_label)}</li>`).join('')}</ol></details>`:''}</div>
       <div class="detail-f">${branchButtons(node)}</div>
     </aside>`;
   }
@@ -1543,7 +1551,7 @@ function detailHTML(){
         <button class="x" id="closeDetail" aria-label="Close">${ICONS.x}</button></div>
       </div>
       <h2>${esc(c.role.t)}</h2>
-      <div class="detail-meta"><span class="tag">${esc(c.role.g)}</span></div>
+      <div class="detail-meta"><span class="tag">${esc(c.role.g)}</span>${matrixMode?`<span>${esc(c.link_label)} · ${esc(c.source_code)} ↔ ${esc(c.target_code)}</span>`:''}</div>
       <div class="node-actions">
         <button class="btn bank-btn ${isBanked(node.ri)?'on':''}" id="bankBtn" aria-pressed="${isBanked(node.ri)}">${isBanked(node.ri)?ICONS.bookmarkfill:ICONS.bookmark}<span>${isBanked(node.ri)?'Shortlisted':(S.banked.length>=BANK_MAX?'Shortlist full (3)':'Add to shortlist')}</span></button>
       </div>
