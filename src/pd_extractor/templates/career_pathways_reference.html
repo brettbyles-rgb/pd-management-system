@@ -1507,7 +1507,7 @@ function branchButtons(node){
   const count=page&&page.total?`${page.start}–${page.end} of ${page.total}`:'0 of 0';
   return `<div class="branch-row">
     <button class="btn wide" id="nextFan" ${pool.length&&S.g.nodes.filter(n=>n.parent===source.id&&n.anchored).length<3?'':'disabled'}>Less obvious › ${count}</button>
-    ${matrixMode?'':`<label><input type="checkbox" id="allowDown" ${allowDown?'checked':''}> Permit lower-graded roles</label>`}
+    <label><input type="checkbox" id="allowDown" ${allowDown?'checked':''}> Permit lower-graded roles</label>
   </div>`;
 }
 let panelExpanded=false;
@@ -2215,6 +2215,9 @@ function wireCard(){
   if(down) down.addEventListener('change',async()=>{
     const previous=allowDown;allowDown=down.checked;
     try{
+      if(matrixMode){
+        S.cands=await candidates(S.srcIdx); S.selNode=null; initGraph(); renderExplore(); return;
+      }
       const anchored=S.g.nodes.filter(n=>n.anchored);
       const pools=await Promise.all(anchored.map(n=>candidates(n.ri)));
       anchored.forEach((n,i)=>{n.pool=pools[i];n.cursor=0;fillFan(n);});

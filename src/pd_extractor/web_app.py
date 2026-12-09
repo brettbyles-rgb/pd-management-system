@@ -583,7 +583,8 @@ def create_app(settings: WebSettings | None = None) -> FastAPI:
             try:
                 if request.query_params.get("ranking") == "matrix":
                     from .matrix_suggestions import matrix_candidates
-                    return _json(matrix_candidates(connection, request.query_params.get("role_id", "")))
+                    return _json(matrix_candidates(connection, request.query_params.get("role_id", ""),
+                                                   allow_down=request.query_params.get("allow_down", "false") == "true"))
                 return _json(ranked_explorer_candidates(connection,
                     request.query_params.get("role_id", ""),
                     allow_down=request.query_params.get("allow_down", "false") == "true"))
