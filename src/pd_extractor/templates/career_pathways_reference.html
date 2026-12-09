@@ -970,13 +970,12 @@ function exactWork(source,target){
   return {shared:right.filter(id=>have.has(id)),gap:right.filter(id=>!have.has(id)),
     basis:reviewed?'Completed activity reviews':'Existing role profiles'};
 }
-const matrixMode = new URLSearchParams(location.search).get('ranking') === 'matrix';
 const candidatePools = new Map();
 let allowDown = false;
 async function candidates(srcIdx,signal){
   const key=R[srcIdx].id+'|'+allowDown;
   if(candidatePools.has(key)) return candidatePools.get(key);
-  const response=await fetch('/api/career-explorer/candidates?role_id='+encodeURIComponent(R[srcIdx].id)+'&allow_down='+allowDown+(matrixMode?'&ranking=matrix':''),{signal});
+  const response=await fetch('/api/career-explorer/candidates?role_id='+encodeURIComponent(R[srcIdx].id)+'&allow_down='+allowDown,{signal});
   if(!response.ok) throw new Error('Could not load pathway suggestions. Please try again.');
   const data=await response.json();
   const byId=new Map(R.map((r,i)=>[r.id,i]));
@@ -1046,35 +1045,9 @@ function roleSim(a,b){
    whole organisation. We order the candidate pool by closeness to the hook
    and let each set step further out. Set one is the reassuring neighbourhood;
    cycling is the act of choosing to look further afield. */
-function makeBatches(cands, hook, max=25){
-  if(matrixMode){
-    const batches=[];
-    for(let i=0;i<cands.length;i+=batchSize()) batches.push(cands.slice(i,i+batchSize()));
-    return batches;
-  }
-  const BATCH = batchSize();
-  const anchor = hook ? hook.role : (cands[0] && cands[0].role);
-  const active = prefsActive();
-  let pool = cands.slice(0, max).map(c=>({c, s:(anchor?roleSim(anchor,c.role):c.score) + prefScore(c)}));
-  pool.sort((a,b)=> b.s - a.s || b.c.score - a.c.score);
-
-  /* Drop near-identical titles so a set is a range of roles, not the same
-     role three times over. Conservative — only very close title matches go. */
-  const kept=[]; 
-  for(const p of pool){
-    if(kept.some(k=> sameJob(k.c.role.t, p.c.role.t))) continue;
-    kept.push(p);
-  }
-  /* Pin the walked role to the front of set one — but only when the person
-     hasn't steered. Once they express a preference, let it win. */
-  if(hook && !active){
-    const hi=kept.findIndex(p=>p.c.i===hook.i);
-    if(hi>0){ const [h]=kept.splice(hi,1); kept.unshift(h); }
-    else if(hi<0){ kept.unshift({c:hook,s:1}); }
-  }
-
+function makeBatches(cands){
   const batches=[];
-  for(let i=0;i<kept.length;i+=BATCH) batches.push(kept.slice(i,i+BATCH).map(p=>p.c));
+  for(let i=0;i<cands.length;i+=batchSize()) batches.push(cands.slice(i,i+batchSize()));
   return batches;
 }
 
@@ -1085,22 +1058,7 @@ function gradeDelta(a,b){
   return 'level';
 }
 function honestTake(src,c){
-  if(matrixMode) return c.link_label+' · '+c.source_code+' ↔ '+c.target_code;
-  const g = gradeDelta(src.go,c.role.go);
-  const sameFam = src.f===c.role.f;
-  if(c.band.key==='close'){
-    if(g==='up') return `Most of this job is work someone here already does, at a higher grade. A real step up, not a sideways move.`;
-    if(g==='down') return `A lot of common ground, but at a lower grade. One for someone who cares more about the work than the level.`;
-    return sameFam
-      ? `Close to the current role and at a similar level — the safe move rather than the surprising one.`
-      : `Close in the work itself, but in a different part of the organisation. More a change of setting than a change of job.`;
-  }
-  if(c.band.key==='related'){
-    if(g==='up') return `Real common ground, but a step up as well as a step across. The new parts would take some deliberate building.`;
-    return `A genuine change of focus with shared ground underneath. Not starting from scratch, but there would be learning.`;
-  }
-  if(g==='up') return `A stretch, and at a higher grade. The overlap is real but thin — a direction to work towards, not a next step.`;
-  return `A stretch. The link is real but narrow, so it would take deliberate effort. One to explore if the work appeals.`;
+  return c.link_label+' · '+c.source_code+' ↔ '+c.target_code;
 }
 
 function relLabel(c,src){
@@ -1235,7 +1193,7 @@ function renderFront(){
         <div class="search-field">
           ${ICONS.search}
           <input id="q" type="text" autocomplete="off" spellcheck="false"
-                 placeholder="${matrixMode?'Matrix test · ':''}Search ${R.length.toLocaleString()} roles by title" value="${esc(S.query)}"
+                 placeholder="Search ${R.length.toLocaleString()} roles by title" value="${esc(S.query)}"
                  role="combobox" aria-expanded="${S.results.length>0}" aria-controls="results" aria-autocomplete="list">
           <button class="clear" id="clearQ" aria-label="Clear search" ${S.query?'':'hidden'}>&times;</button>
         </div>
@@ -1325,19 +1283,7 @@ async function pickRole(i,onwards){
   if(onwards && S.srcIdx!==null) S.trail.push(S.srcIdx); else S.trail=[];
   S.srcIdx=i;
   S.cands=poolData;
-  /* Choosing the headline direction. Preference order, unless the person has
-     said they're open to either: not-a-demotion first, then a surprising
-     (different-field) move over a same-field one, then most overlap. So a
-     close move in your own field beats a demotion into another field. */
-  const srcGo = R[i].go;
-  const notDown = c => c.role.go >= srcGo - 8;
-  const cross   = c => c.rel !== -1;
-  const openMove = S.pref.move==='any';
-  const pool = matrixMode ? S.cands : S.cands.slice().sort((a,b)=>{
-    if(!openMove){ const ad=notDown(a)?0:1, bd=notDown(b)?0:1; if(ad!==bd) return ad-bd; }
-    const ac=cross(a)?0:1, bc=cross(b)?0:1; if(ac!==bc) return ac-bc;
-    return (b.prop-a.prop)||(b.score-a.score);
-  });
+  const pool = S.cands;
   S.away = pool; S.hookIdx = 0;
   S.hook = pool[0] || null;
   S.batches=makeBatches(S.cands, S.hook);   // batches anchored on the hook
@@ -1385,7 +1331,7 @@ function walkHTML(){
   if(!h){
     return `<div class="walk-body"><div class="step-mid">
       <h3 class="step-h">We could not find a confident direction from this role yet.</h3>
-      <p class="step-p">${matrixMode?'No other active catalogue role has a matching primary code or a rated link from this code.':"That usually means the role's activity profile is thin, or its job family has few close neighbours. Try a nearby role to see how the tool behaves."}</p>
+      <p class="step-p">No linked role meets the current grade limits.</p>
     </div></div>
     <div class="walk-foot"><button class="btn ghost grow" id="backToSearch">Choose another role</button></div>`;
   }
@@ -1396,7 +1342,7 @@ function walkHTML(){
       <span class="hook-from">Starting from <b>${esc(src.t)}</b></span>
       <h3 class="step-h">${esc(h.role.t)}</h3>
       <p class="step-p">Your role shares ${h.shared.length} ${h.shared.length===1?'activity':'activities'} with this role.</p>
-      <p class="step-p">${matrixMode?esc(h.link_label+' · '+h.source_code+' ↔ '+h.target_code):''}</p>
+      <p class="step-p">${esc(h.link_label+' · '+h.source_code+' ↔ '+h.target_code)}</p>
       ${S.away&&S.away.length>1?`<button class="hook-swap" id="hookSwap">Not the direction you'd pick? Show another &rarr;</button>`:''}
     </div>`;
   } else if(S.step===2){
@@ -1534,8 +1480,8 @@ function detailHTML(){
         <h2>${esc(node.role.t)}</h2>
         <div class="detail-meta"><span class="tag">${esc(node.role.g)}</span></div>
       </div>
-      <div class="detail-b"><p class="overlap-line">${matrixMode?'Matrix links from primary code '+esc(src.unit||'unmapped')+'. Exact matches first, then strong (2), then adjacent (1).':'These are the strongest matches from your role. Keep a suggestion to explore from it, or page through less obvious options.'}</p>
-      ${matrixMode?`<details><summary>Review all ${S.cands.length} matrix links</summary><ol>${S.cands.map(c=>`<li>${esc(c.role.t)} · ${esc(c.target_code)} · ${esc(c.link_label)}</li>`).join('')}</ol></details>`:''}</div>
+      <div class="detail-b"><p class="overlap-line">${'Matrix links from primary code '+esc(src.unit||'unmapped')+'. Exact matches first, then strong (2), then adjacent (1).'}</p>
+      <details><summary>Review all ${S.cands.length} matrix links</summary><ol>${S.cands.map(c=>`<li>${esc(c.role.t)} · ${esc(c.target_code)} · ${esc(c.link_label)}</li>`).join('')}</ol></details></div>
       <div class="detail-f">${branchButtons(node)}</div>
     </aside>`;
   }
@@ -1551,7 +1497,7 @@ function detailHTML(){
         <button class="x" id="closeDetail" aria-label="Close">${ICONS.x}</button></div>
       </div>
       <h2>${esc(c.role.t)}</h2>
-      <div class="detail-meta"><span class="tag">${esc(c.role.g)}</span>${matrixMode?`<span>${esc(c.link_label)} · ${esc(c.source_code)} ↔ ${esc(c.target_code)}</span>`:''}</div>
+      <div class="detail-meta"><span class="tag">${esc(c.role.g)}</span><span>${esc(c.link_label)} · ${esc(c.source_code)} ↔ ${esc(c.target_code)}</span></div>
       <div class="node-actions">
         <button class="btn bank-btn ${isBanked(node.ri)?'on':''}" id="bankBtn" aria-pressed="${isBanked(node.ri)}">${isBanked(node.ri)?ICONS.bookmarkfill:ICONS.bookmark}<span>${isBanked(node.ri)?'Shortlisted':(S.banked.length>=BANK_MAX?'Shortlist full (3)':'Add to shortlist')}</span></button>
       </div>
@@ -2215,14 +2161,7 @@ function wireCard(){
   if(down) down.addEventListener('change',async()=>{
     const previous=allowDown;allowDown=down.checked;
     try{
-      if(matrixMode){
-        S.cands=await candidates(S.srcIdx); S.selNode=null; initGraph(); renderExplore(); return;
-      }
-      const anchored=S.g.nodes.filter(n=>n.anchored);
-      const pools=await Promise.all(anchored.map(n=>candidates(n.ri)));
-      anchored.forEach((n,i)=>{n.pool=pools[i];n.cursor=0;fillFan(n);});
-      S.cands=anchored.find(n=>n.id===0).pool;
-      renderExplore();
+      S.cands=await candidates(S.srcIdx); S.selNode=null; initGraph(); renderExplore();
     }catch(error){allowDown=previous;down.checked=previous;alert(error.message);}
   });
   on('pathBtn',()=>{ const n=gById(S.selNode); if(n){ S.pathTo=n.ri; S.selNode=null; renderExplore(); } });

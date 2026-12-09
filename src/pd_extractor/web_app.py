@@ -556,7 +556,7 @@ def create_app(settings: WebSettings | None = None) -> FastAPI:
         from .activity_admin import published
         with hosted_catalogue.writer(settings, _connect) as connection:
             from .matrix_suggestions import matrix_ratings
-            eligible_codes = matrix_ratings() if request.query_params.get("ranking") == "matrix" else None
+            eligible_codes = matrix_ratings()
             route_payload, constellation_payload = build_reference_payloads(connection, eligible_codes=eligible_codes)
             if settings.database_url and os.environ.get('PD_ACTIVITY_REVIEW_DATABASE_URL'):
                 from contextlib import closing
@@ -578,14 +578,10 @@ def create_app(settings: WebSettings | None = None) -> FastAPI:
 
     @app.get("/api/career-explorer/candidates")
     def constellation_candidates(request: Request):
-        from .constellation_service import ranked_explorer_candidates
+        from .matrix_suggestions import matrix_candidates
         with _connect(settings) as connection:
             try:
-                if request.query_params.get("ranking") == "matrix":
-                    from .matrix_suggestions import matrix_candidates
-                    return _json(matrix_candidates(connection, request.query_params.get("role_id", ""),
-                                                   allow_down=request.query_params.get("allow_down", "false") == "true"))
-                return _json(ranked_explorer_candidates(connection,
+                return _json(matrix_candidates(connection,
                     request.query_params.get("role_id", ""),
                     allow_down=request.query_params.get("allow_down", "false") == "true"))
             except KeyError:

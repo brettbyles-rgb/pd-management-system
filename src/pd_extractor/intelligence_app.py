@@ -934,14 +934,15 @@ def make_handler(database_path: Path, model_name: str):
                     return
                 if path == "/career-explorer":
                     with connect_database(database_path) as connection:
-                        route_payload, constellation_payload = build_reference_payloads(connection)
+                        from .matrix_suggestions import matrix_ratings
+                        route_payload, constellation_payload = build_reference_payloads(connection, eligible_codes=matrix_ratings())
                         self._html(render_career_explorer(route_payload, constellation_payload))
                     return
                 if path == "/api/career-explorer/candidates":
-                    from .constellation_service import ranked_explorer_candidates
+                    from .matrix_suggestions import matrix_candidates
                     with connect_database(database_path) as connection:
                         try:
-                            payload = ranked_explorer_candidates(connection,
+                            payload = matrix_candidates(connection,
                                 params.get("role_id", [""])[0],
                                 allow_down=params.get("allow_down", ["false"])[0] == "true")
                         except KeyError:
