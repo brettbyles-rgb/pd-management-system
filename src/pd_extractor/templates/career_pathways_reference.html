@@ -1057,8 +1057,17 @@ function gradeDelta(a,b){
   if(d<=-25) return 'down';
   return 'level';
 }
-function honestTake(src,c){
-  return c.link_label+' · '+c.source_code+' ↔ '+c.target_code;
+function suggestionReason(c){
+  if(c.rel===-1) return 'Both roles are in the same area of the job framework.';
+  return c.score===2
+    ? 'The job framework identifies a strong link between these two areas of work.'
+    : 'The job framework identifies these as related areas of work.';
+}
+function workComparison(c){
+  const count=c.gap.length;
+  if(!count) return 'All the activities listed for this role also appear in your current role.';
+  return count===1 ? 'One activity listed for this role is new to your current role profile.'
+    : `There are ${count} activities listed for this role that do not appear in your current role profile.`;
 }
 
 function relLabel(c,src){
@@ -1347,7 +1356,7 @@ function walkHTML(){
       <span class="hook-from">Starting from <b>${esc(src.t)}</b></span>
       <h3 class="step-h">${esc(h.role.t)}</h3>
       <p class="step-p">Your role shares ${h.shared.length} ${h.shared.length===1?'activity':'activities'} with this role.</p>
-      <p class="step-p">${esc(h.link_label+' · '+h.source_code+' ↔ '+h.target_code)}</p>
+      <p class="step-p">${esc(suggestionReason(h))}</p>
       ${S.away&&S.away.length>1?`<button class="hook-swap" id="hookSwap">Not the direction you'd pick? Show another &rarr;</button>`:''}
     </div>`;
   } else if(S.step===2){
@@ -1358,11 +1367,11 @@ function walkHTML(){
     body=`<h3 class="step-h small">And this would be new</h3>
       <p class="step-p" style="margin-bottom:14px">Activities unlike those in your current role</p>
       <p class="eyebrow">Activities Performed In The Role</p><div class="acts">${gaps.map(c=>actRow(c,'new')).join('')||'<p>No additional activities recorded.</p>'}</div>
-      <div class="honest"><span class="eyebrow">Worth knowing</span><p>${esc(honestTake(src,h))}</p></div>`;
+      <div class="honest"><span class="eyebrow">Worth knowing</span><p>${esc(workComparison(h))}</p></div>`;
   } else {
     body=`<div>
-      <h3 class="step-h">That is one direction. There are plenty more.</h3>
-      <p class="step-p" style="margin-bottom:16px">Next is a map of the other directions: somewhere to explore them at your own pace, no walk-through required. Roles that sit closer share more of the work someone in your role already does.</p>
+      <h3 class="step-h">Explore your pathway map</h3>
+      <p class="step-p" style="margin-bottom:16px">Select a role on the map to compare its activities with yours. Keep a role to explore where you could go from there.</p>
     </div>
     <div style="margin-top:22px;padding-bottom:6px">
       <button class="btn primary wide" id="reveal">${ICONS.map}<span>Explore the other directions</span></button>
@@ -1485,8 +1494,8 @@ function detailHTML(){
         <h2>${esc(node.role.t)}</h2>
         <div class="detail-meta"><span class="tag">${esc(node.role.g)}</span></div>
       </div>
-      <div class="detail-b"><p class="overlap-line">${'Matrix links from primary code '+esc(src.unit||'unmapped')+'. Exact matches first, then strong (2), then adjacent (1).'}</p>
-      <details><summary>Review all ${S.cands.length} matrix links</summary><ol>${S.cands.map(c=>`<li>${esc(c.role.t)} · ${esc(c.target_code)} · ${esc(c.link_label)}</li>`).join('')}</ol></details></div>
+      <div class="detail-b"><p class="overlap-line">Select a suggested role to compare its grade and activities, or keep it to explore the next step.</p>
+      <details><summary>View suggested roles (${S.cands.length})</summary><ol>${S.cands.map(c=>`<li>${esc(c.role.t)}</li>`).join('')}</ol></details></div>
       <div class="detail-f">${branchButtons(node)}</div>
     </aside>`;
   }
@@ -1502,7 +1511,7 @@ function detailHTML(){
         <button class="x" id="closeDetail" aria-label="Close">${ICONS.x}</button></div>
       </div>
       <h2>${esc(c.role.t)}</h2>
-      <div class="detail-meta"><span class="tag">${esc(c.role.g)}</span><span>${esc(c.link_label)} · ${esc(c.source_code)} ↔ ${esc(c.target_code)}</span></div>
+      <div class="detail-meta"><span class="tag">${esc(c.role.g)}</span></div>
       <div class="node-actions">
         <button class="btn bank-btn ${isBanked(node.ri)?'on':''}" id="bankBtn" aria-pressed="${isBanked(node.ri)}">${isBanked(node.ri)?ICONS.bookmarkfill:ICONS.bookmark}<span>${isBanked(node.ri)?'Shortlisted':(S.banked.length>=BANK_MAX?'Shortlist full (3)':'Add to shortlist')}</span></button>
       </div>
