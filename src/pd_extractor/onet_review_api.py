@@ -27,7 +27,7 @@ def is_review_write(request):
     if request.method == 'POST' and len(parts) == 5 and parts[:3] == ['api','onet-review','components']:
         return parts[4] in {'start','save','step'}
     if request.method == 'POST' and len(parts) == 5 and parts[:3] == ['api','onet-review','work-items']:
-        return parts[4] in {'start','save','step','links','catalogue'}
+        return parts[4] in {'start','save','step','links','catalogue','passages','passage-step','passage-save'}
     return request.method == 'POST' and len(parts) == 5 and parts[:2] == ['api','onet-review'] and (parts[4] in {'open','save','prepare-scoring'} or (parts[2]=='catalogue' and parts[4] in {'create','retire','note','label'}) or (parts[2]=='jobs' and parts[4] in {'result','review'}) or (parts[2]=='pd' and parts[4] in {'start','copy'}) or (parts[2]=='jev' and parts[4] in {'step','review'}))
 
 

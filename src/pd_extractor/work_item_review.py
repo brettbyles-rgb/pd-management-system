@@ -232,7 +232,7 @@ def save(c, rid, actor, payload, *, version=None, manual=False, locked_catalogue
     source = json.loads(r['source_json'])
     if 'highlights' in payload:
         validate_highlights(payload['highlights'], {'accountabilities': [
-            {'id': e['source_id'], 'text': e['text']} for e in source['evidence']]})
+            {'id': e['source_id'], 'text': e['text']} for e in [*source['evidence'], *source.get('excluded', [])]]})
     if 'notes' in payload and (not isinstance(payload['notes'], str) or len(payload['notes']) > 10000):
         raise ReviewError('Review notes must be text of at most 10,000 characters')
     links = rules.validate_links(selected, {x['source_id'] for x in source['evidence']}, payload.get('links',{}))

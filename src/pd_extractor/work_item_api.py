@@ -58,6 +58,31 @@ def make_router(connect, live_connect, identity, transaction):
         identity(request)
         return Path(__file__).with_name('templates').joinpath('work_item_review.html').read_text(encoding='utf-8')
 
+    @router.get('/work-item-review-2', response_class=HTMLResponse)
+    def page_two(request: Request):
+        html = page(request)
+        script = Path(__file__).with_name('templates').joinpath('work_item_passages.js').read_text(encoding='utf-8')
+        return html.replace('<html lang="en">', '<html lang="en" data-passage-review>').replace(
+            '>Work item review<', '>Work Item Review 2<').replace('</html>', '<script>'+script+'</script></html>')
+
+    @router.post('/api/onet-review/work-items/{rid}/passages')
+    def prepare_passages(rid: str, request: Request):
+        from .work_item_passages import prepare
+        identity(request)
+        with transaction() as c:
+            return prepare(c, rid)
+
+    @router.post('/api/onet-review/work-items/{rid}/passage-step')
+    async def passage_step(rid: str, request: Request):
+        from .work_item_passages import score
+        identity(request)
+        payload = await body(request)
+        try:
+            return await run_in_threadpool(score, connect, rid, str(payload.get('batch', '')),
+                                           os.environ.get('TYPESAFE_API_KEY', ''), payload.get('retry') is True)
+        except ReviewError as e:
+            raise HTTPException(e.status, str(e)) from None
+
     @router.get('/api/onet-review/work-items/catalogues')
     def catalogues(request:Request):
         identity(request)
@@ -73,6 +98,9 @@ def make_router(connect, live_connect, identity, transaction):
                 from .work_item_pilot import import_review
                 return import_review(c,pd_id,payload.get('version'),source(pd_id),actor,payload['pilot_preview_hash'])
             if payload.get('copy_from'):
+                if payload.get('passage_review') is True:
+                    from .work_item_passages import copy_selections
+                    return copy_selections(c, pd_id, payload, source(pd_id), actor)
                 return workflow.copy_start(c,pd_id,payload.get('version'),source(pd_id),payload['copy_from'],payload.get('copy_revision'),actor)
             return workflow.start(c,pd_id,payload.get('version'),source(pd_id))
 
@@ -104,6 +132,7 @@ def make_router(connect, live_connect, identity, transaction):
             raise HTTPException(503,'Scoring could not be confirmed. Reopen to check saved progress; requests will not be repeated.') from None
 
     @router.post('/api/onet-review/work-items/{rid}/save')
+    @router.post('/api/onet-review/work-items/{rid}/passage-save')
     async def save(rid:str,request:Request):
         actor=identity(request)
         payload=await body(request)
@@ -116,6 +145,8 @@ def make_router(connect, live_connect, identity, transaction):
                 r=workflow.review(c,rid)
                 if digest(source(r['pd_id']))!=r['source_hash']:
                     raise ReviewError('The PD has changed. Saved draft remains available; reopen the current PD.',409)
+                if request.url.path.endswith('/passage-save'):
+                    return workflow.save(c,rid,actor,payload,version=r['version'],manual=True)
                 return workflow.save(c,rid,actor,payload,version=r['version'])
         return await run_in_threadpool(persist)
 
