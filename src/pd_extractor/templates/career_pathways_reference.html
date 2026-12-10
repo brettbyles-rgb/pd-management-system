@@ -1182,6 +1182,7 @@ function highlight(title,q){
 }
 
 function renderFront(){
+  if(roleLoadController){roleLoadController.abort();roleLoadController=null;}
   roleChip.hidden = S.srcIdx===null;
   stage.innerHTML = `
   <div class="frontdoor">
@@ -1267,12 +1268,16 @@ async function pickRole(i,onwards){
   if(roleLoadController)roleLoadController.abort();
   const controller=new AbortController();roleLoadController=controller;
   const timeout=setTimeout(()=>controller.abort(),60000);
-  stage.innerHTML=`<div class="scan"><div class="load-card"><span class="eyebrow">Finding your options</span><h2 class="scan-role" style="margin-bottom:0">${esc(R[i].t)}</h2><div class="progress-line" aria-hidden="true"></div><p role="status">Comparing this role with ${(R.length-1).toLocaleString()} others. This usually takes a few seconds.</p><button class="btn ghost" id="cancelRoleLoad">Cancel</button></div></div>`;
-  document.getElementById('cancelRoleLoad').onclick=()=>{roleLoadController=null;controller.abort();S.view='front';renderFront();};
+  S.view='scanning';
+  const animation=renderScan(i,controller.signal,onwards);
   let poolData;
-  try { poolData=await candidates(i,controller.signal); }
+  try {
+    poolData=await candidates(i,controller.signal);
+    await animation;
+  }
   catch(error){
     if(roleLoadController!==controller)return;
+    roleLoadController=null;controller.abort();
     stage.innerHTML=`<div class="scan"><div class="load-card"><span class="eyebrow">Something went wrong</span><h2 class="scan-role" style="margin-bottom:6px">We couldn't load these pathways</h2><p role="alert">${esc(error.name==='AbortError'?'That took too long. Try again.':error.message)}</p><div style="display:flex;gap:10px;margin-top:18px"><button class="btn primary" id="retryRoleLoad">Try again</button><button class="btn ghost" id="returnRoleSearch">Choose another role</button></div></div></div>`;
     document.getElementById('retryRoleLoad').onclick=()=>pickRole(i,onwards);
     document.getElementById('returnRoleSearch').onclick=()=>{S.view='front';renderFront();};
@@ -1289,7 +1294,7 @@ async function pickRole(i,onwards){
   S.batches=makeBatches(S.cands, S.hook);   // batches anchored on the hook
   S.batch=0; S.selected=null; S.view='explore';
   if(onwards){ S.step=4; S.revealed=true; S.slim=true; S.view='explore'; initGraph(); }
-  else { S.step=1; S.revealed=false; S.slim=false; S.view='scanning'; }
+  else { S.step=1; S.revealed=false; S.slim=false; }
   render();
 }
 
@@ -1526,17 +1531,12 @@ function detailHTML(){
    suggestion. Each line narrates a real step of the matching — the activity
    profile, the comparison across every role, the same-job filter, the overlap
    count — so the pause explains the result rather than just delaying it. */
-let scanTimer=null;
-function renderScan(){
-  const src=R[S.srcIdx];
-  const total=S.batches.reduce((n,b)=>n+b.length,0);
-  const acts=src.p.length;
+function renderScan(i,signal,onwards){
+  const src=R[i];
   const lines=[
-    `Reading the ${acts} kinds of work a ${esc(src.t)} does`,
-    `Comparing them across ${R.length.toLocaleString()} roles at TAFE NSW`,
-    `Setting aside roles that are really the same job`,
-    total ? `Found ${total} direction${total===1?'':'s'} that share this kind of work`
-          : `Checking where the work overlaps`
+    'Checking the primary job family mapping',
+    'Finding exact, strong and adjacent matrix links',
+    'Checking which roles meet the grade limits'
   ];
   const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const step = reduce ? 90 : 560;
@@ -1565,12 +1565,21 @@ function renderScan(){
     </div>
   </div>`;
   const dur = reduce ? (lines.length*step+150) : (lines.length*step+620);
-  const go=()=>{ if(scanTimer){clearTimeout(scanTimer);scanTimer=null;} if(S.view!=='scanning')return; S.view='explore'; renderExplore(); };
-  scanTimer=setTimeout(go,dur);
-  const sc=document.getElementById('scan');
-  const back=document.getElementById('scanBack');
-  back.addEventListener('click',e=>{ e.stopPropagation(); if(scanTimer){clearTimeout(scanTimer);scanTimer=null;} S.view='front'; S.query=''; S.results=[]; render(); });
-  sc.addEventListener('click',e=>{ if(e.target.closest('.scan-back'))return; go(); });
+  const skip=document.getElementById('scanSkip');
+  document.getElementById('scanBack').onclick=()=>{
+    S.view='front'; S.query=''; S.results=[]; renderFront();
+  };
+  return new Promise(resolve=>{
+    const finish=()=>{
+      clearTimeout(timer);
+      signal.removeEventListener('abort',finish);
+      skip.hidden=true;
+      resolve();
+    };
+    const timer=setTimeout(finish,onwards?0:dur);
+    skip.onclick=finish;
+    signal.addEventListener('abort',finish,{once:true});
+  });
 }
 
 function switchMap(view){
@@ -2341,7 +2350,7 @@ function renderRoute(){
 
 function render(){
   if(S.view==='front') return renderFront();
-  if(S.view==='scanning') return renderScan();
+  if(S.view==='scanning') return;
   return renderExplore();
 }
 
