@@ -22,3 +22,6 @@ package-dir = {"" = "src"}
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
+
+[tool.setuptools.package-data]
+pd_extractor = ["templates/*.html", "templates/work_item_passages.js", "development_reference.json"]

@@ -1,4 +1,66 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PD Manager — Sign in</title>
-<style>body{font:16px/1.5 system-ui;background:#f3f6f9;color:#102c43;margin:0}main{max-width:420px;margin:10vh auto;padding:32px;background:white;border:1px solid #d9e0e7;border-radius:12px}label{display:block;margin:18px 0}input{box-sizing:border-box;width:100%;padding:12px;border:1px solid #bbc7d4;border-radius:6px;font:inherit}button{padding:12px;width:100%;font:inherit;background:#4b1482;color:white;border:0;border-radius:6px}#message{color:#8a311b}small{color:#566777}</style>
-<main><h1>PD Manager</h1><h2 id="heading">Administrator sign in</h2><p id="intro">Sign in to manage the catalogue, upload positions and test career pathways.</p><form id="login"><label>Username<input name="username" autocomplete="username" required maxlength="100"></label><label>Password<input name="password" type="password" autocomplete="current-password" required maxlength="1024"></label><button id="submit">Sign in</button></form><p id="message" role="status"></p></main>
-<script>const setup=__SETUP__;if(setup){document.querySelector('#heading').textContent='Create your administrator login';document.querySelector('#intro').textContent='Set up the first account for this local application. Use a password of at least 12 characters.';document.querySelector('[name=password]').minLength=12;document.querySelector('[name=password]').autocomplete='new-password';document.querySelector('#submit').textContent='Create account and continue'}document.querySelector('#login').onsubmit=async e=>{e.preventDefault();const b=document.querySelector('#submit');b.disabled=true;try{const r=await fetch(setup?'/api/login/setup':'/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(e.target)))});const d=await r.json();if(!r.ok)throw Error(d.error);location.href='/'}catch(error){document.querySelector('#message').textContent=error.message;b.disabled=false}};</script></html>
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in — Career Pathways</title>
+<link rel="stylesheet" href="/assets/cpe.css">
+<style>
+body{min-height:100vh;display:flex;flex-direction:column}
+.signin{flex:1;display:grid;place-items:center;padding:clamp(24px,6vh,72px) 20px}
+.signin-card{width:min(420px,100%);padding:32px 32px 28px}
+.signin-card h1{font-size:26px;font-weight:700;margin:10px 0 6px;line-height:1.2}
+.signin-card .lede{color:var(--muted);margin:0 0 24px}
+.signin-card form{display:grid;gap:18px}
+.signin-card .btn.primary{width:100%;padding:13px 16px;font-size:15px;margin-top:4px}
+.signin-card .btn.primary[disabled]{cursor:wait;opacity:.75}
+#message:empty{display:none}
+.signin-foot{margin:22px 0 0;font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.signin-foot svg{width:14px;height:14px;flex-shrink:0}
+</style>
+</head>
+<body>
+<header class="appbar">
+  <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+  <div class="brand"><strong>Career Pathways</strong><span>TAFE NSW</span></div>
+  <span class="poc-tag">Proof of concept</span>
+</header>
+<main class="signin">
+  <section class="signin-card card" aria-labelledby="heading">
+    <span class="eyebrow" id="eyebrow">Administration</span>
+    <h1 id="heading">Sign in</h1>
+    <p class="lede" id="intro">Sign in to manage the catalogue and open the Career Pathways Explorer.</p>
+    <form id="login" novalidate>
+      <label class="field">Username<input name="username" autocomplete="username" required maxlength="100" autofocus></label>
+      <label class="field">Password<input name="password" type="password" autocomplete="current-password" required maxlength="1024"></label>
+      <div id="message" class="notice error" role="alert"></div>
+      <button class="btn primary" id="submit" type="submit">Sign in</button>
+    </form>
+    <p class="signin-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 118 0v3"/></svg>You'll stay signed in on this browser for 8 hours.</p>
+  </section>
+</main>
+<script>
+const setup=__SETUP__;
+const form=document.getElementById('login'),button=document.getElementById('submit'),message=document.getElementById('message');
+const next=new URLSearchParams(location.search).get('next')||'/';
+if(setup){
+  document.getElementById('heading').textContent='Create your administrator login';
+  document.getElementById('intro').textContent='Set up the first account for this local application. Use a password of at least 12 characters.';
+  form.password.minLength=12;form.password.autocomplete='new-password';button.textContent='Create account and continue';
+}
+form.onsubmit=async e=>{
+  e.preventDefault();message.textContent='';
+  if(!form.username.value.trim()||!form.password.value){message.textContent='Enter your username and password.';return}
+  button.disabled=true;const label=button.textContent;button.textContent='Signing in…';
+  try{
+    const response=await fetch(setup?'/api/login/setup':'/api/login',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({username:form.username.value,password:form.password.value,next})});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw Error(data.error||'Sign-in failed. Try again.');
+    const target=data.next||next;
+    location.href=target.startsWith('/')&&!target.startsWith('//')?target:'/';
+  }catch(error){message.textContent=error.message;button.disabled=false;button.textContent=label;form.password.select()}
+};
+</script>
+</body>
+</html>

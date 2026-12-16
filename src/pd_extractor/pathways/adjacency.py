@@ -4,6 +4,13 @@ from __future__ import annotations
 from functools import lru_cache
 
 
+def automatic_match(left, right):
+    """An identical unit or a shared named sub-family has an intrinsic relationship."""
+    family, subfamily, _ = left
+    return bool(family and family == right[0] and
+                (left == right or (subfamily and subfamily == right[1])))
+
+
 class AdjacencyResolver:
     def __init__(self, nodes, tiers):
         self.nodes = {str(k): dict(v) for k, v in nodes.items()}
@@ -50,9 +57,9 @@ class AdjacencyResolver:
     def tier(self, unit_a, unit_b):
         family_a, *_ = self.path(unit_a)
         family_b, *_ = self.path(unit_b)
-        if not family_a or not family_b or family_a == family_b:
+        if not family_a or not family_b:
             return 2
-        baseline = self.tiers.get((family_a, family_b), 2)
+        baseline = 2 if family_a == family_b else self.tiers.get((family_a, family_b), 2)
         # Lower internal tier means stronger adjacency. Explicit distant entries
         # are respected; absent leaf cells inherit the baseline.
         return min((self.tiers.get((a, b), baseline)

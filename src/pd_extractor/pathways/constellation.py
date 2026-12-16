@@ -211,8 +211,9 @@ def score_candidate(
     act_plain = straight_overlap(source.activities, candidate.activities)
     act_rare = rarity_weighted_overlap(source.activities, candidate.activities, rarity)
 
-    same_family = bool(source.family and source.family == candidate.family)
-    if same_family:
+    from .adjacency import automatic_match
+    if automatic_match((source.family, source.subfamily, source.specialization),
+                       (candidate.family, candidate.subfamily, candidate.specialization)):
         occupational = config.family_base
         if source.subfamily and source.subfamily == candidate.subfamily:
             occupational += config.subfamily_bonus
@@ -227,6 +228,8 @@ def score_candidate(
             adjacency_tiers.tier(source.specialization or source.subfamily or source.family,
                                  candidate.specialization or candidate.subfamily or candidate.family)
             if hasattr(adjacency_tiers, "tier") else
+            adjacency_tiers.get((source.specialization or source.subfamily, candidate.specialization or candidate.subfamily), 2)
+            if source.family and source.family == candidate.family else
             adjacency_tiers.get((source.family, candidate.family), 2)
             if source.family and candidate.family
             else None

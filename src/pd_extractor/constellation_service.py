@@ -60,7 +60,7 @@ def ranked_explorer_candidates(connection, role_id, *, allow_down=False, prepare
                        "prop": len(shared) / len(candidate.activities) if candidate.activities else 0,
                        "shared": list(map(int, shared)),
                        "gap": list(map(int, sorted(candidate.activities - source.activities))),
-                       "rel": -1 if source.family == candidate.family else score.adjacency_tier,
+                       "rel": -1 if score.adjacency_tier is None else score.adjacency_tier,
                        "grade_delta": score.grade_delta, "components": asdict(score), "member_indices": [i]})
     ranked.sort(key=lambda c: (-c["score"], c["id"]))
     groups, result = {}, []
@@ -76,6 +76,6 @@ def ranked_explorer_candidates(connection, role_id, *, allow_down=False, prepare
             result.append(candidate)
     for candidate in result:
         candidate["member_ids"] = [roles[i]["id"] for i in candidate.pop("member_indices")]
-    return {"algorithm_version": "constellation-cascade-1.0.0", "role_id": role_id,
+    return {"algorithm_version": "constellation-cascade-1.1.0", "role_id": role_id,
             "allow_down": allow_down, "candidates": result,
             "grade_ordering": "provisional", "total": len(result)}

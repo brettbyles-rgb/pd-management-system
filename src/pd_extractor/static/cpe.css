@@ -1,0 +1,165 @@
+/* ============================================================
+   CAREER PATHWAYS — shared design system
+   One set of tokens, one typeface and one header for every
+   user-facing page: sign-in, explorer, activity picker and plan.
+
+   Palette: a quiet take on the TAFE NSW teal, charcoal and green.
+   Petrol is the only interactive colour. No purple anywhere.
+   Contrast ratios are noted against ivory (--page) unless stated.
+   ============================================================ */
+
+@font-face{
+  font-family:"Public Sans";font-style:normal;font-weight:100 900;font-display:swap;
+  src:url("/assets/public-sans-latin-wght-normal.woff2") format("woff2");
+}
+@font-face{
+  font-family:"Public Sans";font-style:italic;font-weight:100 900;font-display:swap;
+  src:url("/assets/public-sans-latin-wght-italic.woff2") format("woff2");
+}
+
+:root{
+  /* Ink and interaction */
+  --ink:#22272B;            /* charcoal, 13.7:1 — body text and headings */
+  --accent:#1F5F69;         /* petrol, 6.6:1 — buttons, links, focus, selection */
+  --accent-hover:#174A52;
+  --accent-deep:#163C43;    /* dark surfaces, map centre */
+  --accent-tint:#DDEDEE;    /* selected rows and chosen cards */
+  --accent-wash:#EEF5F5;    /* hover wash */
+  --brand-teal:#2E808E;     /* TAFE teal, 4.2:1 — large text, icons and graphics only */
+  --secondary:#0F6B4A;      /* emerald, 5.9:1 */
+  --brass:#8C6D3F;          /* 4.4:1 — accents and the "more senior" grade, always with a glyph */
+
+  /* Neutrals */
+  --page:#F7F4EE;           /* ivory */
+  --panel:#FFFFFF;
+  --stone:#ECE6DC;          /* recessed panels and quiet chips */
+  --line:#DDD6CA;           /* decorative hairlines */
+  --line-soft:#EAE5DC;
+  --control-line:#8E959A;   /* form-control borders, 3:1 on white */
+  --muted:#596267;          /* slate, 5.7:1 — secondary text, labels */
+
+  /* Grade encoding (pair every use with a glyph) */
+  --grade-same:#1F5F69;
+  --grade-senior:#8C6D3F;
+  --grade-lower:#596267;
+
+  /* Status: text on tint, every pair above 5:1 */
+  --success:#1D7348; --success-bg:#E3F1E8;
+  --warning:#8A5A00; --warning-bg:#FBF0DA;
+  --error:#A3322C;   --error-bg:#F8E4E1;
+  --info:#1F5F69;    --info-bg:#DDEDEE;
+
+  /* Shape and depth */
+  --r:10px;
+  --r-lg:14px;
+  --shadow:0 1px 2px rgba(34,39,43,.05), 0 8px 24px rgba(34,39,43,.06);
+  --shadow-lg:0 12px 36px rgba(34,39,43,.16), 0 2px 6px rgba(34,39,43,.06);
+  --focus-ring:0 0 0 3px rgba(31,95,105,.28);
+
+  --font:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  color-scheme:light;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;font-family:var(--font);font-size:15px;line-height:1.55;
+  color:var(--ink);background:var(--page);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+h1,h2,h3,h4{font-family:var(--font);color:var(--ink);letter-spacing:-.015em}
+a{color:var(--accent);text-underline-offset:2px}
+a:hover{color:var(--accent-hover)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+/* Headings receive programmatic focus for screen readers; no ring for that. */
+h1:focus,h2:focus,[tabindex="-1"]:focus:not(:focus-visible){outline:none}
+
+.eyebrow{
+  font-size:12px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ---------- App header (shared by every page) ---------- */
+.appbar{
+  display:flex;align-items:center;gap:14px;flex-shrink:0;
+  padding:12px clamp(16px,2.4vw,28px);background:var(--panel);
+  border-bottom:1px solid var(--line);
+}
+.appbar .mark{
+  width:32px;height:32px;border-radius:9px;background:var(--accent-deep);
+  display:grid;place-items:center;flex-shrink:0;color:#fff;
+}
+.appbar .mark svg{width:16px;height:16px}
+.appbar a.home{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.brand strong{display:block;font-size:15px;font-weight:700;letter-spacing:-.01em;line-height:1.2;color:var(--ink)}
+.brand span{display:block;font-size:12px;color:var(--muted);letter-spacing:.02em}
+.appbar .spacer{flex:1}
+.poc-tag{
+  font-size:12px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--accent);background:var(--accent-wash);border:1px solid #C9DEDF;
+  padding:4px 9px;border-radius:6px;
+}
+@media (max-width:760px){.poc-tag{display:none}.appbar{padding:10px 14px;gap:10px}}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  border-radius:10px;padding:11px 16px;font-size:14px;font-weight:600;line-height:1.2;
+  border:1px solid transparent;background:none;text-decoration:none;
+  transition:background .15s,border-color .15s,color .15s,box-shadow .15s;
+}
+.btn svg{width:15px;height:15px;flex-shrink:0}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-hover);color:#fff}
+.btn.ghost{background:var(--panel);border-color:var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn.quiet{padding:6px 2px;color:var(--accent)}
+.btn.quiet:hover{text-decoration:underline}
+.btn[aria-disabled="true"]{opacity:.6}
+
+/* ---------- Journey: the same four steps on every page ---------- */
+.journey{display:flex;gap:6px;margin:18px 0 6px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.journey span{display:inline-flex;align-items:center;gap:6px}
+.journey span+span::before{content:"";width:16px;height:1px;background:var(--control-line)}
+.journey b{color:var(--ink);font-weight:650}
+
+/* ---------- Surfaces ---------- */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow)}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;
+  border-radius:999px;padding:4px 11px;background:var(--stone);color:var(--ink);
+}
+
+/* ---------- Forms ---------- */
+.field{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--ink)}
+.field input,.field select{
+  font:inherit;font-weight:400;font-size:15px;color:var(--ink);background:var(--panel);
+  border:1px solid var(--control-line);border-radius:9px;padding:11px 12px;width:100%;
+}
+.field input:focus{outline:none;border-color:var(--accent);box-shadow:var(--focus-ring)}
+
+/* ---------- Status messages ---------- */
+.notice{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:var(--r);font-size:14px;line-height:1.5}
+.notice svg{width:17px;height:17px;flex-shrink:0;margin-top:1px}
+.notice.error{background:var(--error-bg);color:var(--error)}
+.notice.warning{background:var(--warning-bg);color:var(--warning)}
+.notice.info{background:var(--info-bg);color:var(--info)}
+.notice.success{background:var(--success-bg);color:var(--success)}
+
+/* ---------- Loading ---------- */
+.progress-line{height:3px;border-radius:3px;background:var(--stone);overflow:hidden;position:relative}
+.progress-line::after{
+  content:"";position:absolute;inset:0 auto 0 0;width:38%;border-radius:3px;background:var(--accent);
+  animation:cpe-progress 1.6s ease-in-out infinite;
+}
+@keyframes cpe-progress{0%{transform:translateX(-100%)}100%{transform:translateX(270%)}}
+.skeleton{
+  background:linear-gradient(90deg,var(--stone) 0%,#F3EFE8 50%,var(--stone) 100%);background-size:200% 100%;
+  border-radius:6px;animation:cpe-shimmer 1.4s ease-in-out infinite;
+}
+@keyframes cpe-shimmer{0%{background-position:100% 0}100%{background-position:-100% 0}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}

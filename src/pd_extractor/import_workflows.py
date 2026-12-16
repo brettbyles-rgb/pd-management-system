@@ -44,6 +44,8 @@ def preview(c,path,mode):
     current={}
     for row in _effective_mapping_rows(c):
         # Resolve by full PD number; ambiguous identities are rejected below.
+        if not row['mapping_code']:
+            continue
         current.setdefault(row['pd_id'],[]).append((int(row['mapping_rank']),str(row['mapping_code'])))
     current={key:[code for rank,code in sorted(values)] for key,values in current.items()}
     errors=[]; warnings=[]; incoming={}; actions={}
@@ -92,7 +94,8 @@ def preview(c,path,mode):
         from .archive_references import states,assess
         saved=states(c)
         mapped={}
-        for r in _effective_mapping_rows(c): mapped.setdefault(r['position_description_id'],[]).append(r)
+        for r in _effective_mapping_rows(c):
+            if r['mapping_code']: mapped.setdefault(r['position_description_id'],[]).append(r)
         framework={r['code']:r['name'] for r in data.framework}
         for role in roles:
             omitted=str(role['position_description_no'] or '').strip() not in incoming
@@ -147,7 +150,7 @@ def apply(c,path,mode,token):
                 old=prior.get(pd_id,{'titles_json':'{}'})
                 titles=json.loads(old['titles_json'])
                 for r in c.execute('SELECT mapping_code,mapping_name FROM active_pd_job_family_mappings WHERE position_description_id=?',(pd_id,)):
-                    titles.setdefault(r['mapping_code'],r['mapping_name'])
+                    if r['mapping_code']: titles.setdefault(r['mapping_code'],r['mapping_name'])
                 save(c,pd_id,role['reference_enabled'],role['reference_reason'],titles,'Full reference refresh')
             c.execute('UPDATE job_family_import_batches SET mapping_rows=(SELECT COUNT(*) FROM pd_job_family_mappings WHERE import_batch_id=?) WHERE id=?',(batch,batch))
             c.commit()
