@@ -557,7 +557,9 @@ def create_app(settings: WebSettings | None = None) -> FastAPI:
         with hosted_catalogue.writer(settings, _connect) as connection:
             from .matrix_suggestions import matrix_ratings
             eligible_codes = matrix_ratings()
-            route_payload, constellation_payload = build_reference_payloads(connection, eligible_codes=eligible_codes)
+            route_payload, constellation_payload = build_reference_payloads(
+                connection, eligible_codes=eligible_codes, include_filenames=settings.deployment_profile == "full"
+            )
             if settings.database_url and os.environ.get('PD_ACTIVITY_REVIEW_DATABASE_URL'):
                 from contextlib import closing
                 from .onet_review_api import cloud_connector

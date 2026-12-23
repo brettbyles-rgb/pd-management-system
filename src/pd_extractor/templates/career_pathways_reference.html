@@ -153,13 +153,6 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:none}
 .scan .eyebrow{color:var(--muted)}
 .scan-role{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:8px 0 24px;color:var(--ink)}
 .scan-card .scan-role{margin:0}
-.scan-card .scan-back,.scan-skip{
-  position:absolute;top:20px;width:40px;height:40px;display:grid;place-items:center;
-  padding:0;border:1px solid var(--line);border-radius:50%;color:var(--muted);
-}
-.scan-skip{right:22px}
-.scan-skip svg{width:16px;height:16px}
-.scan-skip:hover{border-color:var(--muted);color:var(--ink)}
 .load-card{max-width:420px;width:100%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
 .load-card .progress-line{width:220px;margin:18px 0 14px}
 .load-card p{color:var(--muted);font-size:14px;margin:0}
@@ -249,14 +242,13 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:none}
 .btn.grow{flex:1}
 .privacy{padding:0 26px 14px;font-size:12.5px;color:var(--muted);flex-shrink:0}
 
-.walk-back,.scan-back{
+.walk-back{
   display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;
   color:var(--muted);padding:4px 0;align-self:flex-start;
 }
 .walk-back{margin-bottom:16px}
-.walk-back svg,.scan-back svg{width:14px;height:14px}
-.walk-back:hover,.scan-back:hover{color:var(--accent)}
-.scan-back{position:absolute;top:20px;left:22px;color:var(--muted)}
+.walk-back svg{width:14px;height:14px}
+.walk-back:hover{color:var(--accent)}
 .hook-swap{
   margin-top:20px;font-size:12.5px;font-weight:600;color:var(--accent);
   align-self:flex-start;padding:2px 0;border-bottom:1px solid transparent;
@@ -766,6 +758,12 @@ body:has(.explorer,.atlas) #mapShortlist:not(:empty){display:block}
 .atlas-key i{width:10px;height:10px;border-radius:50%;border:1px solid var(--muted)}
 .atlas-key .start{background:#E0A526;border:2px solid var(--ink)!important}.atlas-key .match{background:var(--panel);border:2.4px solid var(--accent-deep)!important}.atlas-key .other{background:linear-gradient(120deg,#1F5F69,#8C6D3F 50%,#5E6B2E)}
 @media(max-width:760px){body:has(.explorer) .appbar{flex-wrap:wrap}.atlas-controls{gap:8px}.atlas-zoom{margin-left:0}}
+.extra-activities[open] summary span:first-child,.extra-activities:not([open]) summary span:last-child{display:none}
+.extra-activities .acts{max-height:30vh;overflow:auto}
+.walk-foot:has(#hookSwap){flex-direction:column}
+@media(max-width:760px){.explorer.pre .walk-foot{position:sticky;bottom:0;background:var(--panel);z-index:2}}
+dialog{margin:auto;padding:24px;max-width:min(32rem,92vw);max-height:85vh;overflow:auto;border:1px solid var(--line);border-radius:12px}dialog::backdrop{background:#0005}
+#walk .btn.wide{white-space:normal;height:auto;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -955,7 +953,7 @@ function exactWork(source,target){
   const left = reviewed ? source.published_items : source.exact;
   const right = reviewed ? target.published_items : target.exact;
   const have = new Set(left);
-  return {shared:right.filter(id=>have.has(id)),gap:right.filter(id=>!have.has(id)),
+  return {hasActivityData:left.length>0 && right.length>0,shared:right.filter(id=>have.has(id)),gap:right.filter(id=>!have.has(id)),
     basis:reviewed?'Completed activity reviews':'Existing role profiles'};
 }
 const candidatePools = new Map();
@@ -1270,7 +1268,7 @@ async function pickRole(i,onwards){
   const controller=new AbortController();roleLoadController=controller;
   const timeout=setTimeout(()=>controller.abort(),60000);
   S.view='scanning';
-  const animation=renderScan(i,controller.signal,onwards);
+  const animation=renderScan(controller.signal,onwards);
   let poolData;
   try {
     poolData=await candidates(i,controller.signal);
@@ -1291,7 +1289,9 @@ async function pickRole(i,onwards){
   S.cands=poolData;
   const pool = S.cands;
   S.away = pool; S.hookIdx = 0;
-  S.hook = pool[0] || null;
+  S.hook = nextSuggestion() || pool[0] || null;
+  if(S.hook && !onwards) seenFromStart().add(S.hook.i);
+  walkDecision=null;
   S.batches=makeBatches(S.cands, S.hook);   // batches anchored on the hook
   S.batch=0; S.selected=null; S.view='explore';
   if(onwards){ S.step=4; S.revealed=true; S.slim=true; S.view='explore'; initGraph(); }
@@ -1332,44 +1332,114 @@ function tuningLabel(){
   return b.length ? 'Tuned to '+b.join(' · ') : 'Best matches';
 }
 
+let walkDecision=null;
+function decisionHTML(i){
+  const count=S.banked.length;
+  const action=(id,label,style='ghost')=>`<button class="btn ${style} wide" id="${id}">${label}</button>`;
+  const heading=text=>`<h3 id="decisionTitle" tabindex="-1" class="step-h small">${text}</h3>`;
+  if(walkDecision){
+    return `${walkDecision.message?`<p role="status">${esc(walkDecision.message)} <button id="undoChoice">Undo</button></p>`:''}
+      ${heading('What would you like to do next?')}
+      ${nextSuggestion()?action('respin','Show me another role<br>Look at one role at a time, like you just did.'):"That's all the roles we have from this starting point."}
+      ${action('reveal','See roles on a map<br>See lots of roles at once. Select one to compare its activities with your starting role.')}
+      ${count?action('openShortlist',`Go to my shortlist (${count} of 3)<br>${count===1?'See the capabilities this role needs.':'Compare the capabilities these roles need.'}`):''}
+      <button class="walk-back" id="walkBack">Choose a different starting role</button>`;
+  }
+  const saved=isBanked(i);
+  const full=count>=BANK_MAX&&!saved;
+  return `${heading(full?'Your shortlist is full':saved?'This role is on your shortlist':'Do you want to shortlist this role?')}
+    ${R[i].filename?`<a target="_blank" rel="noopener" href="/validation/source/${encodeURIComponent(R[i].filename)}">Read the full role description</a>`:''}
+    ${full?replacementHTML():`<p>You can shortlist up to 3 roles. We'll then compare the capabilities they need side by side.</p>
+    <p>${count} of 3 shortlisted</p>
+    ${action(saved?'keepChoice':'addChoice',saved?'Keep on shortlist':'Add to shortlist','primary')}
+    ${action(saved?'removeChoice':'keepChoice',saved?'Remove from shortlist':'No thanks')}`}`;
+}
+function replacementHTML(){
+  return `<p>You can shortlist up to 3 roles so we can compare the capabilities they need side by side. To add this one, choose a role to replace:</p>
+    <fieldset><legend>Role to replace</legend>${S.banked.map(i=>`<label style="display:block"><input type="radio" name="replaceRole" value="${i}"> ${esc(R[i].t)}</label>`).join('')}</fieldset>
+    <p role="alert" class="choice-error"></p>
+    <button class="btn primary wide" id="replaceChoice">Replace selected role</button>
+    <button class="btn ghost wide" id="keepChoice">Keep my current 3</button>`;
+}
+function changeBank(next){
+  try{
+    const data=JSON.parse(sessionStorage.getItem('development-shortlist')||'{}');
+    sessionStorage.setItem('development-shortlist',JSON.stringify({...data,role_id:R[S.srcIdx].id,banked:next.map(i=>R[i].id),targets:next.map(i=>({id:R[i].id,title:R[i].t}))}));
+    S.banked=next;
+    return true;
+  }catch(error){
+    const host=document.querySelector('dialog[open]')||stage;
+    let message=host.querySelector('.choice-error');
+    if(!message){message=document.createElement('p');message.setAttribute('role','alert');host.prepend(message);}
+    message.textContent="We couldn't update your shortlist. Try again.";
+    return false;
+  }
+}
+function choose(next,message){
+  const before=S.banked.slice();
+  if(message&&!changeBank(next))return;
+  walkDecision={before,message};
+  renderExplore();
+  document.getElementById('decisionTitle').focus();
+}
+function replacement(host,i,done){
+  const selected=host.querySelector('input[name=replaceRole]:checked');
+  if(!selected){host.querySelector('.choice-error').textContent='Choose a role to replace.';return;}
+  const old=Number(selected.value);
+  done(S.banked.map(role=>role===old?i:role),`✓ Added to your shortlist in place of ${R[old].t}.`);
+}
+function shortlistDialog(i,refresh){
+  const dialog=document.createElement('dialog');
+  document.body.append(dialog);
+  const legacy=S.banked.length>BANK_MAX;
+  dialog.innerHTML=legacy?`<h2>Choose three roles to keep</h2><p>Select the three roles you want on your shortlist.</p>
+    ${S.banked.map(n=>`<label style="display:block"><input type="checkbox" value="${n}"> ${esc(R[n].t)}</label>`).join('')}
+    <p aria-live="polite" id="discardPreview"></p><p class="choice-error" role="alert"></p>
+    <button class="btn primary" id="saveThree" disabled>Keep selected roles</button><button id="keepChoice" class="btn ghost">Cancel</button>`:
+    '<h2>Your shortlist is full</h2>'+replacementHTML();
+  dialog.onclose=()=>dialog.remove();
+  dialog.querySelector('#keepChoice').onclick=()=>dialog.close();
+  const save=next=>{if(changeBank(next)){dialog.close();refresh();}};
+  if(legacy){
+    dialog.onchange=()=>{
+      const kept=[...dialog.querySelectorAll('input:checked')].map(input=>Number(input.value));
+      const removed=S.banked.filter(n=>!kept.includes(n));
+      dialog.querySelector('#discardPreview').textContent=`${kept.length} of 3 selected. Roles to be removed: ${removed.map(n=>R[n].t).join(', ')}`;
+      const button=dialog.querySelector('#saveThree');
+      button.disabled=kept.length!==3;
+      button.onclick=()=>save(kept);
+    };
+  }else dialog.querySelector('#replaceChoice').onclick=()=>replacement(dialog,i,save);
+  dialog.showModal();
+}
 function walkHTML(){
   const src=R[S.srcIdx], h=S.hook;
   if(!h){
     return `<div class="walk-body"><div class="step-mid">
-      <h3 class="step-h">We could not find a confident direction from this role yet.</h3>
+      <h3 tabindex="-1" class="step-h">We could not find a confident direction from this role yet.</h3>
       <p class="step-p">No linked role meets the current grade limits.</p>
     </div></div>
     <div class="walk-foot"><button class="btn ghost grow" id="backToSearch">Choose another role</button></div>`;
   }
-  const shared=h.shared.slice(0,3), gaps=h.gap.slice(0,2);
+  const roles=`<div class="hook-from">Starting from <b>${esc(src.t)}</b><br>Exploring <b>${esc(h.role.t)}</b></div>`;
   let body='';
   if(S.step===1){
     body=`<div class="step-mid">
       <span class="hook-from">A role linked to <b>${esc(src.t)}</b></span>
-      <h3 class="step-h">${esc(h.role.t)}</h3>
+      <h3 tabindex="-1" class="step-h">${esc(h.role.t)}</h3>
       <p class="step-p">${esc(suggestionReason(h))} ${esc(gradeComparison(h.grade_delta))}</p>
-      ${S.away&&S.away.length>1?`<button class="hook-swap" id="hookSwap">Not the direction you'd pick? Show another &rarr;</button>`:''}
     </div>`;
   } else if(S.step===2){
-    body=`<h3 class="step-h small">The shared work</h3>
-      <p class="step-p" style="margin-bottom:14px">Parts of ${an(h.role.t)} ${esc(h.role.t)}'s job that someone in this role already does.</p>
-      <p class="eyebrow">Activities Performed In The Role</p><div class="acts">${shared.map(c=>actRow(c,'have')).join('')||'<p>No exact shared activities recorded.</p>'}</div>`;
+    body=`<h3 tabindex="-1" class="step-h small">What these roles have in common</h3>${roles}
+      ${h.shared.length?`<p>Both roles do these activities:</p><div class="acts">${h.shared.map(c=>actRow(c,'have')).join('')}</div>`:
+      `<p>${h.hasActivityData?'We didn’t find any activities in common':"We don't have activity information for both of these roles yet"}</p>`}`;
   } else if(S.step===3){
-    body=`<h3 class="step-h small">And this would be new</h3>
-      <p class="step-p" style="margin-bottom:14px">Activities unlike those in your current role</p>
-      <p class="eyebrow">Activities Performed In The Role</p><div class="acts">${gaps.map(c=>actRow(c,'new')).join('')||'<p>No additional activities recorded.</p>'}</div>
-      <div class="honest"><span class="eyebrow">Worth knowing</span><p>${esc(workComparison(h))}</p></div>`;
+    body=`<h3 tabindex="-1" class="step-h small">What’s different</h3>${roles}
+      <div class="acts">${h.gap.slice(0,3).map(c=>actRow(c,'new')).join('')||'<p>No additional activities recorded.</p>'}</div>
+      ${h.gap.length>3?`<details class="extra-activities"><summary><span>Show all</span><span>Hide</span></summary>
+      <div class="acts">${h.gap.slice(3).map(c=>actRow(c,'new')).join('')}</div></details>`:''}`;
   } else {
-    body=`<div>
-      <h3 class="step-h">Explore your pathway map</h3>
-      <p class="step-p" style="margin-bottom:16px">Select a role on the map to compare its activities with yours. Keep a role to explore where you could go from there.</p>
-    </div>
-    <div style="margin-top:22px;padding-bottom:6px">
-      <button class="btn primary wide" id="reveal">${ICONS.map}<span>Explore the other directions</span></button>
-      <button class="btn ghost wide bank-btn ${isBanked(h.i)?'on':''}" id="bankHook">${isBanked(h.i)?ICONS.bookmarkfill:ICONS.bookmark}<span>${isBanked(h.i)?'On your shortlist':'Add this role to your shortlist'}</span></button>
-      <button class="btn ghost wide" id="respin">${ICONS.dice}<span>Try a different starting direction</span></button>
-      <button class="btn ghost wide" id="a2">${ICONS.doc}<span>Read the ${esc(h.role.t)} description</span></button>
-    </div>`;
+    body=roles+decisionHTML(h.i);
   }
   return `<div class="walk-body">
       ${S.step===1?`<button class="walk-back" id="walkBack">${ICONS.left}<span>Search again</span></button>`:''}
@@ -1379,6 +1449,7 @@ function walkHTML(){
     </div>
     ${S.step<4?`<div class="walk-foot">
       <button class="btn primary grow" id="next">${S.step===1?'Learn more about this role':'Continue'}</button>
+      ${nextSuggestion()?`<button class="btn ghost wide" id="hookSwap">Show me another role</button>`:''}
     </div>`:''}
 `;
 }
@@ -1531,11 +1602,11 @@ function detailHTML(){
    suggestion. Each line narrates a real step of the matching — the activity
    profile, the comparison across every role, the same-job filter, the overlap
    count — so the pause explains the result rather than just delaying it. */
-function renderScan(i,signal,onwards){
-  const src=R[i];
+function renderScan(signal,onwards){
   const dots=[[60,22],[92,44],[84,86],[36,86],[28,44],[60,38]];
   const cols=['#2E808E','#B89B6E','#A8A196','#B89B6E','#2E808E','#A8A196'];
-  roleChip.hidden=false; roleChipVal.textContent=src.t;
+  roleChip.hidden=true;
+  shortlistHost.innerHTML=''; shortlistMarkup='';
   stage.innerHTML=`<div class="scan" id="scan">
     <div class="scan-card">
       <div class="scan-motif" aria-hidden="true">
@@ -1547,24 +1618,16 @@ function renderScan(i,signal,onwards){
           <circle class="s-hub" cx="60" cy="60" r="8"/>
         </svg>
       </div>
-      <button class="scan-back" id="scanBack" aria-label="Search again" title="Search again">${ICONS.left}</button>
       <div class="scan-role" role="status">Finding linked roles</div>
-      <button class="scan-skip" id="scanSkip" aria-label="Skip" title="Skip">${ICONS.right}</button>
     </div>
   </div>`;
-  const skip=document.getElementById('scanSkip');
-  document.getElementById('scanBack').onclick=()=>{
-    S.view='front'; S.query=''; S.results=[]; renderFront();
-  };
   return new Promise(resolve=>{
     const finish=()=>{
       clearTimeout(timer);
       signal.removeEventListener('abort',finish);
-      skip.hidden=true;
       resolve();
     };
     const timer=setTimeout(finish,onwards?0:5000);
-    skip.onclick=finish;
     signal.addEventListener('abort',finish,{once:true});
   });
 }
@@ -1639,11 +1702,10 @@ function renderAtlas(){
       <div class="detail-meta"><span>${esc(familyName(role.f))}</span>${role.g?`<span class="tag">${esc(role.g)}</span>`:''}</div>
       <div class="work-counts"><span>${origin?'Your starting role':related.has(role.id)?'Related pathway':'Catalogue role'}</span>${origin?'':`<span>${shared.length} shared · ${evidence.gap.length} different</span>`}</div></div>
       <div class="detail-f"><button class="btn ghost" id="atlasExpand" aria-haspopup="dialog">${origin?'View all starting-role activities':'Expand full comparison'} ↗</button>
-      ${origin?'':`<button class="btn bank-btn ${saved?'on':''}" id="atlasSave" aria-pressed="${saved}" ${full?'disabled':''}>${saved?ICONS.bookmarkfill:ICONS.bookmark}${saved?'Remove from shortlist':full?'Shortlist full (3)':'Add to shortlist'}</button>`}</div>`;
+      ${origin?'':`<button class="btn bank-btn ${saved?'on':''}" id="atlasSave" aria-pressed="${saved}" >${saved?ICONS.bookmarkfill:ICONS.bookmark}${saved?'Remove from shortlist':full?'Shortlist full (3)':'Add to shortlist'}</button>`}</div>`;
     const save=document.getElementById('atlasSave');
     if(save)save.onclick=()=>{
-      toggleBank(i,refreshBank);
-      showPreview(anchor,i);
+      toggleBank(i,()=>{refreshBank();showPreview(anchor,i);});
       document.getElementById('atlasSave')?.focus({preventScroll:true});
     };
     document.getElementById('atlasExpand').onclick=()=>{
@@ -1881,14 +1943,19 @@ function renderExplore(){
 
 function wireExplore(){
   const on=(id,fn,ev='click')=>{const e=document.getElementById(id); if(e) e.addEventListener(ev,fn);};
-  on('next',()=>{ if(S.step<4){S.step++; renderExplore();} });
-  on('back',()=>{ if(S.step>1){S.step--; renderExplore();} });
+  on('next',()=>{ if(S.step<4){S.step++; renderExplore();document.querySelector('#walk h3')?.focus();} });
+  on('back',()=>{if(S.step===4&&walkDecision)walkDecision=null;else S.step--;renderExplore();document.querySelector('#walk h3')?.focus();});
+  on('addChoice',()=>choose([...S.banked,S.hook.i],`✓ Added to your shortlist (${S.banked.length+1} of 3).`));
+  on('removeChoice',()=>choose(S.banked.filter(i=>i!==S.hook.i),'Removed from your shortlist.'));
+  on('keepChoice',()=>choose(S.banked,''));
+  on('replaceChoice',()=>S.banked.length>BANK_MAX?shortlistDialog(S.hook.i,renderExplore):replacement(stage,S.hook.i,choose));
+  on('undoChoice',()=>{if(changeBank(walkDecision.before)){walkDecision=null;renderExplore();document.getElementById('decisionTitle').focus();}});
+  on('openShortlist',()=>{S.compare=true;renderCompare();});
   on('backToSearch',()=>{ S.view='front'; render(); });
   on('walkBack',()=>{ S.view='front'; S.query=''; S.results=[]; render(); });
   on('reveal',reveal);
   on('teaser',reveal);
   on('respin',cycleHook);
-  on('bankHook',()=>{ if(S.hook) toggleBank(S.hook.i); });
   on('prevB',()=>{ if(S.batch>0){S.batch--; S.selected=null; renderExplore();} });
   on('nextB',()=>{ if(S.batch<S.batches.length-1){S.batch++; S.selected=null; renderExplore();} });
   stage.querySelectorAll('.trail button').forEach(b=>b.addEventListener('click',()=>{
@@ -1919,20 +1986,28 @@ function reflow(){
 }
 /* Opt out of the suggested hook: step to the next cross-family direction and
    restart the short walk on it. */
+const seenSuggestions=new Map();
+function seenFromStart(){
+  if(!seenSuggestions.has(S.srcIdx)) seenSuggestions.set(S.srcIdx,new Set());
+  return seenSuggestions.get(S.srcIdx);
+}
+function nextSuggestion(){return S.away.find(role=>!seenFromStart().has(role.i));}
 function cycleHook(){
-  if(!S.away||S.away.length<2) return;
-  const span=Math.min(S.away.length,6);
-  S.hookIdx=(S.hookIdx+1)%span;
-  S.hook=S.away[S.hookIdx];
+  const next=nextSuggestion();
+  if(!next)return;
+  S.hook=next;
+  seenFromStart().add(next.i);
+  walkDecision=null;
   S.batches=makeBatches(S.cands, S.hook);
   S.step=1; S.selected=null;
   renderExplore();
+  document.querySelector('#walk h3')?.focus();
 }
 
 const shortlistHost=document.getElementById('mapShortlist');
 let shortlistMarkup='';
 function refreshBank(){
-  const markup=S.banked.length?bankBarHTML():'';
+  const markup=S.banked.length&&(S.revealed||S.view==='atlas')?bankBarHTML():'';
   if(markup===shortlistMarkup)return;
   shortlistHost.innerHTML=markup;
   shortlistMarkup=markup;
@@ -1949,9 +2024,9 @@ shortlistHost.onclick=e=>{
 };
 function isBanked(ri){ return S.banked.includes(ri); }
 function toggleBank(ri,refresh=renderExplore){
-  if(isBanked(ri)) S.banked=S.banked.filter(x=>x!==ri);
-  else if(S.banked.length<BANK_MAX) S.banked.push(ri);
-  refresh();
+  if(!isBanked(ri)&&S.banked.length>=BANK_MAX){shortlistDialog(ri,refresh);return;}
+  const next=isBanked(ri)?S.banked.filter(i=>i!==ri):[...S.banked,ri];
+  if(changeBank(next))refresh();
 }
 /* Banking works best when the roles are alike. We allow anything but flag it. */
 function bankSpreadWarn(){
@@ -2366,7 +2441,7 @@ async function bootExplorer(){
   const cameBack=(performance.getEntriesByType('navigation')[0]||{}).type==='back_forward';
   if(new URLSearchParams(location.search).get('resume_shortlist')==='1'||(cameBack&&sessionStorage.getItem('development-shortlist'))){
     try{const saved=JSON.parse(sessionStorage.getItem('development-shortlist')||'null');const index=saved?R.findIndex(r=>r.id===saved.role_id):-1;
-      if(index>=0){await pickRole(index,true);S.banked=saved.banked.map(id=>R.findIndex(r=>r.id===id)).filter(i=>i>=0);S.compare=true;renderExplore();return;}
+      if(index>=0 && saved.banked?.length){await pickRole(index,true);S.banked=saved.banked.map(id=>R.findIndex(r=>r.id===id)).filter(i=>i>=0);S.compare=true;renderExplore();if(S.banked.length>BANK_MAX)shortlistDialog(null,renderExplore);return;}
     }catch(error){console.warn('Unable to restore shortlist');}
   }
   if(requestedRoleIndex>=0){

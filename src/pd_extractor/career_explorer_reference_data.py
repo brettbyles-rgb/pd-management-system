@@ -96,7 +96,7 @@ def explicitly_unmapped_role_ids(connection):
     )}
 
 
-def build_reference_payloads(connection: sqlite3.Connection, *, eligible_codes=None) -> tuple[dict[str, Any], dict[str, Any]]:
+def build_reference_payloads(connection: sqlite3.Connection, *, eligible_codes=None, include_filenames=False) -> tuple[dict[str, Any], dict[str, Any]]:
     """Project the unified database into the reference prototype's two data contracts."""
     node_rows = connection.execute(
         "SELECT code, name, level, parent_code FROM job_family_nodes"
@@ -275,6 +275,7 @@ def build_reference_payloads(connection: sqlite3.Connection, *, eligible_codes=N
         constellation_roles.append({
             "id": role_id,
             "pd_id": row["pd_id"],
+            **({"filename": Path(str(row["source_filename"] or "")).name} if include_filenames else {}),
             "exact": role_activity_ids[role_id],
             "unit": primary_mappings.get(role_id, ""),
             "raw_grade": raw,
