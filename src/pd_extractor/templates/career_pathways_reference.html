@@ -1058,10 +1058,16 @@ function gradeDelta(a,b){
   return 'level';
 }
 function suggestionReason(c){
-  if(c.rel===-1) return 'Both roles are in the same area of the job framework.';
-  return c.score===2
-    ? 'The job framework identifies a strong link between these two areas of work.'
-    : 'The job framework identifies these as related areas of work.';
+  const count=c.shared.length;
+  if(count) return `The two roles have ${count} ${count===1?'activity':'activities'} in common.`;
+  if(c.rel===-1) return 'The two roles are in the same area of work.';
+  return c.score===2 ? 'The two roles are in closely related areas of work.'
+    : 'The two roles are in related areas of work.';
+}
+function gradeComparison(delta){
+  if(!Number.isFinite(delta)) return '';
+  if(delta===0) return 'Both roles are at the same grade.';
+  return `This role is at a ${delta>0?'higher':'lower'} grade than your starting role.`;
 }
 function workComparison(c){
   const count=c.gap.length;
@@ -1198,7 +1204,7 @@ function renderFront(){
     <div class="fd-inner">
       <span class="eyebrow">Start here</span>
       <h1>What do you do now?</h1>
-      <p class="lede">Find your role and we will show you where else that work is done across TAFE NSW — including places you would not think to look.</p>
+      <p class="lede">Select a role as your starting point.</p>
       <div class="search-wrap">
         <div class="search-field">
           ${ICONS.search}
@@ -1353,10 +1359,9 @@ function walkHTML(){
   let body='';
   if(S.step===1){
     body=`<div class="step-mid">
-      <span class="hook-from">Starting from <b>${esc(src.t)}</b></span>
+      <span class="hook-from">A role linked to <b>${esc(src.t)}</b></span>
       <h3 class="step-h">${esc(h.role.t)}</h3>
-      <p class="step-p">Your role shares ${h.shared.length} ${h.shared.length===1?'activity':'activities'} with this role.</p>
-      <p class="step-p">${esc(suggestionReason(h))}</p>
+      <p class="step-p">${esc(suggestionReason(h))} ${esc(gradeComparison(h.grade_delta))}</p>
       ${S.away&&S.away.length>1?`<button class="hook-swap" id="hookSwap">Not the direction you'd pick? Show another &rarr;</button>`:''}
     </div>`;
   } else if(S.step===2){
