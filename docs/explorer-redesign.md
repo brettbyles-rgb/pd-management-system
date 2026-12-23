@@ -7,7 +7,8 @@ Use branch `codex/explorer-redesign`. The recovery checkpoint is `b8ee1f1`. Chec
 | Screen | Check before handover |
 | --- | --- |
 | Start | One heading “Select a role as your starting point”. Search by title or use an example. No stale comparison or shortlist controls on a fresh start. |
-| Finding linked roles | Spinner and one message for five seconds. No navigation arrows or checklist. |
+| Grade choice | After search or an example, show the selected role and grade. Count ranked links for Same grade, Higher grade and Both. Default to Both, disable empty choices and offer Change. Student Administration Officer currently has 23 + 16 = 39. Switch grades from the header and check suggestions, map and All roles highlights. Preserve the shortlist. Lower grades are a separate map opt-in. |
+| Finding linked roles | Start only after Find linked roles. Spinner and one message for five seconds. No navigation arrows or checklist. |
 | Guided options | Preserve the 11 December walkthrough. Explain the link and grade relative to the named starting role. Offer another suggestion and a way to learn more. Check long titles, missing activities and exhausted suggestions. Avoid repeats per starting role in the tab until reset. |
 | Comparison | Distinguish starting and explored roles. Check shared work and differences. Change the starting role from comparison and verify the new walkthrough. Check the original role description and Word download. |
 | Map and All roles | Check grade filters, keyboard access to highlighted roles, focus on opening and closing, selection and explicit inspection. Back should identify the correct destination. |

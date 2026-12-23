@@ -76,6 +76,33 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:none}
 }
 
 .search-wrap{position:relative}
+.grade-start{display:flex;align-items:center;justify-content:space-between;gap:14px;background:white;padding:15px 18px;border:1px solid var(--line);border-radius:14px;overflow-wrap:anywhere}
+.grade-start small,.grade-grid small{display:block;font-size:14px;color:var(--muted);margin-top:3px}
+.grade-start button{font-size:14px;font-weight:600;color:var(--accent);padding:6px}
+.grade-form{margin-top:32px}
+.grade-form fieldset{border:0;min-width:0;padding:0;margin:0}
+.grade-form legend{font-size:21px;font-weight:700;letter-spacing:-.02em;margin-bottom:14px}
+.grade-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.grade-grid label{display:flex;align-items:baseline;gap:9px;padding:18px 13px;background:white;border:1px solid var(--line);border-radius:14px;cursor:pointer}
+.grade-grid label:has(:checked){background:var(--accent-wash);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent)}
+.grade-grid label:has(:focus-visible){outline:3px solid var(--accent);outline-offset:3px}
+.grade-grid label:has(:disabled){cursor:default;background:transparent;color:var(--muted)}
+.grade-grid input{accent-color:var(--accent);width:16px;height:16px;align-self:center}
+.grade-form .primary{margin-top:22px;width:100%;justify-content:center;min-height:46px}
+#gradeFilter{font:inherit;font-size:13px;color:var(--accent);background:white;padding:8px;border:1px solid var(--line);border-radius:10px}
+.appbar:has(.chip-role[hidden]) #gradeFilter{display:none}
+.appbar:has(.chip-role:not([hidden])){flex-wrap:wrap;height:auto}
+@media(max-width:1160px){
+  .appbar:has(.chip-role:not([hidden])){gap:6px 12px}
+  .appbar:has(.chip-role:not([hidden]))::after{content:"";flex-basis:100%;order:1}
+  .appbar #roleChip{order:2;max-width:calc(100% - 168px)}
+  #gradeFilter{order:3;margin-left:auto}
+}
+@media(max-width:520px){
+  .appbar:has(.chip-role:not([hidden])) .poc-tag{display:none}
+  #gradeFilter{margin-left:0}
+}
+@media(max-width:520px){.appbar #roleChip{max-width:100%;border-radius:14px}.grade-grid{grid-template-columns:1fr}.grade-grid label{padding:12px 14px}.grade-grid span{display:flex;align-items:center;justify-content:space-between;flex:1}}
 .search-field{
   display:flex;align-items:center;gap:11px;background:var(--panel);
   border:1px solid var(--line);border-radius:12px;padding:0 14px;
@@ -787,6 +814,7 @@ dialog{margin:auto;padding:24px;max-width:min(32rem,92vw);max-height:85vh;overfl
   <span class="poc-tag">Proof of concept</span>
   <div class="spacer"></div>
   <button class="btn ghost atlas-entry" id="openAtlas">See all roles</button>
+  <select id="gradeFilter" aria-label="Linked roles by grade"></select>
   <div class="chip-role" id="roleChip" hidden>
     <span class="lbl">Your role</span>
     <span class="val" id="roleChipVal"></span>
@@ -1102,7 +1130,7 @@ let mapHintSeen=false;try{mapHintSeen=localStorage.getItem('cpe-map-hint-seen')=
 const S = {
   view:'front',      // 'front' | 'explore'
   srcIdx:null,
-  cands:[], batches:[], hook:null,
+  grade:'both', allLinks:[], cands:[], batches:[], hook:null,
   step:1, revealed:false, slim:false,
   batch:0, selected:null,
   query:'', results:[], cursor:-1,
@@ -1273,12 +1301,74 @@ function renderFront(){
 /* onwards = the person has already done the walk once. Repeating it is
    friction, so we keep them on the map and just re-centre it. */
 let roleLoadController=null;
-async function pickRole(i,onwards){
+const gradeFilter=document.getElementById('gradeFilter');
+function gradeOptions(pool){
+  const same=pool.filter(c=>matchesBranchGrade(c,'same')).length;
+  const higher=pool.filter(c=>matchesBranchGrade(c,'senior')).length;
+  return [['same','Same grade',same],['senior','Higher grade',higher],['both','Both',same+higher]];
+}
+function showGrades(i,pool){
+  const role=R[i], choices=gradeOptions(pool);
+  S.view='grades';
+  const inner=stage.querySelector('.fd-inner');
+  inner.innerHTML=`
+    <h1>Select a role as your starting point</h1>
+    <div class="grade-start"><div><strong>${esc(role.t)}</strong><small>${esc(role.g||'Grade unavailable')}</small></div>
+      <button id="editStart">Change</button></div>
+    <form class="grade-form">
+      <fieldset><legend>Which roles would you like to explore?</legend>
+        <div class="grade-grid">${choices.map(([key,label,n])=>`
+          <label><input type="radio" name="grade" value="${key}" ${n?'':'disabled'} ${key==='both'&&n?'checked':''}>
+            <span><strong>${label}</strong><small>${n} linked role${n===1?'':'s'}</small></span></label>`).join('')}</div>
+      </fieldset>
+      ${choices[2][2]?`<button class="btn primary">Find linked roles ${ICONS.right}</button>`:
+        '<p role="status">No linked roles are available at the same or a higher grade. Choose another starting role.</p>'}
+    </form>
+    <p class="fd-privacy">${ICONS.lock}<span>Your shortlist and selections stay in this browser tab.</span></p>`;
+  document.getElementById('editStart').onclick=()=>{S.view='front';S.query='';S.results=[];S.cursor=-1;renderFront();};
+  inner.querySelector('form').onsubmit=e=>{
+    e.preventDefault();
+    const grade=new FormData(e.currentTarget).get('grade');
+    if(grade)pickRole(i,false,grade);
+  };
+  inner.closest('.frontdoor').scrollTop=0;
+  (inner.querySelector(':checked')||document.getElementById('editStart')).focus({preventScroll:true});
+}
+function setGrade(grade){
+  const options=gradeOptions(S.allLinks);
+  S.grade=options.some(([key,,n])=>key===grade&&n)?grade:'both';
+  S.cands=S.allLinks.filter(c=>matchesBranchGrade(c,S.grade));
+  S.away=S.cands;
+  gradeFilter.innerHTML=options.map(([key,label,n])=>`<option value="${key}" ${n?'':'disabled'}>${label} (${n})</option>`).join('');
+  gradeFilter.value=S.grade;
+  sessionStorage.setItem('explorer-grade:'+R[S.srcIdx].id,S.grade);
+}
+gradeFilter.onchange=()=>{
+  allowDown=false;
+  setGrade(gradeFilter.value);
+  S.selNode=null; S.selected=null; S.batch=0;
+  if(S.revealed){
+    S.hook=S.cands[0]||null;
+    initGraph();
+  }else if(!S.cands.includes(S.hook)){
+    S.hook=nextSuggestion()||null;
+    if(S.hook)rememberSuggestion(S.hook);
+    S.step=1;walkDecision=null;
+  }
+  S.batches=makeBatches(S.cands,S.hook);
+  if(S.view==='atlas'&&!S.compare)renderAtlas();else renderExplore();
+  gradeFilter.focus();
+};
+async function pickRole(i,onwards,grade){
   if(roleLoadController)roleLoadController.abort();
   const controller=new AbortController();roleLoadController=controller;
   const timeout=setTimeout(()=>controller.abort(),60000);
-  S.view='scanning';
-  const animation=renderScan(controller.signal,onwards);
+  allowDown=false;
+  const choosing=!onwards&&!grade;
+  if(choosing){
+    stage.querySelector('.fd-inner').innerHTML='<p role="status">Checking available grades…</p>';
+  }else S.view='scanning';
+  const animation=choosing?null:renderScan(controller.signal,onwards);
   let poolData;
   try {
     poolData=await candidates(i,controller.signal);
@@ -1288,16 +1378,18 @@ async function pickRole(i,onwards){
     if(roleLoadController!==controller)return;
     roleLoadController=null;controller.abort();
     stage.innerHTML=`<div class="scan"><div class="load-card"><span class="eyebrow">Something went wrong</span><h2 class="scan-role" style="margin-bottom:6px">We couldn't load these pathways</h2><p role="alert">${esc(error.name==='AbortError'?'That took too long. Try again.':error.message)}</p><div style="display:flex;gap:10px;margin-top:18px"><button class="btn primary" id="retryRoleLoad">Try again</button><button class="btn ghost" id="returnRoleSearch">Choose another role</button></div></div></div>`;
-    document.getElementById('retryRoleLoad').onclick=()=>pickRole(i,onwards);
+    document.getElementById('retryRoleLoad').onclick=()=>{if(choosing)renderFront();pickRole(i,onwards,grade);};
     document.getElementById('returnRoleSearch').onclick=()=>{S.view='front';renderFront();};
     return;
   }finally{clearTimeout(timeout);}
   if(roleLoadController!==controller)return;
   roleLoadController=null;
+  if(choosing)return showGrades(i,poolData);
   S.compare=false; S.pathTo=null; S.buildFor=null; S.selNode=null;
   if(onwards && S.srcIdx!==null) S.trail.push(S.srcIdx); else S.trail=[];
   S.srcIdx=i;
-  S.cands=poolData;
+  S.allLinks=poolData;
+  setGrade(grade||sessionStorage.getItem('explorer-grade:'+R[i].id));
   const pool = S.cands;
   S.away = pool; S.hookIdx = 0;
   S.hook = onwards ? pool[0] || null : nextSuggestion() || null;
@@ -1426,7 +1518,7 @@ function shortlistDialog(i,refresh){
 function walkHTML(){
   const src=R[S.srcIdx], h=S.hook;
   if(!h && S.away.length){
-    return `<div class="walk-body"><h3 class="step-h">You’ve seen all the linked roles for ${esc(src.t)}</h3>
+    return `<div class="walk-body"><h3 class="step-h">You’ve seen all the linked roles matching your grade choice for ${esc(src.t)}</h3>
       <button class="btn primary wide" id="reveal">See roles on a map</button>
       <button class="btn ghost wide" id="backToSearch">Choose another role</button></div>`;
   }
@@ -1545,7 +1637,7 @@ function branchButtons(node){
   const count=page&&page.total?`${page.start}–${page.end} of ${page.total}`:'0 of 0';
   return `<div class="branch-row">
     <button class="btn wide" id="nextFan" ${pool.length&&S.g.nodes.filter(n=>n.parent===source.id&&n.anchored).length<3?'':'disabled'}>Less obvious › ${count}</button>
-    <label><input type="checkbox" id="allowDown" ${allowDown?'checked':''}> Permit lower-graded roles</label>
+    <label><input type="checkbox" id="allowDown" ${allowDown?'checked':''}> Also show lower grades on the map</label>
   </div>`;
 }
 const missingWork="<p class='work-empty'>We don't have activity information for both of these roles yet.</p>";
@@ -1674,7 +1766,7 @@ document.getElementById('openAtlas').onclick=()=>switchMap('atlas');
 
 function renderAtlas(){
   const source=R[S.srcIdx];
-  const related=new Set(S.cands.flatMap(candidate=>candidate.members.map(role=>role.id)));
+  const related=new Set(S.allLinks.filter(c=>matchesBranchGrade(c,S.grade)).flatMap(candidate=>candidate.members.map(role=>role.id)));
 
   const families=new Map();
   R.forEach((role,i)=>{
@@ -2015,6 +2107,7 @@ function wireExplore(){
     sessionStorage.removeItem('development-focus:'+R[S.srcIdx].id);
     sessionStorage.removeItem('development-shortlist');
     sessionStorage.removeItem('explorer-seen:'+R[S.srcIdx].id);
+    sessionStorage.removeItem('explorer-grade:'+R[S.srcIdx].id);
     location.replace('/career-explorer');
   });
   const map=document.getElementById('map');
@@ -2125,6 +2218,7 @@ function livePool(node){
 function matchesBranchGrade(candidate,grade){
   if(grade==='same') return candidate.grade_delta===0;
   if(grade==='senior') return candidate.grade_delta>0;
+  if(grade==='both') return candidate.grade_delta===0||candidate.grade_delta>0;
   return true;
 }
 function canBranch(node){ return node.anchored ? livePool(node).length>0 : true; }
@@ -2285,10 +2379,16 @@ function wireCard(){
   on('exploreSenior',()=>exploreGrade('senior'));
   const down=document.getElementById('allowDown');
   if(down) down.addEventListener('change',async()=>{
-    const previous=allowDown;allowDown=down.checked;
+    const graph=S.g,previous=allowDown;
+    allowDown=down.checked;
+    down.disabled=true;
     try{
-      S.cands=await candidates(S.srcIdx); S.selNode=null; initGraph(); renderExplore();
+      const pool=allowDown?await candidates(S.srcIdx):S.allLinks;
+      if(graph!==S.g||S.view!=='explore'||S.compare)return;
+      S.cands=pool.filter(c=>matchesBranchGrade(c,S.grade)||(allowDown&&c.grade_delta<0));
+      S.selNode=null;initGraph();renderExplore();
     }catch(error){allowDown=previous;down.checked=previous;alert(error.message);}
+    finally{down.disabled=false;}
   });
   on('pathBtn',()=>{ const n=gById(S.selNode); if(n){ S.pathTo=n.ri; S.selNode=null; renderExplore(); } });
 }
