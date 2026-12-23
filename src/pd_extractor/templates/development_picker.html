@@ -41,7 +41,7 @@ h1{font-size:clamp(26px,3vw,34px);font-weight:700;line-height:1.15;margin:4px 0 
 .act h2{margin:0;font-size:16px;font-weight:650;line-height:1.3}
 .act p{margin:0;font-size:14px;line-height:1.5}
 .act .ev{font-size:14px}
-.act .ev .lbl,.act .ind .lbl{display:block;font-size:12px;font-weight:650;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.act .lbl{display:block;font-size:12px;font-weight:650;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
 .act .ind{font-size:13.5px;color:var(--ink);background:var(--page);border-radius:8px;padding:8px 10px}
 .act .row{display:flex;gap:8px;margin-top:auto;padding-top:4px;flex-wrap:wrap}
 .act .btn{padding:8px 14px;font-size:14px}
@@ -125,6 +125,7 @@ function journey(step){
   return `<nav class="journey" aria-label="Progress">${steps.map((s,i)=>`<span ${i===step?'aria-current="step"':''}>${i===step?`<b>${s}</b>`:s}</span>`).join('')}</nav>`;
 }
 function statusNotice(r){
+  if(r?.example)return '<p class="notice info" role="status">Preview activities are examples. The behavioural indicators are for your selected capability and level.</p>';
   if(!r)return '';
   if(r.error)return `<div class="notice error" role="alert">${ICON.warn}<span>${esc(r.error)}</span>${r.final?'':'<button class="btn ghost" id="retry" style="padding:6px 12px">Try again</button>'}</div>`;
   if(r.status==='stretch')return `<div class="notice info">${ICON.info}<span><b>A stretch at this level.</b> One behavioural indicator connects clearly to your current work, so these activities all practise that one in different ways.</span></div>`;
@@ -139,9 +140,9 @@ function skeletons(){
 function cardHTML(c){
   const key=cardKey(active,c),chosen=picks[active].includes(key),dis=key in dismissed,full=picks[active].length>=CAP&&!chosen;
   if(dis)return `<article class="act dismissed"><h2>${esc(c.title)}</h2><div class="why" role="group" aria-label="Why this isn't for you"><span class="q">Not for you. Why? (optional, helps us improve suggestions)</span>${REASONS.map(w=>`<button aria-pressed="${dismissed[key]===w}" data-why="${esc(key)}" data-w="${esc(w)}">${esc(w)}</button>`).join('')}<button class="btn quiet" data-undo="${esc(key)}">Undo</button></div></article>`;
-  return `<article class="act ${chosen?'chosen':''}"><h2>${esc(c.title)}</h2><p>${esc(c.action)}</p>
+  return `<article class="act ${chosen?'chosen':''}"><h2>${esc(c.title)}</h2><p><span class="lbl">What you’ll do</span>${esc(c.action)}</p>
     <p class="ev"><span class="lbl">Evidence you could keep</span>${esc(c.evidence)}</p>
-    <p class="ind"><span class="lbl">Shows the behaviour</span>${esc(c.indicator)}</p>
+    <p class="ind"><span class="lbl">Behavioural indicator</span>${esc(c.indicator)}</p>
     <div class="row"><button class="btn primary" data-pick="${esc(key)}" aria-pressed="${chosen}" aria-label="${chosen?'Chosen':'Choose'}: ${esc(c.title)}">${chosen?`${ICON.check}Chosen`:full?'Swap in':'Choose'}</button>${chosen?'':`<button class="btn ghost" data-dismiss="${esc(key)}" aria-label="Not for me: ${esc(c.title)}">Not for me</button>`}</div></article>`;
 }
 function renderPick(){
@@ -172,10 +173,11 @@ function renderPlan(){
   $('tray').hidden=true;
   $('app').innerHTML=`<div class="plan"><button class="back btn quiet" id="backToChoices" style="padding:0">${ICON.left}Back to choices</button>
     ${journey(3)}
+    ${results.some(r=>r?.example)?'<p class="notice info">Preview plan with example activities</p>':''}
     <h1 tabindex="-1" id="planHeading">Your development plan</h1>
     <p class="lede">A plan, not a record. As you do each activity, jot down the situation, what you did and what changed. Those notes become your examples at interview.</p>
     ${choices.map((c,i)=>{const items=picks[i].map(k=>card(i,k)).filter(Boolean);
-      return `<section class="pc"><h2>${esc(c.capability)}<small>${esc(c.level)}</small></h2>${items.length?items.map(a=>`<div class="pi"><h3>${esc(a.title)}</h3><p>${esc(a.action)}</p><p><span class="lbl">Evidence you could keep:</span> ${esc(a.evidence)}</p><p><span class="lbl">Shows the behaviour:</span> ${esc(a.indicator)}</p></div>`).join(''):`<p class="empty">No activity chosen for this capability yet.</p>`}</section>`}).join('')}
+      return `<section class="pc"><h2>${esc(c.capability)}<small>${esc(c.level)}</small></h2>${items.length?items.map(a=>`<div class="pi"><h3>${esc(a.title)}</h3><p>${esc(a.action)}</p><p><span class="lbl">Evidence you could keep:</span> ${esc(a.evidence)}</p><p><span class="lbl">Behavioural indicator:</span> ${esc(a.indicator)}</p></div>`).join(''):`<p class="empty">No activity chosen for this capability yet.</p>`}</section>`}).join('')}
     <div class="plan-actions"><button class="btn primary" id="copy">Copy for my PDRP</button><button class="btn ghost" id="print">Print or save as PDF</button><span id="copied" class="notice success" role="status" style="padding:8px 12px"></span></div></div>`;
   $('planHeading').focus();
 }
